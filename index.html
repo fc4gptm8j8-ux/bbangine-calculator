@@ -410,29 +410,58 @@
   .preview-actions{display:flex;gap:8px}
   .preview-actions .btn{flex:1}
   .sticker-paper{
-    background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:var(--shadow);
+    background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px;
+    box-shadow:var(--shadow);display:flex;justify-content:center;
+    width:fit-content;margin:0 auto;
   }
+  /* ---------- 50×40mm 송장 라벨 ----------
+     화면 미리보기도 실제 50×40mm 크기로 그려서 인쇄 결과와 눈으로 맞춰 볼 수 있어요.
+     --s 값은 글자가 라벨 밖으로 넘칠 때 스크립트가 자동으로 줄여 주는 배율입니다. */
+  .label-box{
+    --s:1;
+    width:50mm;height:40mm;box-sizing:border-box;
+    padding:2mm 2.1mm 1.5mm;
+    background:#fff;color:#000;overflow:hidden;
+    display:flex;flex-direction:column;justify-content:flex-start;
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+    letter-spacing:-.012em;
+  }
+  /* flex 안에서 줄이 눌려 찌그러지지 않도록 (넘침은 스크립트가 글자 크기로 맞춤) */
+  .label-box > *{flex:0 0 auto}
   .label-title{
-    font-size:17px;font-weight:800;text-align:center;letter-spacing:-.01em;color:#2E2018;
-    padding-bottom:9px;border-bottom:1.5px solid #3B2A20;margin-bottom:8px;
+    font-size:calc(10.2pt * var(--s));font-weight:800;line-height:1.14;
+    text-align:center;color:#000;margin:0 0 .7mm;
+    word-break:keep-all;overflow-wrap:anywhere;
   }
-  .label-table{width:100%;border-collapse:collapse;font-size:11.8px}
-  .label-table th{width:74px;text-align:left;vertical-align:top;font-weight:800;color:#4E3423;padding:2.5px 6px 2.5px 0}
-  .label-table td{padding:2.5px 0;color:#3B2A20;line-height:1.45;word-break:keep-all;overflow-wrap:break-word}
+  .label-lines{
+    font-size:calc(5.5pt * var(--s));line-height:1.25;color:#000;
+    word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .label-lines .lrow{margin:0 0 .2mm}
+  .label-lines .lk{font-weight:800}
   .label-warn{
-    margin-top:9px;padding-top:8px;border-top:1px dashed #CBB79F;
-    font-size:10.8px;color:#5C4636;line-height:1.45;
+    margin:.4mm 0 0;font-size:calc(5.5pt * var(--s));line-height:1.25;color:#000;
+    word-break:keep-all;overflow-wrap:anywhere;
   }
-  #stickerPrintRoot{display:none}
-  .print-label{
-    background:#fff;color:#000;border:1px solid #000;width:86mm;
-    padding:3mm;font-size:8.6pt;line-height:1.4;box-sizing:border-box;
+  /* 인쇄용: 화면 밖에 두고 레이아웃만 계산해 두었다가(글자 크기 자동 맞춤) 인쇄할 때 꺼내 씁니다. */
+  #stickerPrintRoot{position:absolute;left:-1200mm;top:0;width:50mm;visibility:hidden}
+  .print-page{
+    width:50mm;height:40mm;box-sizing:border-box;overflow:hidden;background:#fff;
+    page-break-after:always;break-after:page;
   }
-  .print-label .label-title{font-size:11pt;border-bottom:1px solid #000;padding-bottom:2mm;margin-bottom:2mm}
-  .print-label .label-table{font-size:8.2pt}
-  .print-label .label-table th{width:24mm;padding:1mm 2mm 1mm 0}
-  .print-label .label-table td{padding:1mm 0}
-  .print-label .label-warn{font-size:7.6pt;border-top:1px solid #000;margin-top:2mm;padding-top:1.5mm}
+  .print-page:last-child{page-break-after:auto;break-after:auto}
+  .print-roll{display:block}
+  .print-a4{display:flex;flex-wrap:wrap;gap:3mm;align-content:flex-start}
+  .print-a4 .print-page{
+    width:50mm;height:40mm;border:.2mm dashed #bbb;
+    page-break-after:auto;break-after:auto;break-inside:avoid;
+  }
+  .print-a4 .label-box{width:100%;height:100%}
+  /* 좁은 화면에서는 미리보기를 위에 한 줄로 (기본 규칙보다 뒤에 두어 확실히 덮어씀) */
+  @media (max-width:640px){
+    .sticker-layout{grid-template-columns:minmax(0,1fr)}
+    .sticker-layout .sticker-preview-col{position:static;order:-1;width:100%}
+  }
 
   /* ---------- print ---------- */
   @media print{
@@ -442,7 +471,13 @@
     body.print-sticker main,
     body.print-sticker .modal-wrap,
     body.print-sticker .toast{display:none !important}
-    body.print-sticker #stickerPrintRoot{display:block;padding:0;margin:0}
+    #stickerPrintRoot{display:none}
+    body.print-sticker{background:#fff;margin:0;padding:0}
+    body.print-sticker #stickerPrintRoot{
+      display:block;position:static;left:auto;top:auto;width:auto;
+      visibility:visible;padding:0;margin:0;
+    }
+    body.print-sticker .label-box{box-shadow:none}
     #view-calc .section-head{display:none !important}
     .topbar,.settings-card,.hint-card,.foot-note,.manage-view,.manage-toolbar,.manage-note,.manage-list,
     #view-manage,.toast,.empty-state .btn{display:none !important}
@@ -563,6 +598,18 @@
       <label class="select-wrap" for="stickerProductSelect">제품
         <select id="stickerProductSelect" aria-label="스티커를 만들 제품"></select>
       </label>
+      <label class="select-wrap" for="stickerPaperSelect">용지
+        <select id="stickerPaperSelect" aria-label="인쇄 용지">
+          <option value="roll">50×40mm 송장 라벨기 (기본)</option>
+          <option value="a4">A4 용지</option>
+        </select>
+      </label>
+      <label class="select-wrap" for="stickerPrintScope">매수
+        <select id="stickerPrintScope" aria-label="인쇄할 스티커 매수">
+          <option value="one">선택한 제품 1장</option>
+          <option value="all">제품 전체</option>
+        </select>
+      </label>
       <button type="button" class="btn primary" id="stickerCopyBtn">📋 문구 복사</button>
       <button type="button" class="btn" id="stickerPrintBtn">🖨 스티커 인쇄</button>
     </div>
@@ -630,13 +677,13 @@
       </div>
 
       <div class="sticker-preview-col">
-        <div class="preview-head"><h3>미리보기</h3><span class="panel-sub">인쇄 크기와 비슷하게 보여요</span></div>
+        <div class="preview-head"><h3>미리보기</h3><span class="panel-sub">실제 50×40mm 크기</span></div>
         <div class="sticker-paper" id="stickerPreview"></div>
         <div class="preview-actions">
           <button type="button" class="btn primary" data-sticker-act="copy">📋 복사하기</button>
           <button type="button" class="btn" data-sticker-act="print">🖨 인쇄하기</button>
         </div>
-        <p class="panel-help">라벨 프린터·워드·한글·미리캔버스에 붙여넣어 쓰세요. 인쇄할 때는 용지 크기를 스티커에 맞춰 주세요.</p>
+        <p class="panel-help">송장 라벨기에는 <strong>50×40mm</strong> 용지(간격 없이 이어지는 롤)를 넣고, 인쇄 창에서 용지를 50×40mm로 맞추면 한 장씩 딱 맞게 나와요. A4로 뽑아 잘라 붙일 때는 위 <strong>용지</strong>를 A4로 바꿔 주세요.</p>
       </div>
     </div>
 
@@ -1642,6 +1689,26 @@
   /* ---------- sticker / food label ---------- */
   var stickerProductId = null;
 
+  /* 인쇄 설정(용지·매수)은 기기에만 저장해 둡니다. */
+  var stickerPrefs = loadStickerPrefs();
+
+  function loadStickerPrefs() {
+    var out = { paper: 'roll', scope: 'one' };
+    var raw = null;
+    try {
+      raw = JSON.parse(window.localStorage.getItem(STORAGE_KEY + '.stickerPrint') || 'null');
+    } catch (e) { raw = null; }
+    if (raw && raw.paper === 'a4') out.paper = 'a4';
+    if (raw && raw.scope === 'all') out.scope = 'all';
+    return out;
+  }
+
+  function saveStickerPrefs() {
+    try {
+      window.localStorage.setItem(STORAGE_KEY + '.stickerPrint', JSON.stringify(stickerPrefs));
+    } catch (e) {}
+  }
+
   function findProduct(id) {
     var list = state.products.filter(function (p) { return p.id === id; });
     return list.length ? list[0] : null;
@@ -1657,19 +1724,20 @@
     var bakery = state.settings.bakery || normalizeBakery({});
     var ingredientText = RecipeMath.ingredientLabelText(product.ingredients);
     var allergens = RecipeMath.collectAllergens(product.ingredients);
+    var maker = (bakery.name || '-') + (bakery.contact ? ' ' + bakery.contact : '');
 
+    /* 50×40mm 한 장에 들어가도록 꼭 필요한 줄만 남깁니다. 빈 항목은 '-'로 표시. */
     var rows = [];
-    rows.push({ k: '식품유형', v: label.foodType || '-' });
-    rows.push({ k: '내용량', v: label.content || '-' });
-    rows.push({ k: '원재료명 및 함량', v: ingredientText || '재료를 먼저 등록해 주세요' });
-    rows.push({ k: '알레르기 유발물질', v: allergens.length ? allergens.join(', ') + ' 함유' : '해당 없음' });
-    rows.push({ k: '보관방법', v: label.storage || '-' });
+    rows.push({ k: '식품의 유형', v: label.foodType || '-' });
+    if (label.content) rows.push({ k: '내용량', v: label.content });
+    rows.push({ k: '원재료명', v: ingredientText || '-' });
+    if (allergens.length) rows.push({ k: '알레르기 유발물질', v: allergens.join(', ') + ' 함유' });
+    rows.push({ k: '제조원', v: maker });
+    rows.push({ k: '주소', v: bakery.address || '-' });
     rows.push({ k: '소비기한', v: label.shelfLife || '-' });
-    rows.push({ k: '업소명', v: bakery.name || '-' });
-    rows.push({ k: '소재지', v: bakery.address || '(미입력)' });
-    rows.push({ k: '고객센터', v: bakery.contact || '(미입력)' });
-    rows.push({ k: '포장재질', v: bakery.packaging || '(미입력)' });
-    rows.push({ k: '부정·불량식품 신고', v: bakery.report || '(미입력)' });
+    rows.push({ k: '보관방법', v: label.storage || '-' });
+    if (bakery.packaging) rows.push({ k: '포장재질', v: bakery.packaging });
+    rows.push({ k: '부정·불량식품 신고', v: bakery.report || '국번 없이 1399' });
 
     return {
       title: product.name,
@@ -1680,14 +1748,12 @@
 
   function stickerHtml(product) {
     var d = buildStickerData(product);
-    var rows = d.rows.map(function (r) {
-      return '<tr><th scope="row">' + esc(r.k) + '</th><td>' + esc(r.v) + '</td></tr>';
+    var lines = d.rows.map(function (r) {
+      return '<p class="lrow"><span class="lk">' + esc(r.k) + ':</span> ' + esc(r.v) + '</p>';
     }).join('');
-    return '<div class="label-box">' +
-      '<div class="label-title">' + esc(d.title) + '</div>' +
-      '<table class="label-table"><tbody>' + rows + '</tbody></table>' +
-      (d.facility ? '<p class="label-warn">' + esc(d.facility) + '</p>' : '') +
-      '</div>';
+    return '<div class="label-title">' + esc(d.title) + '</div>' +
+      '<div class="label-lines">' + lines + '</div>' +
+      (d.facility ? '<p class="label-warn">' + esc(d.facility) + '</p>' : '');
   }
 
   function stickerText(product) {
@@ -1698,11 +1764,43 @@
     return lines.join('\n');
   }
 
+  /* 라벨 상자 아래로 내용이 넘치는 정도(px). 0보다 크면 넘침. */
+  function labelOverflowPx(box) {
+    var cs = window.getComputedStyle(box);
+    var padB = parseFloat(cs.paddingBottom) || 0;
+    var limit = box.getBoundingClientRect().bottom - padB;
+    var kids = box.children;
+    var bottom = -Infinity;
+    for (var i = 0; i < kids.length; i++) {
+      var r = kids[i].getBoundingClientRect();
+      if (r.bottom > bottom) bottom = r.bottom;
+    }
+    return bottom - limit;
+  }
+
+  /* 원재료명이 길어도 50×40mm 안에 들어가도록 글자 배율을 자동으로 줄입니다. */
+  function fitLabelBox(box) {
+    if (!box) return 1;
+    box.style.setProperty('--s', '1');
+    if (labelOverflowPx(box) <= 0.5) return 1;
+    var lo = 0.5, hi = 1, mid;
+    for (var i = 0; i < 10; i++) {
+      mid = (lo + hi) / 2;
+      box.style.setProperty('--s', String(Math.round(mid * 1000) / 1000));
+      if (labelOverflowPx(box) <= 0.5) lo = mid; else hi = mid;
+    }
+    var s = Math.max(0.5, Math.floor(lo * 100) / 100);
+    box.style.setProperty('--s', String(s));
+    return s;
+  }
+
   function renderStickerPreview() {
     var box = $('#stickerPreview');
     if (!box) return;
     var p = findProduct(stickerProductId);
-    box.innerHTML = p ? stickerHtml(p) : '';
+    if (!p) { box.innerHTML = ''; return; }
+    box.innerHTML = '<div class="label-box">' + stickerHtml(p) + '</div>';
+    fitLabelBox(box.firstChild);
   }
 
   function renderSticker() {
@@ -1727,6 +1825,11 @@
     sel.innerHTML = state.products.map(function (p) {
       return '<option value="' + esc(p.id) + '"' + (p.id === stickerProductId ? ' selected' : '') + '>' + esc(p.name) + '</option>';
     }).join('');
+
+    var paperSel = $('#stickerPaperSelect');
+    if (paperSel) paperSel.value = stickerPrefs.paper;
+    var scopeSel = $('#stickerPrintScope');
+    if (scopeSel) scopeSel.value = stickerPrefs.scope;
 
     var p = findProduct(stickerProductId);
     if (!p) return;
@@ -1808,21 +1911,37 @@
     }
   }
 
+  /* 50×40mm 라벨기는 페이지 자체를 50×40mm로 잡아야 딱 맞게 나옵니다.
+     A4 인쇄(주문 계산서 등)에는 영향이 없도록 인쇄 직전에만 넣었다 빼니다. */
+  function stickerPageCss() {
+    return stickerPrefs.paper === 'a4'
+      ? '@page{size:A4 portrait;margin:10mm}'
+      : '@page{size:50mm 40mm;margin:0}';
+  }
+
   function printSticker() {
-    var p = findProduct(stickerProductId);
-    if (!p) { toast('스티커를 만들 제품을 먼저 등록해 주세요'); return; }
+    var list = stickerPrefs.scope === 'all'
+      ? state.products.slice()
+      : [findProduct(stickerProductId)].filter(Boolean);
+    if (!list.length) { toast('스티커를 만들 제품을 먼저 등록해 주세요'); return; }
     var root = $('#stickerPrintRoot');
     if (!root) return;
-    root.innerHTML = '<div class="print-label">' + stickerHtml(p) + '</div>';
+
+    var pages = list.map(function (p) {
+      return '<div class="print-page"><div class="label-box">' + stickerHtml(p) + '</div></div>';
+    }).join('');
+    root.innerHTML = '<div class="' + (stickerPrefs.paper === 'a4' ? 'print-a4' : 'print-roll') + '">' + pages + '</div>';
+    $all('.print-page .label-box', root).forEach(fitLabelBox);
+
     document.body.classList.add('print-sticker');
 
     var pageStyle = document.getElementById('stickerPageStyle');
     if (!pageStyle) {
       pageStyle = document.createElement('style');
       pageStyle.id = 'stickerPageStyle';
-      pageStyle.textContent = '@page{margin:4mm}';
       document.head.appendChild(pageStyle);
     }
+    pageStyle.textContent = stickerPageCss();
 
     var cleaned = false;
     var cleanup = function () {
@@ -1848,6 +1967,19 @@
       if (t.id === 'stickerProductSelect') {
         stickerProductId = t.value;
         renderSticker();
+        return;
+      }
+      if (t.id === 'stickerPaperSelect') {
+        stickerPrefs.paper = t.value === 'a4' ? 'a4' : 'roll';
+        saveStickerPrefs();
+        toast(stickerPrefs.paper === 'a4'
+          ? 'A4 용지에 50×40mm 라벨을 모아서 인쇄해요'
+          : '50×40mm 송장 라벨기로 한 장씩 인쇄해요');
+        return;
+      }
+      if (t.id === 'stickerPrintScope') {
+        stickerPrefs.scope = t.value === 'all' ? 'all' : 'one';
+        saveStickerPrefs();
         return;
       }
       if (t.matches && t.matches('[data-label="facilityWarning"]')) {
