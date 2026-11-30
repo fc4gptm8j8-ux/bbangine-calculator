@@ -58,6 +58,14 @@
     padding-bottom:12px;
   }
   .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand-text{min-width:0}
+  .brand-badge{
+    display:inline-flex;align-items:center;gap:5px;margin-bottom:4px;
+    font-size:9.5px;font-weight:800;letter-spacing:.02em;line-height:1.4;white-space:nowrap;
+    color:#8A5A1F;background:linear-gradient(180deg,#FCEFD6 0%,#F8E4BE 100%);
+    border:1px solid #EFD6A8;border-radius:999px;padding:2px 9px 2px 7px;
+  }
+  .brand-badge::before{content:"";width:5px;height:5px;border-radius:50%;background:#C67C3E;flex:0 0 auto}
   .brand .logo{font-size:30px;line-height:1;filter:drop-shadow(0 2px 2px rgba(107,74,51,.18))}
   .brand h1{font-size:17px;font-weight:800;letter-spacing:-.01em;color:var(--brown-2);white-space:nowrap}
   .brand p{font-size:10.5px;letter-spacing:.16em;color:var(--muted);font-weight:700}
@@ -171,6 +179,18 @@
     font-size:12.5px;color:#7B6553;border-top:1px dashed #EFE2D0;padding-top:9px;margin-top:auto;
   }
   .oc-total strong{color:var(--caramel-2);font-size:14px;font-weight:800}
+
+  /* ---------- privacy notice ---------- */
+  .privacy-card{
+    display:flex;align-items:flex-start;gap:11px;
+    padding:13px 15px 13px 14px;margin:0 0 16px;
+    background:linear-gradient(180deg,#F4F9ED 0%,#EDF5E3 100%);
+    border:1px solid #D9E6C7;border-left:4px solid var(--sage);
+    border-radius:14px;box-shadow:var(--shadow);
+  }
+  .privacy-card .pc-icon{font-size:18px;line-height:1.25;flex:0 0 auto}
+  .privacy-card strong{display:block;font-size:13.5px;font-weight:800;color:#3F5233;line-height:1.45;letter-spacing:-.01em}
+  .privacy-card p{font-size:11.8px;color:#65755A;line-height:1.6;margin-top:3px}
 
   .hint-card{
     font-size:12.5px;color:var(--muted);margin:8px 2px 20px;line-height:1.6;
@@ -317,6 +337,7 @@
     .topbar{position:static;padding:10px 13px 0}
     .topbar-inner{flex-direction:column;align-items:stretch;gap:9px;padding-bottom:10px}
     .brand .logo{font-size:26px}
+    .brand-badge{font-size:9px;padding:2px 8px 2px 6px}
     .brand h1{font-size:15.5px}
     .brand p{font-size:9.5px}
     .top-right{width:100%;gap:8px}
@@ -444,7 +465,7 @@
     body.print-sticker .toast{display:none !important}
     body.print-sticker #stickerPrintRoot{display:block;padding:0;margin:0}
     #view-calc .section-head{display:none !important}
-    .topbar,.settings-card,.hint-card,.foot-note,.manage-view,.manage-toolbar,.manage-note,.manage-list,
+    .topbar,.settings-card,.hint-card,.privacy-card,.foot-note,.manage-view,.manage-toolbar,.manage-note,.manage-list,
     #view-manage,.toast,.empty-state .btn{display:none !important}
     main{padding:0;max-width:none}
     #orderList{display:none !important}
@@ -470,7 +491,8 @@
   <div class="topbar-inner">
     <div class="brand">
       <span class="logo" aria-hidden="true">🥐</span>
-      <div>
+      <div class="brand-text">
+        <span class="brand-badge">택배 실전 창업반 · 서비스 자료</span>
         <h1>비건 베이커리 계산기</h1>
         <p>RECIPE CALCULATOR</p>
       </div>
@@ -495,6 +517,14 @@
         <h2>주문 수량만 넣어 주세요</h2>
       </div>
       <p class="section-sub">수량을 넣으면 안전재고까지 더해 재료량이 바로 계산됩니다.</p>
+    </div>
+
+    <div class="privacy-card" role="note">
+      <span class="pc-icon" aria-hidden="true">🔒</span>
+      <div>
+        <strong>안심하세요. 여기 레시피를 적어도 다른 사람에게 공유되지 않아요.</strong>
+        <p>레시피와 주문 수량은 이 기기 브라우저에만 저장되고 외부 서버로 보내지 않아요. 인터넷을 끄고 열어도 그대로 남습니다.</p>
+      </div>
     </div>
 
     <div class="card settings-card">
@@ -535,6 +565,14 @@
         <h2>제품과 재료 관리</h2>
       </div>
       <p class="section-sub">제품을 추가하고, 기준 수량과 재료를 실제 레시피로 바꿔 주세요.</p>
+    </div>
+
+    <div class="privacy-card" role="note">
+      <span class="pc-icon" aria-hidden="true">🔒</span>
+      <div>
+        <strong>안심하세요. 여기 레시피를 적어도 다른 사람에게 공유되지 않아요.</strong>
+        <p>여기에 적은 제품과 재료는 이 기기 브라우저에만 저장되고, 다른 수강생 화면에는 보이지 않아요. 외부 서버로도 전송되지 않습니다.</p>
+      </div>
     </div>
 
     <div class="card manage-toolbar">
