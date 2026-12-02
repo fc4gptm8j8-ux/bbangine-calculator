@@ -1,0 +1,1235 @@
+{
+  "app": "bbang-bakery-recipe-calculator",
+  "version": 1,
+  "set": "oven-bbangvegan product 9",
+  "source": "https://oven-bbangvegan.web.app/product/9",
+  "readAt": "2026-12-02",
+  "exportedAt": "2026-12-02T00:00:00+09:00",
+  "settings": {
+    "defaultSafety": 0,
+    "bakery": {
+      "name": "비건 빵빵이네",
+      "address": "경기 화성시 비봉면 새비봉남로 40 비건빵빵이네",
+      "contact": "070-8676-3887",
+      "packaging": "",
+      "report": "국번 없이 1399"
+    }
+  },
+  "products": [
+    {
+      "id": "p9_001",
+      "name": "비건 쌀 오리지널 바닐라 맘모스",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "350g ± 5g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "강력쌀가루, 비건 버터, 적두, 완두, 비정제원당, 딸기잼, 바닐라빈, 두유, 이스트, 비정제원당, 슈가파우더, 소금",
+        "allergenText": "대두, 밀"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "강력쌀가루, 비건 버터 , 적두, 완두, 비정제원당, 딸기잼, 바닐라빈,두유, 이스트, 비정제원당, 슈가파우더, 소금 [ 대두함유, 밀 함유]"
+      }
+    },
+    {
+      "id": "p9_002",
+      "name": "비건 쌀 황치즈 맘모스",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "300g ± 5g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "강력쌀가루, 비건 버터, 적두, 완두, 비정제원당, 바닐라빈, 비건 체다 소스, 초코칩, 마카다미아, 두유, 이스트, 비정제원당, 슈가파우더, 소금",
+        "allergenText": "대두, 밀"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "강력쌀가루, 비건 버터 , 적두, 완두, 비정제원당,, 바닐라빈, 비건 체다 소스,초코칩, 마카다미아,두유, 이스트, 비정제원당, 슈가파우더, 소금 [ 대두함유, 밀 함유]",
+        "note": "상세설명에는 350g ±5g, 제품 선택 옵션에는 300g+_5g로 적혀 있습니다. 옵션(300g) 기준으로 넣었습니다."
+      }
+    },
+    {
+      "id": "p9_003",
+      "name": "비건 쌀 말차 호지 맘모스",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "350g ± 5g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "강력쌀가루, 비건 버터, 적두, 완두, 비정제원당, 말차가루, 쌀가루, 아몬드가루, 바닐라빈, 두유, 이스트, 비정제원당, 슈가파우더, 소금",
+        "allergenText": "대두, 밀"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "강력쌀가루, 비건 버터 , 적두, 완두, 비정제원당, 말차가루, 쌀가루,아몬드가루, 바닐라빈,두유, 이스트, 비정제원당, 슈가파우더, 소금 [ 대두함유, 밀 함유]"
+      }
+    },
+    {
+      "id": "p9_004",
+      "name": "비건 쌀 두바이 맘모스",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "350g ± 5g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "강력쌀가루, 비건 버터, 적두, 완두, 비정제원당, 피스타치오 페이스트, 카다이프, 칼리바우트 커버춰, 바닐라빈, 두유, 이스트, 비정제원당, 슈가파우더, 소금",
+        "allergenText": "대두, 밀"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "강력쌀가루, 비건 버터 , 적두, 완두, 비정제원당, 피스타치오 페이스트, 카다이프,칼리바우트 커버춰, 바닐라빈,두유, 이스트, 비정제원당, 슈가파우더, 소금 [ 대두함유, 밀 함유]"
+      }
+    },
+    {
+      "id": "p9_005",
+      "name": "비건 쌀 뚱모스 스콘키",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "320g ± 5g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루, 아몬드가루, 비건 버터, 적두, 완두, 비정제원당, 딸기잼, 바닐라빈, 두유, 이스트, 비정제원당, 슈가파우더, 소금",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "쌀가루, 아몬드가루, 비건 버터 , 적두, 완두, 비정제원당, 딸기잼, 바닐라빈,두유, 이스트, 비정제원당, 슈가파우더, 소금 [ 대두함유]",
+        "note": "상세설명은 '뚱모스 스콘키 320g / 맘모스 스콘키 180g' 두 사이즈에 같은 원재료명을 씁니다."
+      }
+    },
+    {
+      "id": "p9_006",
+      "name": "비건 쌀 맘모스 스콘키",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "180g ± 5g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루, 아몬드가루, 비건 버터, 적두, 완두, 비정제원당, 딸기잼, 바닐라빈, 두유, 이스트, 비정제원당, 슈가파우더, 소금",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "쌀가루, 아몬드가루, 비건 버터 , 적두, 완두, 비정제원당, 딸기잼, 바닐라빈,두유, 이스트, 비정제원당, 슈가파우더, 소금 [ 대두함유]",
+        "note": "뚱모스 스콘키와 원재료명이 같습니다."
+      }
+    },
+    {
+      "id": "p9_007",
+      "name": "플레인 샤브레",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "과자류",
+        "content": "85 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 비건버터(덴마크), 아몬드가루(미국), 비정제원당, 소금",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "플레인 샤브레 내용량: 85 ± 5 g 원재료명: 쌀가루(국산), 비건버터(덴마크), 아몬드가루(미국), 비정제원당, 소금 알레르기 정보: 대두 함유"
+      }
+    },
+    {
+      "id": "p9_008",
+      "name": "카카오 샤브레",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "과자류",
+        "content": "85 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 비건버터(덴마크), 아몬드가루(미국), 비정제원당, 소금, 카카오파우더(프랑스)",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "카카오 샤브레 내용량: 85 ± 5 g 원재료명: 쌀가루(국산), 비건버터(덴마크), 아몬드가루(미국), 비정제원당, 소금, 카카오파우더(프랑스) 알레르기 정보: 대두 함유"
+      }
+    },
+    {
+      "id": "p9_009",
+      "name": "플레인 크럼블",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "과자류",
+        "content": "60 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 두유, 현미유, 비정제원당, 소금",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "플레인 크럼블 내용량: 60 ± 5 g 원재료명: 쌀가루(국산), 아몬드가루(미국), 두유, 현미유, 비정제원당, 소금 알레르기 정보: 대두 함유"
+      }
+    },
+    {
+      "id": "p9_010",
+      "name": "피스타치오 크럼블",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "과자류",
+        "content": "60 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 두유, 현미유, 비정제원당, 소금, 피스타치오(미국), 피스타치오 페이스트",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "피스타치오 크럼블 내용량: 60 ± 5 g 원재료명: 쌀가루(국산), 아몬드가루(미국), 두유, 현미유, 비정제원당, 소금, 피스타치오(미국), 피스타치오 페이스트 알레르기 정보: 대두 함유"
+      }
+    },
+    {
+      "id": "p9_011",
+      "name": "시나몬 크럼블",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "과자류",
+        "content": "60 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 두유, 현미유, 비정제원당, 소금, 시나몬가루",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "시나몬 크럼블 내용량: 60 ± 5 g 원재료명: 쌀가루(국산), 아몬드가루(미국), 두유, 현미유, 비정제원당, 소금, 시나몬가루 알레르기 정보: 대두 함유"
+      }
+    },
+    {
+      "id": "p9_012",
+      "name": "하프당 마카다미아",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "과자류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 비건버터(덴마크), 두유, 비정제원당, 소금, 베이킹파우더, 마카다미아",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "하프당 마카다미아 내용량: 110 ± 5 g 원재료명: 쌀가루(국산), 아몬드가루(미국), 비건버터(덴마크), 두유, 비정제원당, 소금, 베이킹파우더, 마카다미아 알레르기 정보: 대두 함유"
+      }
+    },
+    {
+      "id": "p9_013",
+      "name": "하프당 통아몬드 빼빼로",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "과자류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 비건버터(덴마크), 두유, 비정제원당, 소금, 베이킹파우더, 아몬드, 초코칩, 초콜릿",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "하프당 통아몬드 빼빼로 내용량: 110 ± 5 g 원재료명: 쌀가루(국산), 아몬드가루(미국), 비건버터(덴마크), 두유, 비정제원당, 소금, 베이킹파우더, 아몬드, 초코칩, 초콜릿 알레르기 정보: 대두 함유"
+      }
+    },
+    {
+      "id": "p9_014",
+      "name": "하프당 오리지널 르뱅",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "과자류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 비건버터(덴마크), 두유, 비정제원당, 소금, 베이킹파우더, 호두, 초코칩",
+        "allergenText": "대두, 호두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "하프당 오리지널 르뱅 내용량: 110 ± 5 g 원재료명: 쌀가루(국산), 아몬드가루(미국), 비건버터(덴마크), 두유, 비정제원당, 소금, 베이킹파우더, 호두, 초코칩 알레르기 정보: 대두, 호두 함유"
+      }
+    },
+    {
+      "id": "p9_015",
+      "name": "하프당 카라멜 팝콘",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "과자류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 비건버터(덴마크), 두유, 비정제원당, 소금, 베이킹파우더, 헤이즐넛, 코코넛밀크",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "하프당 카라멜 팝콘 내용량: 110 ± 5 g 원재료명: 쌀가루(국산), 아몬드가루(미국), 비건버터(덴마크), 두유, 비정제원당, 소금, 베이킹파우더, 헤이즐넛, 코코넛밀크 알레르기 정보: 대두 함유"
+      }
+    },
+    {
+      "id": "p9_016",
+      "name": "하프당 트리플초코",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "과자류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 비건버터(덴마크), 두유, 비정제원당, 소금, 베이킹파우더, 카카오파우더, 비건 초코칩 3종",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "하프당 트리플초코 내용량: 110 ± 5 g 원재료명: 쌀가루(국산), 아몬드가루(미국), 비건버터(덴마크), 두유, 비정제원당, 소금, 베이킹파우더, 카카오파우더, 비건 초코칩 3종 알레르기 정보: 대두 함유"
+      }
+    },
+    {
+      "id": "p9_017",
+      "name": "하프당 페러로쉐",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "과자류",
+        "content": "120 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 비건버터(덴마크), 두유, 비정제원당, 소금, 베이킹파우더, 카카오파우더, 비건 초코칩 3종, 헤이즐넛",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "하프당 페러로쉐 내용량: 120 ± 5 g 원재료명: 쌀가루(국산), 아몬드가루(미국), 비건버터(덴마크), 두유, 비정제원당, 소금, 베이킹파우더, 카카오파우더, 비건 초코칩 3종, 헤이즐넛 알레르기 정보: 대두 함유"
+      }
+    },
+    {
+      "id": "p9_018",
+      "name": "하프당 하동말차 빼빼로",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "과자류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 비건버터(덴마크), 두유, 비정제원당, 소금, 베이킹파우더, 말차가루(국산), 마카다미아, 초콜릿",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "하프당 하동말차 빼빼로 내용량: 110 ± 5 g 원재료명: 쌀가루(국산), 아몬드가루(미국), 비건버터(덴마크), 두유, 비정제원당, 소금, 베이킹파우더, 말차가루(국산), 마카다미아, 초콜릿 알레르기 정보: 대두 함유"
+      }
+    },
+    {
+      "id": "p9_019",
+      "name": "하프당 말차 킷캣",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "과자류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 비건버터(덴마크), 두유, 비정제원당, 소금, 베이킹파우더, 말차가루(국산), 초코칩",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "하프당 말차 킷캣 내용량: 110 ± 5 g 원재료명: 쌀가루(국산), 아몬드가루(미국), 비건버터(덴마크), 두유, 비정제원당, 소금, 베이킹파우더, 말차가루(국산), 초코칩 알레르기 정보: 대두 함유"
+      }
+    },
+    {
+      "id": "p9_020",
+      "name": "하프당 제곱 말차킷캣",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "과자류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 비건버터(덴마크), 두유, 비정제원당, 소금, 베이킹파우더, 말차가루(국산), 초코칩",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "하프당 제곱 말차킷캣 내용량: 110 ± 5 g 원재료명: 쌀가루(국산), 아몬드가루(미국), 비건버터(덴마크), 두유, 비정제원당, 소금, 베이킹파우더, 말차가루(국산), 초코칩 알레르기 정보: 대두 함유"
+      }
+    },
+    {
+      "id": "p9_021",
+      "name": "하프당 제곱 하동말차",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "과자류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 비건버터(덴마크), 두유, 비정제원당, 소금, 베이킹파우더, 말차가루(국산), 마카다미아",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "하프당 제곱 하동말차 내용량: 110 ± 5 g 원재료명: 쌀가루(국산), 아몬드가루(미국), 비건버터(덴마크), 두유, 비정제원당, 소금, 베이킹파우더, 말차가루(국산), 마카다미아 알레르기 정보: 대두 함유"
+      }
+    },
+    {
+      "id": "p9_022",
+      "name": "하프당 누드 에쏘 초코칩",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "과자류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 비건버터(덴마크), 두유, 비정제원당, 소금, 베이킹파우더, 디카페인 커피, 초코칩",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "하프당 누드 에쏘 초코칩 내용량: 110 ± 5 g 원재료명: 쌀가루(국산), 아몬드가루(미국), 비건버터(덴마크), 두유, 비정제원당, 소금, 베이킹파우더, 디카페인 커피, 초코칩 알레르기 정보: 대두 함유"
+      }
+    },
+    {
+      "id": "p9_023",
+      "name": "하프당 생 레몬",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "과자류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 비건버터(덴마크), 두유, 비정제원당, 소금, 베이킹파우더, 분당, 레몬(칠레)",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "하프당 생 레몬 내용량: 110 ± 5 g 원재료명: 쌀가루(국산), 아몬드가루(미국), 비건버터(덴마크), 두유, 비정제원당, 소금, 베이킹파우더, 분당, 레몬(칠레) 알레르기 정보: 대두 함유"
+      }
+    },
+    {
+      "id": "p9_024",
+      "name": "하프당 피스타치오",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "과자류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 비건버터(덴마크), 두유, 비정제원당, 소금, 베이킹파우더, 마카다미아, 피스타치오 페이스트(미국), 피스타치오(미국)",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "하프당 피스타치오 내용량: 110 ± 5 g 원재료명: 쌀가루(국산), 아몬드가루(미국), 비건버터(덴마크), 두유, 비정제원당, 소금, 베이킹파우더, 마카다미아, 피스타치오 페이스트(미국), 피스타치오(미국) 알레르기 정보: 대두 함유"
+      }
+    },
+    {
+      "id": "p9_025",
+      "name": "두바이 스틱",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "과자류",
+        "content": "80 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "피스타치오 페이스트, 쌀가루(국산), 아몬드가루(미국), 피스타치오(미국), 카다이프(국산), 현미유, 비건버터(덴마크), 두유, 비정제원당, 소금",
+        "allergenText": "대두, 밀"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "두바이 스틱 내용량: 80 ± 5 g 원재료명: 피스타치오 페이스트, 쌀가루(국산), 아몬드가루(미국), 피스타치오(미국), 카다이프(국산), 현미유, 비건버터(덴마크), 두유, 비정제원당, 소금 알레르기 정보: 대두, 밀 함유"
+      }
+    },
+    {
+      "id": "p9_026",
+      "name": "솔티드 두바이 스틱",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "과자류",
+        "content": "80 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "피스타치오 페이스트, 쌀가루(국산), 아몬드가루(미국), 카다이프(국산), 현미유, 비건버터(덴마크), 두유, 비정제원당, 소금, 말돈소금",
+        "allergenText": "대두, 밀"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "솔티드 두바이 스틱 내용량: 80 ± 5 g 원재료명: 피스타치오 페이스트, 쌀가루(국산), 아몬드가루(미국), 카다이프(국산), 현미유, 비건버터(덴마크), 두유, 비정제원당, 소금, 말돈소금 알레르기 정보: 대두, 밀 함유"
+      }
+    },
+    {
+      "id": "p9_027",
+      "name": "하프당 마카다미아 스콘키",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 마카다미아, 비건버터 (덴마크)[팜유 X], 두유, 비정제원당, 소금, 베이킹파우더",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "쌀가루(국산),아몬드가루(미국),마카다미아, 비건버터 (덴마크)[팜유 X] , 두유,비정제원당,소금 ,베이킹파우더 [대두함유]"
+      }
+    },
+    {
+      "id": "p9_028",
+      "name": "하프당 트리플초코 스콘키",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 카카오파우더, 비건버터 (덴마크)[팜유 X], 두유, 비건 초코칩 3종, 비정제원당, 소금, 베이킹파우더",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "쌀가루(국산),아몬드가루(미국),카카오파우더, 비건버터 (덴마크)[팜유 X] , 두유,비건 초코칩 3종비정제원당,소금 ,베이킹파우더 [대두함유]",
+        "fixed": [
+          "비건 초코칩 3종비정제원당 → 비건 초코칩 3종, 비정제원당"
+        ]
+      }
+    },
+    {
+      "id": "p9_029",
+      "name": "하프당 말차 킷캣/제곱말차킷킷 스콘키",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 말차가루(국산), 초코칩, 비건버터 (덴마크)[팜유 X], 두유, 비정제원당, 소금, 베이킹파우더",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "쌀가루(국산),아몬드가루(미국),말차가루(국산), 초코칩,비건버터 (덴마크)[팜유 X] , 두유,비정제원당,소금 ,베이킹파우더 [대두함유]"
+      }
+    },
+    {
+      "id": "p9_030",
+      "name": "하프당 하동말차 스콘키",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 말차가루(국산), 마카다미아, 비건버터 (덴마크)[팜유 X], 두유, 비정제원당, 소금, 베이킹파우더",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "쌀가루(국산),아몬드가루(미국),말차가루(국산), 마카다미아,비건버터 (덴마크)[팜유 X] , 두유,비정제원당,소금 ,베이킹파우더 [대두함유]"
+      }
+    },
+    {
+      "id": "p9_031",
+      "name": "하프당 없초 르뱅 스콘키",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 비건버터 (덴마크)[팜유 X], 헤이즐넛, 캐슈넛, 피칸, 마카다미아, 두유, 비정제원당, 소금, 베이킹파우더",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "쌀가루(국산),아몬드가루(미국), 비건버터 (덴마크)[팜유 X] ,헤이즐넛,캐슈넛,피칸,마카다미아 두유,비정제원당,소금 ,베이킹파우더 [대두함유]",
+        "fixed": [
+          "마카다미아 두유 → 마카다미아, 두유"
+        ]
+      }
+    },
+    {
+      "id": "p9_032",
+      "name": "논초 솔티드 납작이 스콘키",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 비건버터 (덴마크)[팜유 X], 헤이즐넛, 캐슈넛, 피칸, 마카다미아, 아몬드, 두유, 비정제원당, 소금, 베이킹파우더",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "쌀가루(국산),아몬드가루(미국), 비건버터 (덴마크)[팜유 X] ,헤이즐넛,캐슈넛,피칸,마카다미아,아몬드,두유,비정제원당,소금 ,베이킹파우더 [대두함유]"
+      }
+    },
+    {
+      "id": "p9_033",
+      "name": "오리지널 르뱅 스콘키",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 비건버터 (덴마크)[팜유 X], 호두, 초코칩, 두유, 비정제원당, 소금, 베이킹파우더",
+        "allergenText": "대두, 호두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "쌀가루(국산),아몬드가루(미국), 비건버터 (덴마크)[팜유 X] ,호두, 초코칩,두유,비정제원당,소금 ,베이킹파우더 [대두함유][호두함유]"
+      }
+    },
+    {
+      "id": "p9_034",
+      "name": "통아몬드 스콘키",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 비건버터 (덴마크)[팜유 X], 아몬드, 초코칩, 두유, 비정제원당, 소금, 베이킹파우더",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "쌀가루(국산),아몬드가루(미국), 비건버터 (덴마크)[팜유 X] ,아몬드 초코칩,두유,비정제원당,소금 ,베이킹파우더 [대두함유]",
+        "fixed": [
+          "아몬드 초코칩 → 아몬드, 초코칩"
+        ]
+      }
+    },
+    {
+      "id": "p9_035",
+      "name": "얼그레이 스콘키",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 비건버터 (덴마크)[팜유 X], 얼그레이 찻잎, 초코칩, 두유, 비정제원당, 소금, 베이킹파우더",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "쌀가루(국산),아몬드가루(미국), 비건버터 (덴마크)[팜유 X] ,얼그레이 찻잎 ,초코칩,두유,비정제원당,소금 ,베이킹파우더 [대두함유]"
+      }
+    },
+    {
+      "id": "p9_036",
+      "name": "흑임자 밤앙금 스콘키",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 비건버터 (덴마크)[팜유 X], 흑임자가루, 밤조림, 밤앙금, 두유, 비정제원당, 소금, 베이킹파우더",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "쌀가루(국산),아몬드가루(미국), 비건버터 (덴마크)[팜유 X] ,흑임자가루,밤조림,밤앙금,두유,비정제원당,소금 ,베이킹파우더 [대두함유]"
+      }
+    },
+    {
+      "id": "p9_037",
+      "name": "시나몬 씨앗 스콘키",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 비건버터 (덴마크)[팜유 X], 시나몬가루, 땅콩, 아몬드, 해바라기씨, 호박씨, 두유, 비정제원당, 소금, 베이킹파우더",
+        "allergenText": "대두, 땅콩"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "쌀가루(국산),아몬드가루(미국), 비건버터 (덴마크)[팜유 X] ,시나몬가루, 땅콩,아몬드,해바라기씨,호박씨,두유,비정제원당,소금 ,베이킹파우더 [대두함유][땅콩함유]"
+      }
+    },
+    {
+      "id": "p9_038",
+      "name": "우베구마 스콘키",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 우베가루(필리핀), 자색고구마 분말, 고구마(국산), 비건버터 (덴마크)[팜유 X], 두유, 비정제원당, 소금, 베이킹파우더",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "쌀가루(국산),아몬드가루(미국),우베가루(필리핀),자색고구마 분말,고구마(국산), 비건버터 (덴마크)[팜유 X] , 두유,비정제원당,소금 ,베이킹파우더 [대두함유]"
+      }
+    },
+    {
+      "id": "p9_039",
+      "name": "비건 초코 크치 스콘키",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 카카오파우더, 비건크림치즈, 슈가파우더, 비건 초코칩3종, 비건버터 (덴마크)[팜유 X], 두유, 비정제원당, 소금, 베이킹파우더",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "쌀가루(국산),아몬드가루(미국),카카오파우더,비건크림치즈,슈가파우더,비건 초코칩3종 ,비건버터 (덴마크)[팜유 X] , 두유,비정제원당,소금 ,베이킹파우더 [대두함유]"
+      }
+    },
+    {
+      "id": "p9_040",
+      "name": "비건 딸기크치 스콘키",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 딸기가루(국산), 피스타치오(미국), 비건크림치즈, 슈가파우더, 비건 초코칩3종, 비건버터 (덴마크)[팜유 X], 두유, 비정제원당, 소금, 베이킹파우더",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "쌀가루(국산),아몬드가루(미국),딸기가루(국산),피스타치오(미국),비건크림치즈,슈가파우더,비건 초코칩3종 ,비건버터 (덴마크)[팜유 X] , 두유,비정제원당,소금 ,베이킹파우더 [대두함유]"
+      }
+    },
+    {
+      "id": "p9_041",
+      "name": "얼그레이 스콘키 (디카페인커피)",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 비건버터 (덴마크)[팜유 X], 디카페인커피, 초코칩, 두유, 비정제원당, 소금, 베이킹파우더",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "쌀가루(국산),아몬드가루(미국), 비건버터 (덴마크)[팜유 X] ,디카페인커피 ,초코칩,두유,비정제원당,소금 ,베이킹파우더 [대두함유]",
+        "note": "원문에 '얼그레이 스콘키'가 두 번 나옵니다. 두 번째 줄(디카페인커피·초코칩)은 이름 뒤에 표시를 붙여 구분했습니다."
+      }
+    },
+    {
+      "id": "p9_042",
+      "name": "비건 황초칩 스콘키",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 비건버터 (덴마크)[팜유 X], 비건체다분말, 초코칩, 두유, 비정제원당, 소금, 베이킹파우더",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "쌀가루(국산),아몬드가루(미국), 비건버터 (덴마크)[팜유 X] ,비건체다분말 ,초코칩,두유,비정제원당,소금 ,베이킹파우더 [대두함유]"
+      }
+    },
+    {
+      "id": "p9_043",
+      "name": "하프당 두바이 스콘키",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 카다이프(국산), 피스타치오 페이스트(미국), 발로나 카카오파우더(프랑스), 비건 초콜릿, 비건버터 (덴마크)[팜유 X], 두유, 비정제원당, 소금, 베이킹파우더",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "쌀가루(국산),아몬드가루(미국),카다이프(국산),피스타치오 페이스트(미국),발로나 카카오파우더(프랑스), 비건 초콜릿, , 비건버터 (덴마크)[팜유 X] , 두유,비정제원당,소금 ,베이킹파우더 [대두함유]"
+      }
+    },
+    {
+      "id": "p9_044",
+      "name": "하프당 솔티드 두바이 스콘키",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 카다이프(국산), 피스타치오 페이스트(미국), 비건 초콜릿, 마카다미아, 비건버터 (덴마크)[팜유 X], 두유, 비정제원당, 소금, 베이킹파우더",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "쌀가루(국산),아몬드가루(미국),카다이프(국산),피스타치오 페이스트(미국), 비건 초콜릿, 마카다미아, 비건버터 (덴마크)[팜유 X] , 두유,비정제원당,소금 ,베이킹파우더 [대두함유]"
+      }
+    },
+    {
+      "id": "p9_045",
+      "name": "하프당 메로나 스콘키",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 비건버터 (덴마크)[팜유 X], 두유, 비정제원당, 슈가파우더, 타피오카전분, 소금, 베이킹파우더, 멜론 페이스트",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "쌀가루(국산),아몬드가루(미국),비건버터 (덴마크)[팜유 X] , 두유,비정제원당,슈가파우더,타피오카전분,소금 ,베이킹파우더,멜론 페이스트[대두함유]"
+      }
+    },
+    {
+      "id": "p9_046",
+      "name": "하프당 후추 올리브 스콘키",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 올리브, 비건버터 (덴마크)[팜유 X], 두유, 비정제원당, 소금, 후추, 베이킹파우더",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "쌀가루(국산),아몬드가루(미국),올리브, 비건버터 (덴마크)[팜유 X] , 두유,비정제원당,소금 ,후추,베이킹파우더 [대두함유]"
+      }
+    },
+    {
+      "id": "p9_047",
+      "name": "하프당 피스타치오 스콘키",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 마카다미아, 피스타치오페이스트(미국), 피스타치오(미국), 비건버터 (덴마크)[팜유 X], 두유, 비정제원당, 소금, 베이킹파우더",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "쌀가루(국산),아몬드가루(미국),마카다미아, 피스타치오페이스트(미국),피스타치오(미국),비건버터 (덴마크)[팜유 X] , 두유,비정제원당,소금 ,베이킹파우더 [대두함유]"
+      }
+    },
+    {
+      "id": "p9_048",
+      "name": "하프당 생레몬 스콘키",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 비건버터 (덴마크)[팜유 X], 두유, 분당, 레몬(칠레), 비정제원당, 소금, 베이킹파우더",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "쌀가루(국산),아몬드가루(미국), 비건버터 (덴마크)[팜유 X] , 두유,분당,레몬(칠레)비정제원당,소금 ,베이킹파우더 [대두함유]",
+        "fixed": [
+          "레몬(칠레)비정제원당 → 레몬(칠레), 비정제원당"
+        ]
+      }
+    },
+    {
+      "id": "p9_049",
+      "name": "하프당 육쪽마늘 스콘키",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 비건버터 (덴마크)[팜유 X], 두유, 마늘(국산), 비정제원당, 소금, 베이킹파우더",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "쌀가루(국산),아몬드가루(미국), 비건버터 (덴마크)[팜유 X] , 두유,마늘(국산),비정제원당,소금 ,베이킹파우더 [대두함유]"
+      }
+    },
+    {
+      "id": "p9_050",
+      "name": "하프당 카라멜 팝콘 스콘키",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 비건버터 (덴마크)[팜유 X], 두유, 헤이즐넛, 코코넛밀크, 비정제원당, 소금, 베이킹파우더",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "쌀가루(국산),아몬드가루(미국), 비건버터 (덴마크)[팜유 X] , 두유,헤이즐넛,코코넛밀크,비정제원당,소금 ,베이킹파우더 [대두함유]"
+      }
+    },
+    {
+      "id": "p9_051",
+      "name": "하프당 호지 마카다미아 스콘키",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 비건버터 (덴마크)[팜유 X], 두유, 호지가루(국산), 마카다미아, 비정제원당, 소금, 베이킹파우더",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "쌀가루(국산),아몬드가루(미국), 비건버터 (덴마크)[팜유 X] , 두유,호지가루(국산),마카다미아,비정제원당,소금 ,베이킹파우더 [대두함유]"
+      }
+    },
+    {
+      "id": "p9_052",
+      "name": "하프당 호지 초코칩 스콘키",
+      "baseYield": 1,
+      "safetyStock": 0,
+      "sample": false,
+      "labelOnly": true,
+      "ingredients": [],
+      "label": {
+        "foodType": "빵류",
+        "content": "110 ± 5 g",
+        "storage": "실온보관 시 3일 이내, 냉동보관 시 2주 이내",
+        "shelfLife": "수령일로부터 2주 이내(냉동보관 시)",
+        "facilityWarning": true,
+        "facilityText": "이 제품은 대두, 땅콩, 호두 및 기타 견과류를 사용한 제품과 같은 제조시설에서 제조하고 있습니다.",
+        "ingredientText": "쌀가루(국산), 아몬드가루(미국), 비건버터 (덴마크)[팜유 X], 두유, 호지가루(국산), 초코칩, 비정제원당, 소금, 베이킹파우더",
+        "allergenText": "대두"
+      },
+      "source": {
+        "url": "https://oven-bbangvegan.web.app/product/9",
+        "text": "쌀가루(국산),아몬드가루(미국), 비건버터 (덴마크)[팜유 X] , 두유,호지가루(국산) 초코칩,비정제원당,소금 ,베이킹파우더 [대두함유]",
+        "fixed": [
+          "호지가루(국산) 초코칩 → 호지가루(국산), 초코칩"
+        ]
+      }
+    }
+  ]
+}
