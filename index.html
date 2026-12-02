@@ -2606,10 +2606,10 @@
             '<table class="total-table">' +
               '<thead><tr><th scope="col">재료</th><th scope="col">이번 주 필요량</th></tr></thead>' +
               '<tbody>' +
-                totals.map(function (t) {
+                (totals.map(function (t) {
                   return '<tr><th scope="row">' + esc(t.name) + '</th><td>' + amountHtml(t.amount, t.unit) + '</td></tr>';
                 }).join('') ||
-                '<tr><td colspan="2" class="dim">배합량이 입력된 제품이 없어 합산할 재료가 없어요. 레시피 관리에서 재료와 양을 넣어 주세요.</td></tr>' +
+                '<tr><td colspan="2" class="dim">배합량이 입력된 제품이 없어 합산할 재료가 없어요. 레시피 관리에서 재료와 양을 넣어 주세요.</td></tr>') +
               '</tbody>' +
             '</table>' +
             '<p class="total-note">재료 ' + totals.length + '가지 · 제품 ' + sheets.length + '종 · 총 ' + fmtNum(totalQty) + '개</p>' +
