@@ -462,22 +462,28 @@
     display:flex;flex-direction:column;justify-content:flex-start;
     font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
     letter-spacing:-.012em;
+    /* 열전사 라벨기는 회색을 흑백으로 끊어 찍어서, 회색·얇은 획은 연하게 날아갑니다.
+       스티커 안은 전부 순수 검정(#000) + 굵은 획으로만 찍습니다. */
+    font-weight:700;
+    -webkit-font-smoothing:auto;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
   }
   /* flex 안에서 줄이 눌려 찌그러지지 않도록 (넘침은 스크립트가 글자 크기로 맞춤) */
   .label-box > *{flex:0 0 auto}
   .label-title{
-    font-size:calc(10.2pt * var(--s));font-weight:800;line-height:1.14;
-    text-align:center;color:#000;margin:0 0 .7mm;
+    font-size:calc(10.6pt * var(--s));font-weight:900;line-height:1.12;
+    text-align:center;color:#000;margin:0 0 .6mm;padding:0 0 .6mm;
+    border-bottom:2px solid #000;   /* 1.5px는 브라우저가 1px로 반올림해 얇아져서 2px(≈0.53mm) */
     word-break:keep-all;overflow-wrap:anywhere;
   }
   .label-lines{
-    font-size:calc(5.5pt * var(--s));line-height:1.25;color:#000;
+    font-size:calc(5.5pt * var(--s));line-height:1.24;color:#000;font-weight:700;
     word-break:keep-all;overflow-wrap:anywhere;
   }
   .label-lines .lrow{margin:0 0 .2mm}
   .label-lines .lk{font-weight:800}
   .label-warn{
-    margin:.4mm 0 0;font-size:calc(5.5pt * var(--s));line-height:1.25;color:#000;
+    margin:.4mm 0 0;font-size:calc(5.5pt * var(--s));line-height:1.24;color:#000;font-weight:700;
     word-break:keep-all;overflow-wrap:anywhere;
   }
   /* 인쇄용: 화면 밖에 두고 레이아웃만 계산해 두었다가(글자 크기 자동 맞춤) 인쇄할 때 꺼내 씁니다. */
@@ -515,6 +521,15 @@
       visibility:visible;padding:0;margin:0;
     }
     body.print-sticker .label-box{box-shadow:none}
+    /* 인쇄에서도 미리보기와 똑같이 순수 검정·굵은 획으로 (브라우저가 색을 흐리게 바꾸지 않도록) */
+    body.print-sticker .label-box,
+    body.print-sticker .label-box *{
+      color:#000 !important;
+      -webkit-font-smoothing:auto !important;
+      -webkit-print-color-adjust:exact !important;
+      print-color-adjust:exact !important;
+    }
+    body.print-sticker .label-title{border-bottom:2px solid #000 !important}
     #view-calc .section-head{display:none !important}
     .topbar,.settings-card,.hint-card,.privacy-card,.foot-note,.manage-view,.manage-toolbar,.manage-note,.manage-guide,.manage-list,
     #view-manage,.toast,.empty-state .btn{display:none !important}
