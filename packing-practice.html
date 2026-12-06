@@ -228,7 +228,7 @@ svg{display:block}
 #boxG{--flap:#E4B884;--flap2:#DDB07A;--rim:#CE9A61;--rimD:#B27E47;--floor:#C99C66;--floorD:#AD8149;--line:#95662F;--flute:#8A5A2A;--lip:#F2D8B2}
 #boxG[data-box="none"]{--flap:#E7C094;--flap2:#E0B98B;--rim:#D2A470;--rimD:#B98B58;--floor:#CDA471;--floorD:#B08753;--line:#9A7040;--flute:#8F6636;--lip:#F5DFC0}
 #boxG[data-box="paper"]{--flap:#E2B37C;--flap2:#DAAA70;--rim:#CB9557;--rimD:#AE7A42;--floor:#C5975E;--floorD:#A87A43;--line:#8F5F28;--flute:#835526;--lip:#F0D4AC}
-#boxG[data-box="ice"]{--flap:#FAFDFF;--flap2:#F2F8FC;--rim:#E8F2F8;--rimD:#C6D9E6;--floor:#FFFFFF;--floorD:#D8E7F0;--line:#B7CCDB;--flute:#A8C1D2;--lip:#FFFFFF}
+#boxG[data-box="ice"]{--flap:#FAFDFF;--flap2:#F2F8FC;--rim:#E8F2F8;--rimD:#C6D9E6;--floor:#E7F1F8;--floorD:#B4CDDF;--line:#B7CCDB;--flute:#A8C1D2;--lip:#FFFFFF}
 .foamFx{opacity:0;transition:opacity .5s ease}
 #boxG[data-box="ice"] .foamFx{opacity:.38}
 
@@ -290,6 +290,39 @@ svg{display:block}
   transition:transform .84s cubic-bezier(.36,.02,.6,1),opacity .62s ease .16s}
 #boxG.tearing #tapeV{transform:translate(20px,-96px) rotate(12deg);opacity:0;
   transition:transform .8s cubic-bezier(.36,.02,.6,1),opacity .6s ease .1s}
+
+/* ---------- 아이스박스 (스티로폼) ---------- */
+.iceOnly{display:none}
+#boxG[data-box="ice"] .iceOnly{display:inline}
+#boxG[data-box="ice"] #flaps,
+#boxG[data-box="ice"] #lidL,
+#boxG[data-box="ice"] #lidR,
+#boxG[data-box="ice"] #lidT,
+#boxG[data-box="ice"] #lidB,
+#boxG[data-box="ice"] #paperRim,
+#boxG[data-box="ice"] #tapeH,
+#boxG[data-box="ice"] #tapeV{display:none}
+
+#boxG[data-box="ice"] #padG{clip-path:url(#icePadClip)}
+
+#iceLidG{transform-box:view-box;transform-origin:200px 412px;
+  transform:translateY(-190px) rotate(-1.4deg) scale(.975);opacity:0;
+  transition:transform .95s cubic-bezier(.34,1.03,.4,1),opacity .5s ease}
+#boxG.ice-closed #iceLidG{transform:none;opacity:1;
+  transition:transform .84s cubic-bezier(.24,.92,.32,1),opacity .4s ease}
+
+#iceTapeL,#iceTapeR,#iceTapeRing{transform-box:view-box;opacity:0;
+  transition:opacity .3s ease,transform .44s cubic-bezier(.3,1.1,.4,1)}
+#iceTapeL{transform-origin:61px 412px;transform:scaleX(0)}
+#iceTapeR{transform-origin:339px 412px;transform:scaleX(0)}
+#iceTapeRing{transform-origin:200px 412px;transform:scale(1.04)}
+#iceTapeL.on,#iceTapeR.on,#iceTapeRing.on{opacity:1;transform:none}
+#boxG.tearing #iceTapeL{transform:translate(-56px,-52px) rotate(-26deg);opacity:0;
+  transition:transform .9s cubic-bezier(.36,.02,.6,1),opacity .72s ease .1s}
+#boxG.tearing #iceTapeR{transform:translate(56px,-52px) rotate(26deg);opacity:0;
+  transition:transform .9s cubic-bezier(.36,.02,.6,1),opacity .72s ease .1s}
+#boxG.tearing #iceTapeRing{transform:translate(0,-92px) rotate(5deg) scale(1.04);opacity:0;
+  transition:transform .95s cubic-bezier(.36,.02,.6,1),opacity .76s ease .08s}
 
 /* 스포트라이트 */
 #revealGlow{opacity:0;transition:opacity .8s ease}
@@ -379,6 +412,54 @@ svg{display:block}
           <stop offset="1" stop-color="#98200F" stop-opacity=".84"/>
         </linearGradient>
         <clipPath id="innerClip"><rect x="78" y="296" width="244" height="232" rx="3"/></clipPath>
+        <clipPath id="icePadClip"><rect x="89" y="307" width="222" height="210" rx="9"/></clipPath>
+
+        <!-- ===== 아이스박스(스티로폼) 전용 ===== -->
+        <pattern id="styro" width="7" height="7" patternUnits="userSpaceOnUse">
+          <circle cx="1.7" cy="1.6" r=".7" fill="#B7CFDF" opacity=".5"/>
+          <circle cx="5.1" cy="3.3" r=".55" fill="#FFFFFF" opacity=".95"/>
+          <circle cx="3.3" cy="5.9" r=".6" fill="#C4D9E7" opacity=".45"/>
+          <circle cx="6.3" cy="6.1" r=".45" fill="#AFC9DA" opacity=".4"/>
+        </pattern>
+        <linearGradient id="iceBodyShade" x1="0" y1="0" x2=".45" y2="1">
+          <stop offset="0" stop-color="#FFFFFF"/>
+          <stop offset=".55" stop-color="#F8FCFF" stop-opacity=".92"/>
+          <stop offset="1" stop-color="#D7E7F2" stop-opacity=".9"/>
+        </linearGradient>
+        <linearGradient id="iceCavityShade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#6E8EA6" stop-opacity=".5"/>
+          <stop offset=".16" stop-color="#A9C6D8" stop-opacity=".22"/>
+          <stop offset=".5" stop-color="#FFFFFF" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="iceWallG" x1="0" y1="0" x2=".3" y2="1">
+          <stop offset="0" stop-color="#FFFFFF"/>
+          <stop offset=".5" stop-color="#F5FAFE"/>
+          <stop offset="1" stop-color="#DCEBF4"/>
+        </linearGradient>
+        <linearGradient id="iceLidTopG" x1="0" y1="0" x2=".3" y2="1">
+          <stop offset="0" stop-color="#FFFFFF"/>
+          <stop offset=".62" stop-color="#FDFEFF"/>
+          <stop offset="1" stop-color="#EAF3F9"/>
+        </linearGradient>
+        <radialGradient id="iceDomeG" cx=".4" cy=".34" r=".78">
+          <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+          <stop offset=".55" stop-color="#FFFFFF" stop-opacity="0"/>
+          <stop offset=".86" stop-color="#B9D2E2" stop-opacity=".16"/>
+          <stop offset="1" stop-color="#9FBBCE" stop-opacity=".3"/>
+        </radialGradient>
+        <linearGradient id="iceLidBandG" x1="0" y1="0" x2=".1" y2="1">
+          <stop offset="0" stop-color="#F6FBFE"/>
+          <stop offset=".42" stop-color="#DCEBF4"/>
+          <stop offset="1" stop-color="#B2CBDE"/>
+        </linearGradient>
+        <mask id="iceRimMask">
+          <rect x="62" y="280" width="276" height="264" rx="18" fill="#fff"/>
+          <rect x="88" y="306" width="224" height="212" rx="10" fill="#000"/>
+        </mask>
+        <mask id="iceRingMask">
+          <rect x="68" y="286" width="264" height="252" rx="14" fill="#fff"/>
+          <rect x="82" y="300" width="236" height="224" rx="7" fill="#000"/>
+        </mask>
 
         <g id="ck">
           <ellipse rx="17" ry="17" fill="#D8913C"/>
@@ -450,6 +531,17 @@ svg{display:block}
               <path d="M380 272 L380 552" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="1.2"/>
               <path d="M348 340 L376 336 M348 412 L380 412 M348 484 L376 488" stroke="var(--line)" stroke-opacity=".12" stroke-width="1"/>
             </g>
+          </g>
+
+          <!-- ===== 아이스박스 본체 (스티로폼 · 날개 없음) ===== -->
+          <g id="iceBodyG" class="iceOnly">
+            <rect x="62" y="280" width="276" height="264" rx="18" fill="#FFFFFF"/>
+            <rect x="62" y="280" width="276" height="264" rx="18" fill="url(#iceBodyShade)"/>
+            <rect x="62" y="280" width="276" height="264" rx="18" fill="url(#styro)" opacity=".55"/>
+            <!-- 오목한 안쪽 공간 -->
+            <rect x="88" y="306" width="224" height="212" rx="10" fill="#E7F1F8"/>
+            <rect x="88" y="306" width="224" height="212" rx="10" fill="url(#iceCavityShade)"/>
+            <rect x="88" y="306" width="224" height="212" rx="10" fill="none" stroke="#7E9FB6" stroke-opacity=".3" stroke-width="8" filter="url(#soft2)"/>
           </g>
 
           <!-- 상자 속 -->
@@ -586,12 +678,27 @@ svg{display:block}
             <path d="M74 532 L326 532" stroke="#000" stroke-opacity=".1" stroke-width="1.4"/>
           </g>
 
+          <!-- ===== 아이스박스 두꺼운 테두리(턱) ===== -->
+          <g id="iceRimG" class="iceOnly">
+            <rect x="62" y="280" width="276" height="264" rx="18" fill="url(#iceWallG)" mask="url(#iceRimMask)"/>
+            <rect x="62" y="280" width="276" height="264" rx="18" fill="url(#styro)" opacity=".5" mask="url(#iceRimMask)"/>
+            <rect x="62" y="280" width="276" height="264" rx="18" fill="none" stroke="#B0C9D9" stroke-width="1.5"/>
+            <rect x="64.4" y="282.4" width="271.2" height="259.2" rx="16" fill="none" stroke="#FFFFFF" stroke-width="1.4" opacity=".9"/>
+            <!-- 안쪽 테두리(턱) -->
+            <rect x="88" y="306" width="224" height="212" rx="10" fill="none" stroke="#AFC9D9" stroke-width="2.4"/>
+            <rect x="90.8" y="308.8" width="218.4" height="206.4" rx="8.4" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity=".95"/>
+            <!-- 뚜껑이 얹히는 홈 -->
+            <rect x="82" y="300" width="236" height="224" rx="14" fill="none" stroke="#C3D8E6" stroke-width="1.1" stroke-opacity=".8"/>
+          </g>
+
           <!-- 상자 벽(테두리) -->
+          <g id="paperRim">
           <path d="M68 286 H332 V538 H68 Z M78 296 H322 V528 H78 Z" fill="var(--rim)" fill-rule="evenodd"/>
           <path d="M68 286 H332 V538 H68 Z M78 296 H322 V528 H78 Z" fill="url(#foam)" fill-rule="evenodd" class="foamFx"/>
           <path d="M73 291 H327 V533 H73 Z" fill="none" stroke="var(--flute)" stroke-opacity=".22" stroke-width="1.1" stroke-dasharray="1 5.2"/>
           <rect x="68" y="286" width="264" height="252" fill="none" stroke="var(--rimD)" stroke-opacity=".6" stroke-width="1.3"/>
           <rect x="78" y="296" width="244" height="232" fill="none" stroke="var(--floorD)" stroke-opacity=".55" stroke-width="1.2"/>
+          </g>
 
           <!-- 빨간 테이프 -->
           <g id="tapeH">
@@ -603,6 +710,70 @@ svg{display:block}
             <path d="M187 288 L213 288 L213 536 L187 536 Z" fill="url(#tapeRedV)"/>
             <path d="M191 292 L191 532" stroke="#FFFFFF" stroke-opacity=".42" stroke-width="2"/>
             <path d="M187 288 L213 288 L213 536 L187 536 Z" fill="none" stroke="#8E2A1E" stroke-opacity=".55" stroke-width=".9"/>
+          </g>
+
+          <!-- ===== 아이스박스 뚜껑 (본체 테두리 위에 쏙 덮임) ===== -->
+          <g id="iceLidG" class="iceOnly">
+            <!-- 본체 테두리에 지는 그림자 -->
+            <rect x="68" y="288" width="264" height="248" rx="14" fill="none" stroke="#4E7E9C" stroke-opacity=".28" stroke-width="7" filter="url(#soft2)"/>
+            <!-- 뚜껑 옆면(리프) = 본체와 맞닿는 이음새 -->
+            <rect x="74" y="292" width="252" height="240" rx="12" fill="url(#iceLidBandG)"/>
+            <rect x="74" y="292" width="252" height="240" rx="12" fill="url(#styro)" opacity=".6"/>
+            <rect x="74" y="292" width="252" height="240" rx="12" fill="none" stroke="#A6C2D4" stroke-width="1.6"/>
+            <rect x="76.4" y="294.4" width="247.2" height="235.2" rx="10" fill="none" stroke="#FFFFFF" stroke-width="1.3" opacity=".9"/>
+            <!-- 뚜껑 윗면 -->
+            <rect x="94" y="312" width="212" height="200" rx="8" fill="url(#iceLidTopG)"/>
+            <rect x="94" y="312" width="212" height="200" rx="8" fill="url(#iceDomeG)"/>
+            <rect x="94" y="312" width="212" height="200" rx="8" fill="url(#styro)" opacity=".45"/>
+            <rect x="94" y="312" width="212" height="200" rx="8" fill="none" stroke="#9FBBCE" stroke-width="3" opacity=".26"/>
+            <rect x="94" y="312" width="212" height="200" rx="8" fill="none" stroke="#A9C3D5" stroke-width="1.5"/>
+            <rect x="96" y="314" width="208" height="196" rx="7" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity=".95"/>
+            <!-- 뚜껑 윗면 성형 홈 -->
+            <rect x="106" y="324" width="188" height="176" rx="6" fill="none" stroke="#D5E5EF" stroke-width="1.6"/>
+            <rect x="106" y="326" width="188" height="174" rx="6" fill="none" stroke="#FFFFFF" stroke-width="1" opacity=".9"/>
+            <!-- 앞쪽 리프 두께 그림자 -->
+            <path d="M84 526 H316" stroke="#8FADC1" stroke-opacity=".3" stroke-width="2.4"/>
+          </g>
+
+          <!-- ===== 빨간 테이프 · 뚜껑과 본체가 맞닿는 옆면 이음새 ===== -->
+          <g id="iceTapeL" class="iceOnly">
+            <rect x="60" y="336" width="30" height="152" rx="2.5" fill="url(#tapeRedV)"/>
+            <rect x="60" y="336" width="30" height="152" rx="2.5" fill="none" stroke="#95291C" stroke-opacity=".55" stroke-width=".9"/>
+            <path d="M67 340 V484" stroke="#FFD2C9" stroke-opacity=".5" stroke-width="2"/>
+            <path d="M83 340 V484" stroke="#7C1E12" stroke-opacity=".22" stroke-width="1.4"/>
+            <path d="M61 372 Q70 378 61 386 M61 440 Q70 446 61 454" fill="none" stroke="#7C1E12" stroke-opacity=".2" stroke-width="1.1"/>
+          </g>
+          <g id="iceTapeR" class="iceOnly">
+            <rect x="310" y="336" width="30" height="152" rx="2.5" fill="url(#tapeRedV)"/>
+            <rect x="310" y="336" width="30" height="152" rx="2.5" fill="none" stroke="#95291C" stroke-opacity=".55" stroke-width=".9"/>
+            <path d="M317 340 V484" stroke="#FFD2C9" stroke-opacity=".5" stroke-width="2"/>
+            <path d="M333 340 V484" stroke="#7C1E12" stroke-opacity=".22" stroke-width="1.4"/>
+            <path d="M339 372 Q330 378 339 386 M339 440 Q330 446 339 454" fill="none" stroke="#7C1E12" stroke-opacity=".2" stroke-width="1.1"/>
+          </g>
+          <g id="iceTapeRing" class="iceOnly">
+            <!-- 테이프 밑 그림자 (테이프가 표면에 붙어 있게) -->
+            <rect x="82" y="300" width="236" height="224" rx="7" fill="none" stroke="#5A1E12" stroke-opacity=".24" stroke-width="4" filter="url(#soft2)"/>
+            <rect x="68" y="286" width="264" height="252" rx="14" fill="none" stroke="#4E7E9C" stroke-opacity=".2" stroke-width="4" filter="url(#soft2)"/>
+            <rect x="68" y="286" width="264" height="252" rx="14" fill="url(#tapeRed)" mask="url(#iceRingMask)"/>
+            <rect x="70" y="288" width="260" height="248" rx="13" fill="none" stroke="#FFD2C9" stroke-opacity=".42" stroke-width="1.3" mask="url(#iceRingMask)"/>
+            <rect x="68" y="286" width="264" height="252" rx="14" fill="none" stroke="#8E2A1E" stroke-opacity=".55" stroke-width=".9"/>
+            <!-- 테이프 광 -->
+            <g mask="url(#iceRingMask)">
+              <path d="M96 286 L140 286 L96 500 L52 500 Z" fill="#FFFFFF" opacity=".08"/>
+              <path d="M250 538 L286 538 L310 470 L274 470 Z" fill="#FFFFFF" opacity=".07"/>
+            </g>
+            <!-- 네 모서리 테이프 이음매 -->
+            <g stroke="#7C1E12" stroke-opacity=".38" stroke-width="1.3" stroke-linecap="round" mask="url(#iceRingMask)">
+              <path d="M70 304 L88 286"/>
+              <path d="M312 286 L330 304"/>
+              <path d="M70 520 L88 538"/>
+              <path d="M312 538 L330 520"/>
+            </g>
+            <!-- 테이프 주름 -->
+            <g fill="none" stroke="#7C1E12" stroke-opacity=".15" stroke-width="1" mask="url(#iceRingMask)">
+              <path d="M126 287 Q132 294 126 301"/>
+              <path d="M276 523 Q282 530 276 537"/>
+            </g>
           </g>
         </g>
         </g>
@@ -680,6 +851,7 @@ svg{display:block}
   var scene = $("scene"), boxG = $("boxG");
   var padG = $("padG"), cookieG = $("cookieG"), wrapAir = $("wrapAir"), wrapPaper = $("wrapPaper");
   var icePack = $("icePack"), tapeV = $("tapeV"), tapeH = $("tapeH");
+  var iceTapeL = $("iceTapeL"), iceTapeR = $("iceTapeR"), iceTapeRing = $("iceTapeRing");
   var postcard = $("postcard"), doneBubble = $("doneBubble");
   var revealGlow = $("revealGlow"), sparkles = $("sparkles");
   var cardEl = $("card"), chipEl = $("chip"), chipTxt = $("chipTxt"), badgeEl = $("badge"), pillEl = $("stepPill");
@@ -784,6 +956,18 @@ svg{display:block}
     ]}
   };
 
+  /* 아이스박스는 뚜껑·본체가 맞닿는 옆면 이음새에 붙인다 */
+  function tapeStep(){
+    if(ST.box === "ice"){
+      return { tag: "6 / 6 · 테이프", q: "테이프는 어떻게 붙일까요?",
+        sub: "스티로폼 뚜껑을 덮었어요.<br>뚜껑과 본체가 맞닿는 옆면에 붙여요.", opts: [
+        { v: "line", t: "옆면에 일자로 붙이기", s: "좌우 이음새에 한 줄씩", ic: "tapeLine" },
+        { v: "cross", t: "네 면 꼼꼼히 붙이기", s: "네 옆면 이음새를 빙 둘러", ic: "tapeCross" }
+      ]};
+    }
+    return STEPS[6];
+  }
+
   var ST = null;
   function newState(){
     return { step: 0, box: null, pad: false, wrap: null, ice: false, card: false, tape: null, busy: false };
@@ -865,6 +1049,10 @@ svg{display:block}
   }
 
   function closeLid(){
+    if(ST.box === "ice"){
+      boxG.classList.add("ice-closed");
+      return wait(900);
+    }
     boxG.classList.add("cl1");
     return wait(430).then(function(){
       boxG.classList.add("cl2");
@@ -872,6 +1060,10 @@ svg{display:block}
     });
   }
   function openLid(){
+    if(ST.box === "ice"){
+      boxG.classList.remove("ice-closed");
+      return wait(920);
+    }
     boxG.classList.remove("cl2");
     return wait(480).then(function(){
       boxG.classList.remove("cl1");
@@ -933,12 +1125,12 @@ svg{display:block}
   async function enterTape(){
     ST.step = 6;
     setPill("6 / 6");
-    showChip("박스 뚜껑을 덮고 있어요");
+    showChip(ST.box === "ice" ? "스티로폼 뚜껑을 덮고 있어요" : "박스 뚜껑을 덮고 있어요");
     SFX.crinkle();
     await closeLid();
     await wait(240);
     hideChip();
-    var c = STEPS[6];
+    var c = tapeStep();
     showCard({ eyebrow: c.tag, q: c.q, sub: c.sub, opts: c.opts });
   }
 
@@ -946,12 +1138,25 @@ svg{display:block}
     ST.tape = v;
     showChip("테이프를 붙이고 있어요");
     SFX.rip();
-    tapeH.classList.add("on");
-    await wait(520);
-    if(v === "cross"){
-      SFX.rip();
-      tapeV.classList.add("on");
+    if(ST.box === "ice"){
+      if(v === "cross"){
+        iceTapeRing.classList.add("on");
+        await wait(660);
+      } else {
+        iceTapeL.classList.add("on");
+        await wait(320);
+        SFX.rip();
+        iceTapeR.classList.add("on");
+        await wait(380);
+      }
+    } else {
+      tapeH.classList.add("on");
       await wait(520);
+      if(v === "cross"){
+        SFX.rip();
+        tapeV.classList.add("on");
+        await wait(520);
+      }
     }
     await wait(180);
     hideChip();
@@ -979,12 +1184,12 @@ svg{display:block}
     await wait(250);
     SFX.tap();
 
-    showChip("고객이 테이프를 뜯고 있어요");
+    showChip(ST.box === "ice" ? "고객이 옆면 테이프를 뜯고 있어요" : "고객이 테이프를 뜯고 있어요");
     boxG.classList.add("tearing");
     SFX.rip();
-    await wait(840);
+    await wait(ST.box === "ice" ? 960 : 840);
 
-    showChip("박스 뚜껑을 열어요");
+    showChip(ST.box === "ice" ? "스티로폼 뚜껑을 들어 열어요" : "박스 뚜껑을 열어요");
     await openLid();
     await wait(240);
 
@@ -1037,7 +1242,9 @@ svg{display:block}
         { k: "쿠키", v: ST.wrap === "air" ? "에어캡 감쌈" : ST.wrap === "paper" ? "종이로 감쌈" : "그대로 담음" },
         { k: "아이스팩", v: ST.ice ? "넣음" : "넣지 않음" },
         { k: "엽서", v: ST.card ? "'맛있게 먹는 법'" : "넣지 않음" },
-        { k: "테이프", v: ST.tape === "cross" ? "십자(+)로 붙임" : "가로 한 줄로 붙임" }
+        { k: "테이프", v: ST.tape === "cross"
+            ? (ST.box === "ice" ? "네 면 빙 둘러 붙임" : "십자(+)로 붙임")
+            : (ST.box === "ice" ? "옆면 한 줄로 붙임" : "가로 한 줄로 붙임") }
       ],
       primary: "다시 포장해보기",
       note: "정답은 없어요. 내 방식대로 포장하면 됩니다."
@@ -1066,7 +1273,7 @@ svg{display:block}
     hideChip(); hideBadge();
     sparkles.classList.remove("on");
     doneBubble.classList.remove("on");
-    boxG.classList.remove("cl1", "cl2", "tearing");
+    boxG.classList.remove("cl1", "cl2", "tearing", "ice-closed");
     boxG.setAttribute("data-box", "none");
     padG.classList.remove("on");
     cookieG.classList.remove("on", "reveal");
@@ -1076,6 +1283,9 @@ svg{display:block}
     postcard.classList.remove("on", "lift");
     tapeV.classList.remove("on");
     tapeH.classList.remove("on");
+    iceTapeL.classList.remove("on");
+    iceTapeR.classList.remove("on");
+    iceTapeRing.classList.remove("on");
     scene.classList.remove("zoom");
     revealGlow.classList.remove("on");
     hideCard();
