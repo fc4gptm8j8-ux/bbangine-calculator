@@ -119,10 +119,12 @@ svg{display:block}
   background:none;border:0;box-shadow:none;
   -webkit-backdrop-filter:none;backdrop-filter:none;
   text-shadow:
-    0 0 3px rgba(255,252,244,1),
-    0 0 3px rgba(255,252,244,1),
-    0 0 9px rgba(255,252,244,.96),
-    0 0 20px rgba(255,252,244,.8),
+    0 0 1px rgba(255,252,244,1),
+    0 0 2px rgba(255,252,244,1),
+    0 0 4px rgba(255,252,244,1),
+    0 0 8px rgba(255,252,244,.98),
+    0 0 16px rgba(255,252,244,.92),
+    0 0 26px rgba(255,252,244,.8),
     0 1px 1px rgba(255,252,244,1);
   opacity:0;
   transition:opacity .26s ease,transform .34s cubic-bezier(.2,1.1,.4,1);
@@ -171,8 +173,10 @@ svg{display:block}
 }
 .opt-ic svg{width:21px;height:21px}
 .opt-tx{display:flex;flex-direction:column;gap:0;min-width:0}
-.opt-tx b{font-size:14px;font-weight:900;letter-spacing:-.01em;color:#3A2619;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.opt-tx i{font-style:normal;font-size:10px;font-weight:700;color:#7A5438;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opt-tx b{font-size:14px;font-weight:900;letter-spacing:-.01em;color:#3A2619;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  text-shadow:0 0 2px rgba(255,252,244,1),0 0 4px rgba(255,252,244,1),0 0 9px rgba(255,252,244,.95),0 0 18px rgba(255,252,244,.8)}
+.opt-tx i{font-style:normal;font-size:10.5px;font-weight:800;color:#5C3B22;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  text-shadow:0 0 2px rgba(255,252,244,1),0 0 3px rgba(255,252,244,1),0 0 6px rgba(255,252,244,.98),0 0 12px rgba(255,252,244,.85)}
 .opt-ar{margin-left:auto;flex:none;color:rgba(80,52,26,.45);font-size:15px;line-height:1}
 
 /* 기본 버튼 */
@@ -262,6 +266,20 @@ svg{display:block}
 #icePack.on{opacity:1;transform:none}
 #icePack.lift{opacity:0;transform:translate(128px,-150px) rotate(20deg) scale(.9);
   transition:transform 1s cubic-bezier(.4,.05,.6,1),opacity .85s ease .12s}
+
+/* 안내 엽서 : 위에서 내용물 위로 내려앉는다 */
+#postcard{transform-box:view-box;transform-origin:216px 394px;opacity:0;
+  transform:translate(6px,-152px) rotate(11deg) scale(.9);
+  transition:opacity .28s ease,transform .62s cubic-bezier(.2,1.3,.4,1)}
+#postcard.on{opacity:1;transform:none}
+#postcard.lift{opacity:0;transform:translate(64px,-178px) rotate(24deg) scale(.94);
+  transition:transform 1.05s cubic-bezier(.35,.05,.6,1),opacity .9s ease .12s}
+
+/* 완료 말풍선 */
+#doneBubble{transform-box:view-box;transform-origin:200px 240px;opacity:0;
+  transform:translate(0,-12px) scale(.8);
+  transition:opacity .28s ease,transform .6s cubic-bezier(.2,1.6,.4,1)}
+#doneBubble.on{opacity:1;transform:none}
 
 /* 테이프 (빨간 반투명) */
 #tapeH,#tapeV{transform-box:view-box;transition:transform .4s cubic-bezier(.3,1,.4,1),opacity .22s}
@@ -372,6 +390,7 @@ svg{display:block}
           <ellipse cx="-4" cy="6.5" rx="2.2" ry="1.8" fill="#4E2C11"/>
           <ellipse cx=".5" cy="1" rx="1.9" ry="1.5" fill="#60371A" opacity=".8"/>
           <ellipse cx="0" cy="0" rx="16" ry="16" fill="none" stroke="#E8AE60" stroke-width=".8" opacity=".45"/>
+          <path d="M-13.5 -7.5 Q-12 -14.5 -3.5 -16.4" fill="none" stroke="#FFEFC9" stroke-width="2.6" stroke-opacity=".55" stroke-linecap="round"/>
         </g>
       </defs>
 
@@ -450,56 +469,92 @@ svg{display:block}
 
             <!-- 쿠키 세트 -->
             <g id="cookieG">
-              <rect x="134" y="358" width="140" height="120" rx="11" fill="#7A4A1E" opacity=".16" filter="url(#soft2)"/>
-              <rect x="130" y="352" width="140" height="120" rx="9" fill="#E6CA9D"/>
-              <rect x="130" y="352" width="140" height="120" rx="9" fill="none" stroke="#C9A46E" stroke-width="1.4"/>
-              <rect x="136" y="358" width="128" height="108" rx="6" fill="#FBF3E2"/>
-              <rect x="136" y="358" width="128" height="108" rx="6" fill="none" stroke="#E0CBA6" stroke-width="1"/>
-              <use href="#ck" transform="translate(160,388) scale(.97)"/>
-              <use href="#ck" transform="translate(200,388) scale(.97)"/>
-              <use href="#ck" transform="translate(240,388) scale(.97)"/>
-              <use href="#ck" transform="translate(160,440) scale(.97)"/>
-              <use href="#ck" transform="translate(200,440) scale(.97)"/>
-              <use href="#ck" transform="translate(240,440) scale(.97)"/>
+              <rect x="104" y="347" width="200" height="138" rx="12" fill="#7A4A1E" opacity=".18" filter="url(#soft2)"/>
+              <rect x="100" y="343" width="200" height="138" rx="11" fill="#E6CA9D"/>
+              <rect x="100" y="343" width="200" height="138" rx="11" fill="none" stroke="#C9A46E" stroke-width="1.6"/>
+              <rect x="106" y="349" width="188" height="126" rx="8" fill="#FBF3E2"/>
+              <rect x="106" y="349" width="188" height="126" rx="8" fill="none" stroke="#E0CBA6" stroke-width="1"/>
+              <use href="#ck" transform="translate(138,381) scale(1.65)"/>
+              <use href="#ck" transform="translate(200,381) scale(1.65)"/>
+              <use href="#ck" transform="translate(262,381) scale(1.65)"/>
+              <use href="#ck" transform="translate(138,443) scale(1.65)"/>
+              <use href="#ck" transform="translate(200,443) scale(1.65)"/>
+              <use href="#ck" transform="translate(262,443) scale(1.65)"/>
             </g>
 
             <!-- 에어캡 -->
             <g id="wrapAir">
-              <rect x="122" y="344" width="156" height="136" rx="16" fill="#EAF4F9" fill-opacity=".55"/>
-              <rect x="122" y="344" width="156" height="136" rx="16" fill="url(#bub)" opacity=".6"/>
-              <rect x="122" y="344" width="156" height="136" rx="16" fill="none" stroke="#A4C2D2" stroke-width="1.3"/>
-              <path d="M144 344 L144 480" stroke="#FFFFFF" stroke-opacity=".65" stroke-width="2.4"/>
-              <path d="M256 344 L256 480" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1.8"/>
-              <path d="M122 412 L278 412" stroke="#C6DBE6" stroke-opacity=".55" stroke-width="1.2"/>
-              <path d="M118 400 L140 396 L134 412 Z" fill="#FFFFFF" opacity=".5"/>
+              <rect x="90" y="333" width="220" height="158" rx="20" fill="#EAF4F9" fill-opacity=".38"/>
+              <rect x="90" y="333" width="220" height="158" rx="20" fill="url(#bub)" opacity=".45"/>
+              <rect x="90" y="333" width="220" height="158" rx="20" fill="none" stroke="#A4C2D2" stroke-width="1.3"/>
+              <path d="M114 333 L114 491" stroke="#FFFFFF" stroke-opacity=".65" stroke-width="2.6"/>
+              <path d="M286 333 L286 491" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="2"/>
+              <path d="M90 412 L310 412" stroke="#C6DBE6" stroke-opacity=".55" stroke-width="1.3"/>
+              <path d="M86 398 L110 393 L102 412 Z" fill="#FFFFFF" opacity=".5"/>
             </g>
 
             <!-- 종이완충재(벌집) 감싸기 -->
             <g id="wrapPaper">
-              <path d="M112 352 C136 340 166 348 196 342 C226 336 256 344 290 352 C294 392 292 432 290 470 C262 480 232 472 202 478 C172 484 142 476 114 470 C110 432 110 392 112 352 Z" fill="#B98A54" opacity=".35" transform="translate(4 8)" filter="url(#soft2)"/>
-              <path d="M112 352 C136 340 166 348 196 342 C226 336 256 344 290 352 C294 392 292 432 290 470 C262 480 232 472 202 478 C172 484 142 476 114 470 C110 432 110 392 112 352 Z" fill="#CB9A63"/>
-              <path d="M112 352 C136 340 166 348 196 342 C226 336 256 344 290 352 C294 392 292 432 290 470 C262 480 232 472 202 478 C172 484 142 476 114 470 C110 432 110 392 112 352 Z" fill="url(#honey)"/>
-              <path d="M112 352 C136 340 166 348 196 342 C226 336 256 344 290 352 C294 392 292 432 290 470 C262 480 232 472 202 478 C172 484 142 476 114 470 C110 432 110 392 112 352 Z" fill="#5A3A18" opacity=".06"/>
-              <path d="M112 352 C136 340 166 348 196 342 C226 336 256 344 290 352 C294 392 292 432 290 470 C262 480 232 472 202 478 C172 484 142 476 114 470 C110 432 110 392 112 352 Z" fill="none" stroke="#8E6234" stroke-width="1.4" opacity=".75"/>
-              <path d="M118 394 C170 386 232 398 288 390" fill="none" stroke="#6E4A24" stroke-width="1.3" opacity=".26"/>
-              <path d="M116 434 C168 426 232 438 290 430" fill="none" stroke="#6E4A24" stroke-width="1.3" opacity=".22"/>
-              <path d="M118 352 C114 392 116 432 118 468" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity=".22"/>
-              <path d="M288 356 C292 394 290 432 288 466" fill="none" stroke="#5E3E1C" stroke-width="1.4" opacity=".18"/>
+              <path d="M94 346 C120 332 155 341 189 334 C223 327 258 336 302 346 C307 390 304 434 301 478 C271 490 236 481 203 488 C170 495 135 486 102 478 C97 434 97 390 94 346 Z" fill="#B98A54" opacity=".35" transform="translate(4 8)" filter="url(#soft2)"/>
+              <path d="M94 346 C120 332 155 341 189 334 C223 327 258 336 302 346 C307 390 304 434 301 478 C271 490 236 481 203 488 C170 495 135 486 102 478 C97 434 97 390 94 346 Z" fill="#CB9A63"/>
+              <path d="M94 346 C120 332 155 341 189 334 C223 327 258 336 302 346 C307 390 304 434 301 478 C271 490 236 481 203 488 C170 495 135 486 102 478 C97 434 97 390 94 346 Z" fill="url(#honey)"/>
+              <path d="M94 346 C120 332 155 341 189 334 C223 327 258 336 302 346 C307 390 304 434 301 478 C271 490 236 481 203 488 C170 495 135 486 102 478 C97 434 97 390 94 346 Z" fill="#5A3A18" opacity=".06"/>
+              <path d="M94 346 C120 332 155 341 189 334 C223 327 258 336 302 346 C307 390 304 434 301 478 C271 490 236 481 203 488 C170 495 135 486 102 478 C97 434 97 390 94 346 Z" fill="none" stroke="#8E6234" stroke-width="1.4" opacity=".75"/>
+              <path d="M102 390 C160 381 240 394 298 384" fill="none" stroke="#6E4A24" stroke-width="1.3" opacity=".26"/>
+              <path d="M100 436 C158 427 240 440 300 430" fill="none" stroke="#6E4A24" stroke-width="1.3" opacity=".22"/>
+              <path d="M100 346 C96 390 98 434 100 476" fill="none" stroke="#FFFFFF" stroke-width="1.8" opacity=".22"/>
+              <path d="M300 350 C304 392 302 434 300 474" fill="none" stroke="#5E3E1C" stroke-width="1.4" opacity=".18"/>
             </g>
 
             <!-- 아이스팩 -->
             <g id="icePack">
-              <g transform="rotate(-5 200 412)">
-                <rect x="138" y="366" width="124" height="92" rx="15" fill="#8ECCDF"/>
-                <rect x="138" y="366" width="124" height="92" rx="15" fill="none" stroke="#FFFFFF" stroke-opacity=".9" stroke-width="2.6"/>
-                <path d="M150 388 Q156 374 176 373 L176 380 Q159 381 154 392 Z" fill="#FFFFFF" opacity=".45"/>
-                <g stroke="#FFFFFF" stroke-opacity=".8" stroke-width="1.8" stroke-linecap="round">
-                  <path d="M200 394 L200 430"/>
-                  <path d="M184 402 L216 422"/>
-                  <path d="M216 402 L184 422"/>
+              <g transform="rotate(7 200 410)">
+                <rect x="132" y="360" width="136" height="100" rx="17" fill="#8ECCDF"/>
+                <rect x="132" y="360" width="136" height="100" rx="17" fill="none" stroke="#FFFFFF" stroke-opacity=".9" stroke-width="2.8"/>
+                <path d="M137 388 Q139 372 155 368" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+                <g stroke="#FFFFFF" stroke-opacity=".8" stroke-width="2" stroke-linecap="round">
+                  <path d="M200 387 L200 433"/>
+                  <path d="M182 398 L218 422"/>
+                  <path d="M218 398 L182 422"/>
                 </g>
-                <circle cx="200" cy="412" r="5" fill="#FFFFFF" opacity=".35"/>
+                <circle cx="200" cy="410" r="6" fill="#FFFFFF" opacity=".35"/>
               </g>
+            </g>
+          </g>
+
+          <!-- 안내 엽서 ('맛있게 먹는 법') · 닫힌 뚜껑보다 아래에 있어 뚜껑을 덮으면 가려진다 -->
+          <g id="postcard">
+            <g transform="translate(216 394) rotate(-7)">
+              <rect x="-47" y="-57" width="100" height="126" rx="7" fill="#6B4423" opacity=".24" filter="url(#soft2)"/>
+              <rect x="-50" y="-63" width="100" height="126" rx="6" fill="#FFF9EC" stroke="#E1CBA9" stroke-width="1.2"/>
+              <rect x="-45" y="-58" width="90" height="116" rx="4" fill="none" stroke="#EBDCBE" stroke-width=".9"/>
+              <path d="M-24 -48 H24" stroke="#DCC3A0" stroke-width="1.1" stroke-linecap="round"/>
+              <text x="0" y="-31" text-anchor="middle" font-family="AppleMyungjo,Nanum Myeongjo,Batang,serif" font-size="12" font-weight="700" letter-spacing="-.3" fill="#6B4426">맛있게 먹는 법</text>
+              <path d="M-30 -24 H30" stroke="#E3CCA9" stroke-width="1" stroke-linecap="round"/>
+
+              <!-- 안내 줄 1 : 보관 -->
+              <g>
+                <circle cx="-32" cy="-8" r="6.6" fill="#F7EAD3" stroke="#DCC3A0" stroke-width=".8"/>
+                <path d="M-32 -12.4 V-3.6 M-36.1 -10.1 L-27.9 -5.9 M-27.9 -10.1 L-36.1 -5.9" fill="none" stroke="#A9743C" stroke-width="1" stroke-linecap="round"/>
+                <rect x="-19" y="-14" width="44" height="3" rx="1.5" fill="#D8BF9E"/>
+                <rect x="-19" y="-8.6" width="30" height="2.4" rx="1.2" fill="#E7D8BF"/>
+              </g>
+              <!-- 안내 줄 2 : 해동 -->
+              <g>
+                <circle cx="-32" cy="12" r="6.6" fill="#F7EAD3" stroke="#DCC3A0" stroke-width=".8"/>
+                <path d="M-32 8 C-35.5 11.4 -35.5 14 -32 15.6 C-28.5 14 -28.5 11.4 -32 8 Z" fill="#C99A63" opacity=".85"/>
+                <rect x="-19" y="6" width="44" height="3" rx="1.5" fill="#D8BF9E"/>
+                <rect x="-19" y="11.4" width="30" height="2.4" rx="1.2" fill="#E7D8BF"/>
+              </g>
+              <!-- 안내 줄 3 : 먹기 -->
+              <g>
+                <circle cx="-32" cy="32" r="6.6" fill="#F7EAD3" stroke="#DCC3A0" stroke-width=".8"/>
+                <path d="M-35.6 33.6 Q-32 28.4 -28.4 33.6" fill="none" stroke="#A9743C" stroke-width="1.1" stroke-linecap="round"/>
+                <path d="M-35.6 36.2 Q-32 31 -28.4 36.2" fill="none" stroke="#C99A63" stroke-width="1.1" stroke-linecap="round"/>
+                <rect x="-19" y="26" width="44" height="3" rx="1.5" fill="#D8BF9E"/>
+                <rect x="-19" y="31.4" width="22" height="2.4" rx="1.2" fill="#E7D8BF"/>
+              </g>
+              <path d="M-16 47 H16" stroke="#E3CCA9" stroke-width="1" stroke-linecap="round"/>
             </g>
           </g>
 
@@ -558,7 +613,29 @@ svg{display:block}
           <g><path d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4 Z" transform="translate(364,180) scale(.86)"/></g>
           <g><path d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4 Z" transform="translate(30,624) scale(.7)"/></g>
           <g><path d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4 Z" transform="translate(370,632) scale(.92)"/></g>
-          <g><path d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4 Z" transform="translate(200,150) scale(.72)"/></g>
+          <g>
+            <path d="M0 -7 L1.9 -1.9 L7 0 L1.9 1.9 L0 7 L-1.9 1.9 L-7 0 L-1.9 -1.9 Z" transform="translate(104,318) scale(.8)"/>
+          </g>
+          <g>
+            <path d="M0 -7 L1.9 -1.9 L7 0 L1.9 1.9 L0 7 L-1.9 1.9 L-7 0 L-1.9 -1.9 Z" transform="translate(298,326) scale(.92)"/>
+          </g>
+          <g>
+            <path d="M0 -7 L1.9 -1.9 L7 0 L1.9 1.9 L0 7 L-1.9 1.9 L-7 0 L-1.9 -1.9 Z" transform="translate(102,502) scale(.7)"/>
+          </g>
+          <g>
+            <path d="M0 -7 L1.9 -1.9 L7 0 L1.9 1.9 L0 7 L-1.9 1.9 L-7 0 L-1.9 -1.9 Z" transform="translate(300,498) scale(.84)"/>
+          </g>
+        </g>
+
+        <!-- 완료 말풍선 : 하나도 안 깨졌어요! -->
+        <g id="doneBubble">
+          <g transform="translate(200 228)">
+            <path d="M-97 -7 a17 17 0 0 1 17 -19 H80 a17 17 0 0 1 17 19 V11 a17 17 0 0 1 -17 19 H17 L4 44 L-3 30 H-80 a17 17 0 0 1 -17 -19 Z" fill="#6B4423" opacity=".22" transform="translate(2 5)" filter="url(#soft2)"/>
+            <path d="M-100 -10 a17 17 0 0 1 17 -17 H83 a17 17 0 0 1 17 17 V11 a17 17 0 0 1 -17 17 H17 L4 44 L-3 28 H-83 a17 17 0 0 1 -17 -17 Z" fill="#FFFCF2" stroke="#D8A96E" stroke-width="1.6" stroke-linejoin="round"/>
+            <circle cx="-78" cy="-1" r="12.5" fill="#EDF6E1" stroke="#A9C98A" stroke-width="1.4"/>
+            <path d="M-84.5 -1.5 L-79 4 L-71.5 -6.5" fill="none" stroke="#5E8A3E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="-58" y="5.5" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="15.5" font-weight="900" letter-spacing="-.5" fill="#4C3A1E">하나도 안 깨졌어요!</text>
+          </g>
         </g>
 
         <rect x="-300" y="-300" width="1000" height="1400" fill="url(#vigG)" pointer-events="none"/>
@@ -603,6 +680,7 @@ svg{display:block}
   var scene = $("scene"), boxG = $("boxG");
   var padG = $("padG"), cookieG = $("cookieG"), wrapAir = $("wrapAir"), wrapPaper = $("wrapPaper");
   var icePack = $("icePack"), tapeV = $("tapeV"), tapeH = $("tapeH");
+  var postcard = $("postcard"), doneBubble = $("doneBubble");
   var revealGlow = $("revealGlow"), sparkles = $("sparkles");
   var cardEl = $("card"), chipEl = $("chip"), chipTxt = $("chipTxt"), badgeEl = $("badge"), pillEl = $("stepPill");
 
@@ -667,33 +745,39 @@ svg{display:block}
     tapeLine: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="17" height="10" rx="2"/><path d="M3.5 12h17"/></svg>',
     tapeCross: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="17" height="10" rx="2"/><path d="M12 6.2v11.6M5.5 12h13"/></svg>',
     arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h13M12 6.5 17.5 12 12 17.5"/></svg>',
+    postcard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3" width="15" height="18" rx="2"/><path d="M8 7.5h8M8 11h5.5M8 14.5h3.5"/></svg>',
     cookie: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.2A8.6 8.6 0 1 1 12.8 3.5a3.6 3.6 0 0 0 4.2 4.2 3.6 3.6 0 0 0 3.5 3.5z"/><circle cx="9.4" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="12.6" cy="14.6" r=".9" fill="currentColor" stroke="none"/><circle cx="7.6" cy="15" r=".8" fill="currentColor" stroke="none"/></svg>'
   };
 
   /* ---------------- 단계 정의 ---------------- */
   var STEPS = {
-    1: { tag: "1 / 5 · 박스", q: "어떤 박스에 담을까요?",
+    1: { tag: "1 / 6 · 박스", q: "어떤 박스에 담을까요?",
          sub: "정답은 없어요. 어떻게 포장해도 괜찮아요.", opts: [
       { v: "paper", t: "종이박스", s: "가볍게, 기본으로", ic: "boxPaper" },
       { v: "ice", t: "아이스박스", s: "차갑게 보내야 할 때", ic: "boxIce" }
     ]},
-    2: { tag: "2 / 5 · 바닥 완충재", q: "바닥에 완충재를 깔까요?",
+    2: { tag: "2 / 6 · 바닥 완충재", q: "바닥에 완충재를 깔까요?",
          sub: "깔면 흔들림이 줄어요.", opts: [
       { v: "pad", t: "종이완충재 깔기", s: "바닥을 한 겹 채워요", ic: "pad" },
       { v: "skip", t: "건너뛰기", s: "그냥 담아요", ic: "skip" }
     ]},
-    3: { tag: "3 / 5 · 쿠키 감싸기", q: "쿠키 세트를 감쌀까요?",
+    3: { tag: "3 / 6 · 쿠키 감싸기", q: "쿠키 세트를 감쌀까요?",
          sub: "어떤 방식이든 괜찮아요.", opts: [
       { v: "air", t: "에어캡 감싸기", s: "뽁뽁이로 한 겹", ic: "air" },
       { v: "paper", t: "종이완충재 감싸기", s: "종이로 부드럽게", ic: "wrapPaper" },
       { v: "skip", t: "건너뛰기", s: "그대로 담아요", ic: "skip" }
     ]},
-    4: { tag: "4 / 5 · 아이스팩", q: "아이스팩을 넣을까요?",
+    4: { tag: "4 / 6 · 아이스팩", q: "아이스팩을 넣을까요?",
          sub: "차갑게 보내야 하면 넣어요.", opts: [
       { v: "ice", t: "아이스팩 넣기", s: "맨 위에 올려요", ic: "icePack" },
       { v: "skip", t: "넣지 않기", s: "상온으로 보내요", ic: "skip" }
     ]},
-    5: { tag: "5 / 5 · 테이프", q: "테이프는 어떻게 붙일까요?",
+    5: { tag: "5 / 6 · 안내 엽서", q: "안내 엽서를 넣을까요?",
+         sub: "'맛있게 먹는 법' 미니 엽서예요.", opts: [
+      { v: "add", t: "안내 엽서 넣기", s: "'맛있게 먹는 법' 안내", ic: "postcard" },
+      { v: "skip", t: "건너뛰기", s: "엽서 없이 보내요", ic: "skip" }
+    ]},
+    6: { tag: "6 / 6 · 테이프", q: "테이프는 어떻게 붙일까요?",
          sub: "박스 뚜껑을 덮었어요.", opts: [
       { v: "line", t: "일자로만 붙이기", s: "뚜껑을 가로로 한 줄", ic: "tapeLine" },
       { v: "cross", t: "십자(+) 붙이기", s: "가로 + 세로로 교차", ic: "tapeCross" }
@@ -702,7 +786,7 @@ svg{display:block}
 
   var ST = null;
   function newState(){
-    return { step: 0, box: null, pad: false, wrap: null, ice: false, tape: null, busy: false };
+    return { step: 0, box: null, pad: false, wrap: null, ice: false, card: false, tape: null, busy: false };
   }
 
   /* ---------------- 카드 ---------------- */
@@ -760,7 +844,7 @@ svg{display:block}
       cls: "c-start",
       eyebrow: "쿠키 세트 포장 실습",
       q: "쿠키 세트,<br>어떻게 포장할까요?",
-      sub: "5단계로 직접 골라 포장하고<br>고객이 여는 순간까지 확인해요.",
+      sub: "6단계로 직접 골라 포장하고<br>고객이 여는 순간까지 확인해요.",
       primary: "쿠키 세트 포장하기",
       ic: "cookie",
       note: "정답은 없어요 · 어떤 조합도 괜찮아요"
@@ -769,7 +853,7 @@ svg{display:block}
 
   function goStep(n){
     ST.step = n;
-    setPill(n + " / 5");
+    setPill(n + " / 6");
     var c = STEPS[n];
     showCard({ eyebrow: c.tag, q: c.q, sub: c.sub, opts: c.opts });
   }
@@ -808,7 +892,10 @@ svg{display:block}
     ST.pad = (v === "pad");
     if(ST.pad){ padG.classList.add("on"); SFX.crinkle(); }
     else { SFX.drop(); }
-    await wait(700);
+    await wait(600);
+    cookieG.classList.add("on");
+    SFX.drop();
+    await wait(720);
     goStep(3);
   }
 
@@ -827,18 +914,31 @@ svg{display:block}
     ST.ice = (v === "ice");
     if(ST.ice){ icePack.classList.add("on"); SFX.drop(); }
     await wait(800);
-    await enterStep5();
+    goStep(5);
   }
 
-  async function enterStep5(){
-    ST.step = 5;
-    setPill("5 / 5");
+  async function doCard(v){
+    ST.card = (v === "add");
+    if(ST.card){
+      showChip("안내 엽서를 넣어요");
+      SFX.crinkle();
+      postcard.classList.add("on");
+      await wait(1000);
+      hideChip();
+      await wait(320);
+    }
+    await enterTape();
+  }
+
+  async function enterTape(){
+    ST.step = 6;
+    setPill("6 / 6");
     showChip("박스 뚜껑을 덮고 있어요");
     SFX.crinkle();
     await closeLid();
     await wait(240);
     hideChip();
-    var c = STEPS[5];
+    var c = STEPS[6];
     showCard({ eyebrow: c.tag, q: c.q, sub: c.sub, opts: c.opts });
   }
 
@@ -859,7 +959,7 @@ svg{display:block}
   }
 
   function finishPacking(){
-    ST.step = 6;
+    ST.step = 7;
     setPill("완료");
     SFX.chime();
     sparkles.classList.add("on");
@@ -888,6 +988,13 @@ svg{display:block}
     await openLid();
     await wait(240);
 
+    if(ST.card){
+      showChip("맨 위 안내 엽서를 꺼내요");
+      SFX.crinkle();
+      postcard.classList.add("lift");
+      await wait(980);
+    }
+
     if(ST.ice){
       showChip("아이스팩을 들어 올려요");
       icePack.classList.add("lift");
@@ -907,14 +1014,18 @@ svg{display:block}
     cookieG.classList.add("reveal");
     revealGlow.classList.add("on");
     SFX.chime();
-    await wait(1200);
+    await wait(760);
 
     hideChip();
+    doneBubble.classList.add("on");
+    SFX.chime();
+    await wait(1400);
+
     showSummary();
   }
 
   function showSummary(){
-    ST.step = 7;
+    ST.step = 8;
     setPill("완료");
     showCard({
       cls: "c-sum",
@@ -925,7 +1036,8 @@ svg{display:block}
         { k: "바닥", v: ST.pad ? "완충재 깔음" : "깔지 않음" },
         { k: "쿠키", v: ST.wrap === "air" ? "에어캡 감쌈" : ST.wrap === "paper" ? "종이로 감쌈" : "그대로 담음" },
         { k: "아이스팩", v: ST.ice ? "넣음" : "넣지 않음" },
-        { k: "테이프", v: ST.tape === "cross" ? "십자(+)로 붙임" : "가로 한 줄로 붙임", w: true }
+        { k: "엽서", v: ST.card ? "'맛있게 먹는 법'" : "넣지 않음" },
+        { k: "테이프", v: ST.tape === "cross" ? "십자(+)로 붙임" : "가로 한 줄로 붙임" }
       ],
       primary: "다시 포장해보기",
       note: "정답은 없어요. 내 방식대로 포장하면 됩니다."
@@ -943,7 +1055,8 @@ svg{display:block}
     else if(n === 2) await doPad(v);
     else if(n === 3) await doWrap(v);
     else if(n === 4) await doIce(v);
-    else if(n === 5){ await doTape(v); }
+    else if(n === 5) await doCard(v);
+    else if(n === 6){ await doTape(v); }
     ST.busy = false;
   }
 
@@ -952,6 +1065,7 @@ svg{display:block}
     ST = newState();
     hideChip(); hideBadge();
     sparkles.classList.remove("on");
+    doneBubble.classList.remove("on");
     boxG.classList.remove("cl1", "cl2", "tearing");
     boxG.setAttribute("data-box", "none");
     padG.classList.remove("on");
@@ -959,6 +1073,7 @@ svg{display:block}
     wrapAir.classList.remove("on", "off");
     wrapPaper.classList.remove("on", "off");
     icePack.classList.remove("on", "lift");
+    postcard.classList.remove("on", "lift");
     tapeV.classList.remove("on");
     tapeH.classList.remove("on");
     scene.classList.remove("zoom");
@@ -975,8 +1090,8 @@ svg{display:block}
       choose(t.getAttribute("data-v"));
     } else if(t.hasAttribute("data-primary")){
       if(ST.step === 0){ startPacking(); }
-      else if(ST.step === 6){ ST.busy = true; unbox().then(function(){ ST.busy = false; }); }
-      else if(ST.step === 7){ resetAll(); }
+      else if(ST.step === 7){ ST.busy = true; unbox().then(function(){ ST.busy = false; }); }
+      else if(ST.step === 8){ resetAll(); }
     } else if(t.hasAttribute("data-secondary")){
       resetAll();
     }
