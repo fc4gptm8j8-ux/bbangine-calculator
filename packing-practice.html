@@ -357,47 +357,6 @@ svg{display:block}
 }
 .btn-share svg{width:15px;height:15px}
 
-.share-wrap{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;
-  visibility:hidden;pointer-events:none}
-.share-wrap.on{visibility:visible;pointer-events:auto}
-.share-veil{position:absolute;inset:0;background:rgba(42,26,14,.44);opacity:0;transition:opacity .28s ease}
-.share-wrap.on .share-veil{opacity:1}
-.share-sheet{
-  position:relative;width:100%;max-width:470px;
-  padding:8px 18px calc(18px + env(safe-area-inset-bottom));
-  border-radius:26px 26px 0 0;
-  background:linear-gradient(180deg,#FFFDF8 0%,#FFF7EA 100%);
-  box-shadow:0 -26px 64px -26px rgba(50,30,10,.62),inset 0 1px 0 #fff;
-  transform:translateY(104%);opacity:.5;
-  transition:transform .42s cubic-bezier(.2,1,.32,1),opacity .3s ease;
-}
-.share-wrap.on .share-sheet{transform:none;opacity:1}
-.share-grab{width:38px;height:4px;border-radius:99px;background:rgba(138,90,44,.24);margin:3px auto 12px}
-.share-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border-radius:50%;
-  display:grid;place-items:center;color:#8A6A4E;background:rgba(255,252,244,.9);
-  border:1px solid rgba(169,116,60,.2)}
-.share-x svg{width:14px;height:14px}
-.share-eyebrow{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:900;
-  letter-spacing:.1em;color:#8A5522;margin:0 0 5px}
-.share-eyebrow::before{content:"";width:13px;height:2px;border-radius:2px;background:#D8A96E}
-.share-ttl{font-family:var(--serif);font-size:19px;line-height:1.34;letter-spacing:-.02em;
-  color:#37220F;font-weight:700;margin:0}
-.share-opts{display:flex;flex-direction:column;gap:8px;margin-top:14px}
-.sh{display:flex;align-items:center;gap:12px;width:100%;padding:12px 13px;border-radius:16px;text-align:left;
-  background:#FFFCF4;border:1px solid rgba(169,116,60,.26);
-  box-shadow:0 8px 18px -16px rgba(90,60,30,.9),inset 0 1px 0 rgba(255,255,255,.9);
-  transition:transform .13s ease,background .2s,border-color .2s}
-.sh:active{transform:scale(.988);background:#FFF3E0;border-color:rgba(169,116,60,.4)}
-.sh-ic{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;color:#8A4A22;background:#FBEDD8}
-.sh-ic svg{width:20px;height:20px}
-.sh-ic.insta{color:#9A4632;background:#FBE4DA}
-.sh-ic.link{color:#5C6E3E;background:#EDF3E4}
-.sh-tx{display:flex;flex-direction:column;min-width:0}
-.sh-tx b{font-size:13.5px;font-weight:900;letter-spacing:-.01em;color:#3A2619}
-.sh-tx i{font-style:normal;font-size:10.5px;font-weight:800;color:#7A5638;margin-top:1px}
-.sh-ar{margin-left:auto;flex:none;color:rgba(80,52,26,.35);font-size:15px;line-height:1}
-.share-note{margin-top:11px;font-size:10px;line-height:1.5;color:#8A6446;font-weight:700;text-align:center}
-
 /* 토스트 */
 .toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));z-index:30;
   transform:translate(-50%,14px);opacity:0;pointer-events:none;
@@ -904,7 +863,7 @@ svg{display:block}
     </div>
     <div class="hud-r">
       <span class="pill" id="stepPill">준비</span>
-      <button class="rnd off" id="shareBtn" aria-label="공유하기" aria-disabled="true" disabled>
+      <button class="rnd off" id="shareBtn" aria-label="이미지 공유하기" aria-disabled="true" disabled>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5V4"/><path d="M8 8l4-4 4 4"/><path d="M5.5 13.5v5A1.5 1.5 0 0 0 7 20h10a1.5 1.5 0 0 0 1.5-1.5v-5"/></svg>
       </button>
       <button class="rnd" id="soundBtn" aria-label="소리 끄기" aria-pressed="true">
@@ -928,42 +887,6 @@ svg{display:block}
   </div>
 </div>
 
-<!-- ---------- 공유 시트 ---------- -->
-<div class="share-wrap" id="shareWrap" aria-hidden="true">
-  <div class="share-veil" data-share-close></div>
-  <div class="share-sheet" role="dialog" aria-modal="true" aria-labelledby="shareTtl">
-    <div class="share-grab"></div>
-    <button class="share-x" data-share-close aria-label="닫기">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-    <p class="share-eyebrow">공유하기</p>
-    <h2 class="share-ttl" id="shareTtl">내가 포장한 결과,<br>어디로 보낼까요?</h2>
-    <div class="share-opts">
-      <button class="sh" data-share="chat">
-        <span class="sh-ic">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6c0 3.9-3.8 7.1-8.5 7.1-1 0-2-.15-2.9-.42L4.5 19.6l1.2-3.5C4.7 14.9 3.5 13.4 3.5 11.6c0-3.9 3.8-7.1 8.5-7.1s8.5 3.2 8.5 7.1Z"/><path d="M8.4 11.4h.01M12 11.4h.01M15.6 11.4h.01"/></svg>
-        </span>
-        <span class="sh-tx"><b>친구·단톡방에 공유하기</b><i>카톡·문자로 바로 보내요</i></span>
-        <span class="sh-ar">›</span>
-      </button>
-      <button class="sh" data-share="insta">
-        <span class="sh-ic insta">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M16.9 7.1h.01"/></svg>
-        </span>
-        <span class="sh-tx"><b>인스타에 공유하기</b><i>포장 결과를 카드 이미지로</i></span>
-        <span class="sh-ar">›</span>
-      </button>
-      <button class="sh" data-share="copy">
-        <span class="sh-ic link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 13.8a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7L11.6 6.7"/><path d="M13.8 10.2a4 4 0 0 0-5.7 0L5.5 12.8a4 4 0 0 0 5.7 5.7l1.2-1.2"/></svg>
-        </span>
-        <span class="sh-tx"><b>링크 복사</b><i>어디에든 붙여넣기</i></span>
-        <span class="sh-ar">›</span>
-      </button>
-    </div>
-    <p class="share-note">실습 링크와 결과 카드에는 개인정보가 담기지 않아요.</p>
-  </div>
-</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -979,7 +902,7 @@ svg{display:block}
   var postcard = $("postcard"), doneBubble = $("doneBubble");
   var revealGlow = $("revealGlow"), sparkles = $("sparkles");
   var cardEl = $("card"), chipEl = $("chip"), chipTxt = $("chipTxt"), badgeEl = $("badge"), pillEl = $("stepPill");
-  var shareBtn = $("shareBtn"), shareWrap = $("shareWrap"), toastEl = $("toast");
+  var shareBtn = $("shareBtn"), toastEl = $("toast");
 
   /* ---------------- 소리 ---------------- */
   var SFX = (function(){
@@ -1123,7 +1046,7 @@ svg{display:block}
     if(cfg.primary || cfg.secondary || cfg.share){
       h += '<div class="c-actions">';
       if(cfg.primary) h += '<button class="btn btn-primary" data-primary>' + (cfg.ic ? ICON[cfg.ic] : "") + cfg.primary + '</button>';
-      if(cfg.share) h += '<button class="btn btn-share" data-share>' + ICON.share + '공유하기</button>';
+      if(cfg.share) h += '<button class="btn btn-share" data-share>' + ICON.share + '이미지 공유하기</button>';
       if(cfg.secondary) h += '<button class="btn btn-ghost" data-secondary>' + cfg.secondary + '</button>';
       h += '</div>';
     }
@@ -1433,7 +1356,6 @@ svg{display:block}
     iceTapeMid.classList.remove("on");
     scene.classList.remove("zoom");
     revealGlow.classList.remove("on");
-    closeShare();
     setShareEnabled(false);
     toastEl.classList.remove("on");
     hideCard();
@@ -1451,7 +1373,7 @@ svg{display:block}
       else if(ST.step === 7){ ST.busy = true; unbox().then(function(){ ST.busy = false; }); }
       else if(ST.step === 8){ resetAll(); }
     } else if(t.hasAttribute("data-share")){
-      openShare();
+      shareImage();
     } else if(t.hasAttribute("data-secondary")){
       resetAll();
     }
@@ -1495,83 +1417,12 @@ svg{display:block}
     toastTimer = setTimeout(function(){ toastEl.classList.remove("on"); }, 3000);
   }
 
-  function shareText(){
-    return "쿠키 세트 포장 실습 해봤어요. 박스부터 테이프까지 직접 골라 포장하고, 고객이 여는 순간까지 확인했어요. 하나도 안 깨졌어요!";
-  }
-  function shareUrl(){ return location.href.split("#")[0]; }
-
   function setShareEnabled(on){
     shareBtn.disabled = !on;
     shareBtn.setAttribute("aria-disabled", on ? "false" : "true");
     if(on) shareBtn.classList.remove("off"); else shareBtn.classList.add("off");
   }
   function canShareNow(){ return !!ST && (ST.step === 7 || ST.step === 8); }
-
-  function openShare(){
-    if(!canShareNow()){ toast("포장을 마치면 공유할 수 있어요"); return; }
-    SFX.tap();
-    shareWrap.classList.add("on");
-    shareWrap.setAttribute("aria-hidden", "false");
-  }
-  function closeShare(){
-    shareWrap.classList.remove("on");
-    shareWrap.setAttribute("aria-hidden", "true");
-  }
-
-  function legacyCopy(t){
-    return new Promise(function(resolve, reject){
-      try{
-        var ta = document.createElement("textarea");
-        ta.value = t;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.top = "0";
-        ta.style.left = "-9999px";
-        document.body.appendChild(ta);
-        ta.select();
-        ta.setSelectionRange(0, t.length);
-        var ok = document.execCommand("copy");
-        document.body.removeChild(ta);
-        if(ok) resolve(); else reject(new Error("copy failed"));
-      }catch(err){ reject(err); }
-    });
-  }
-  function copyText(t){
-    return new Promise(function(resolve, reject){
-      if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(t).then(resolve).catch(function(){
-          legacyCopy(t).then(resolve, reject);
-        });
-      } else {
-        legacyCopy(t).then(resolve, reject);
-      }
-    });
-  }
-
-  /* 친구·단톡방 : 네이티브 공유 시트, 미지원이면 링크 복사 */
-  async function shareToChat(){
-    closeShare();
-    var text = shareText(), url = shareUrl();
-    if(typeof navigator.share === "function"){
-      try{
-        await navigator.share({ title: SHARE_TITLE, text: text, url: url });
-        return;
-      }catch(err){
-        if(err && err.name === "AbortError") return;
-      }
-    }
-    copyText(text + "\n" + url)
-      .then(function(){ toast("단톡방·친구에게 붙여넣을 링크가 복사되었어요"); })
-      .catch(function(){ toast("주소창의 링크를 복사해 붙여넣어 주세요"); });
-  }
-
-  /* 링크 복사 */
-  function shareCopy(){
-    closeShare();
-    copyText(shareText() + "\n" + shareUrl())
-      .then(function(){ toast("링크를 복사했어요. 원하는 곳에 붙여넣어 주세요"); })
-      .catch(function(){ toast("주소창의 링크를 복사해 붙여넣어 주세요"); });
-  }
 
   /* ---------------- 공유 카드 이미지 (Canvas) ---------------- */
   function rr(g, x, y, w, h, r){
@@ -1768,59 +1619,64 @@ svg{display:block}
     });
   }
 
-  /* 인스타 : 결과 카드 PNG로 공유, 미지원이면 저장 + 링크 복사 */
-  async function shareToInstagram(){
-    closeShare();
-    var blob = null;
-    try{
-      blob = await canvasBlob(buildShareImage());
-    }catch(err){ blob = null; }
-
-    if(blob && typeof navigator.share === "function" && navigator.canShare){
+  /* 결과 카드 PNG를 한 장만 만들어 둔다 */
+  var cardCache = null;
+  function cardKey(){
+    return packSummary().map(function(r){ return r.v; }).join("|");
+  }
+  function cardFile(){
+    var key = cardKey();
+    if(cardCache && cardCache.key === key) return Promise.resolve(cardCache);
+    return canvasBlob(buildShareImage()).then(function(blob){
+      if(!blob) return null;
       var file = null;
       try{ file = new File([blob], "cookie-packing.png", { type: "image/png" }); }catch(err){ file = null; }
-      if(file){
-        var sharesFiles = false;
-        try{ sharesFiles = navigator.canShare({ files: [file] }); }catch(err){ sharesFiles = false; }
-        if(sharesFiles){
-          try{
-            await navigator.share({ files: [file], text: shareText() });
-            return;
-          }catch(err){
-            if(err && err.name === "AbortError") return;
-          }
+      cardCache = { key: key, blob: blob, file: file };
+      return cardCache;
+    });
+  }
+  function downloadImage(blob){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "cookie-packing.png";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); if(a.parentNode) a.parentNode.removeChild(a); }, 4000);
+  }
+
+  /* 이미지 공유하기 : 결과 카드 PNG(1080×1350)를 바로 네이티브 공유 시트로 보낸다.
+     파일 공유를 지원하지 않는 브라우저면 PNG를 내려받고 안내 토스트 */
+  async function shareImage(){
+    if(!canShareNow()){ toast("포장을 마치면 공유할 수 있어요"); return; }
+    SFX.tap();
+    var pack = null;
+    try{ pack = await cardFile(); }catch(err){ pack = null; }
+
+    if(pack && pack.file && typeof navigator.share === "function"){
+      var fits = true;
+      if(typeof navigator.canShare === "function"){
+        try{ fits = navigator.canShare({ files: [pack.file] }); }catch(err){ fits = false; }
+      }
+      if(fits){
+        try{
+          await navigator.share({ files: [pack.file], title: SHARE_TITLE });
+          return;
+        }catch(err){
+          if(err && err.name === "AbortError") return;  /* 사용자가 공유를 그냥 닫음 */
         }
       }
     }
 
-    if(blob){
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement("a");
-      a.href = url;
-      a.download = "cookie-packing.png";
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(function(){ URL.revokeObjectURL(url); if(a.parentNode) a.parentNode.removeChild(a); }, 4000);
+    if(pack && pack.blob){
+      downloadImage(pack.blob);
+      toast("결과 이미지를 저장했어요 · cookie-packing.png");
+    } else {
+      toast("결과 이미지를 만들지 못했어요. 잠시 뒤 다시 시도해 주세요");
     }
-
-    copyText(shareText() + "\n" + shareUrl())
-      .then(function(){ toast(blob ? "이미지를 저장했어요. 인스타에 올리고 링크도 붙여보세요" : "링크를 복사했어요. 인스타에 붙여넣어 보세요"); })
-      .catch(function(){ toast(blob ? "이미지를 저장했어요. 인스타에 올려보세요" : "주소창의 링크를 복사해 붙여넣어 주세요"); });
   }
 
-  shareBtn.addEventListener("click", openShare);
-  shareWrap.addEventListener("click", function(e){
-    var t = e.target.closest ? e.target.closest("[data-share],[data-share-close]") : null;
-    if(!t) return;
-    if(t.hasAttribute("data-share-close")){ closeShare(); return; }
-    var k = t.getAttribute("data-share");
-    if(k === "chat") shareToChat();
-    else if(k === "insta") shareToInstagram();
-    else if(k === "copy") shareCopy();
-  });
-  document.addEventListener("keydown", function(e){
-    if(e.key === "Escape") closeShare();
-  });
+  shareBtn.addEventListener("click", shareImage);
 
   /* ---------------- 시작 ---------------- */
   ST = newState();
