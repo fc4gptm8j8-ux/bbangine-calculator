@@ -323,6 +323,13 @@ svg{display:block}
   transition:transform .9s cubic-bezier(.36,.02,.6,1),opacity .72s ease .1s}
 #boxG.tearing #iceTapeRing{transform:translate(0,-92px) rotate(5deg) scale(1.04);opacity:0;
   transition:transform .95s cubic-bezier(.36,.02,.6,1),opacity .76s ease .08s}
+/* 삥 두르고 가운데 한 줄 더 (뚜껑을 가로지르는 테이프) */
+#iceTapeMid{transform-box:view-box;transform-origin:200px 412px;opacity:0;
+  transform:translateY(-7px) scaleY(.96);
+  transition:opacity .32s ease,transform .46s cubic-bezier(.3,1.1,.4,1)}
+#iceTapeMid.on{opacity:1;transform:none}
+#boxG.tearing #iceTapeMid{transform:translate(0,-108px) rotate(-3.5deg);opacity:0;
+  transition:transform .98s cubic-bezier(.36,.02,.6,1),opacity .8s ease .05s}
 
 /* 스포트라이트 */
 #revealGlow{opacity:0;transition:opacity .8s ease}
@@ -337,6 +344,68 @@ svg{display:block}
 #sparkles g:nth-child(4){animation-delay:.2s}
 #sparkles g:nth-child(5){animation-delay:.7s}
 @keyframes tw{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+
+/* ---------- 공유하기 ---------- */
+.rnd.off{opacity:.38;pointer-events:none}
+.btn-share{
+  color:#59391F;font-size:12.5px;font-weight:900;letter-spacing:-.01em;
+  padding:10px 14px;border-radius:14px;
+  background:rgba(255,250,238,.78);
+  border:1.2px solid rgba(138,90,44,.42);
+  box-shadow:0 0 0 1px rgba(255,250,238,.72);
+  text-shadow:0 1px 0 rgba(255,250,238,.9),0 0 8px rgba(255,250,238,.8);
+}
+.btn-share svg{width:15px;height:15px}
+
+.share-wrap{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;
+  visibility:hidden;pointer-events:none}
+.share-wrap.on{visibility:visible;pointer-events:auto}
+.share-veil{position:absolute;inset:0;background:rgba(42,26,14,.44);opacity:0;transition:opacity .28s ease}
+.share-wrap.on .share-veil{opacity:1}
+.share-sheet{
+  position:relative;width:100%;max-width:470px;
+  padding:8px 18px calc(18px + env(safe-area-inset-bottom));
+  border-radius:26px 26px 0 0;
+  background:linear-gradient(180deg,#FFFDF8 0%,#FFF7EA 100%);
+  box-shadow:0 -26px 64px -26px rgba(50,30,10,.62),inset 0 1px 0 #fff;
+  transform:translateY(104%);opacity:.5;
+  transition:transform .42s cubic-bezier(.2,1,.32,1),opacity .3s ease;
+}
+.share-wrap.on .share-sheet{transform:none;opacity:1}
+.share-grab{width:38px;height:4px;border-radius:99px;background:rgba(138,90,44,.24);margin:3px auto 12px}
+.share-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border-radius:50%;
+  display:grid;place-items:center;color:#8A6A4E;background:rgba(255,252,244,.9);
+  border:1px solid rgba(169,116,60,.2)}
+.share-x svg{width:14px;height:14px}
+.share-eyebrow{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:900;
+  letter-spacing:.1em;color:#8A5522;margin:0 0 5px}
+.share-eyebrow::before{content:"";width:13px;height:2px;border-radius:2px;background:#D8A96E}
+.share-ttl{font-family:var(--serif);font-size:19px;line-height:1.34;letter-spacing:-.02em;
+  color:#37220F;font-weight:700;margin:0}
+.share-opts{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.sh{display:flex;align-items:center;gap:12px;width:100%;padding:12px 13px;border-radius:16px;text-align:left;
+  background:#FFFCF4;border:1px solid rgba(169,116,60,.26);
+  box-shadow:0 8px 18px -16px rgba(90,60,30,.9),inset 0 1px 0 rgba(255,255,255,.9);
+  transition:transform .13s ease,background .2s,border-color .2s}
+.sh:active{transform:scale(.988);background:#FFF3E0;border-color:rgba(169,116,60,.4)}
+.sh-ic{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;color:#8A4A22;background:#FBEDD8}
+.sh-ic svg{width:20px;height:20px}
+.sh-ic.insta{color:#9A4632;background:#FBE4DA}
+.sh-ic.link{color:#5C6E3E;background:#EDF3E4}
+.sh-tx{display:flex;flex-direction:column;min-width:0}
+.sh-tx b{font-size:13.5px;font-weight:900;letter-spacing:-.01em;color:#3A2619}
+.sh-tx i{font-style:normal;font-size:10.5px;font-weight:800;color:#7A5638;margin-top:1px}
+.sh-ar{margin-left:auto;flex:none;color:rgba(80,52,26,.35);font-size:15px;line-height:1}
+.share-note{margin-top:11px;font-size:10px;line-height:1.5;color:#8A6446;font-weight:700;text-align:center}
+
+/* 토스트 */
+.toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));z-index:30;
+  transform:translate(-50%,14px);opacity:0;pointer-events:none;
+  max-width:min(360px,86vw);padding:11px 16px;border-radius:14px;
+  font-size:12px;font-weight:800;line-height:1.45;text-align:center;color:#FFF8EA;
+  background:rgba(58,38,25,.94);box-shadow:0 16px 34px -18px rgba(0,0,0,.75);
+  transition:opacity .24s ease,transform .34s cubic-bezier(.2,1.2,.4,1)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
 
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001s !important;transition-duration:.001s !important}
@@ -775,6 +844,20 @@ svg{display:block}
               <path d="M276 523 Q282 530 276 537"/>
             </g>
           </g>
+
+          <!-- ===== 빨간 테이프 · 삥 두른 위에 가운데 한 줄 더 ===== -->
+          <g id="iceTapeMid" class="iceOnly">
+            <!-- 테이프 밑 그림자 -->
+            <rect x="56" y="399" width="288" height="28" rx="4" fill="#5A1E12" opacity=".18" filter="url(#soft2)"/>
+            <!-- 뚜껑을 가로지르는 한 줄 (양옆 본체까지 감싸 내림) -->
+            <rect x="56" y="397" width="288" height="30" rx="5" fill="url(#tapeRed)"/>
+            <path d="M62 403 H338" stroke="#FFD9D1" stroke-opacity=".5" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M86 397 V427" stroke="#FFFFFF" stroke-opacity=".09" stroke-width="3"/>
+            <path d="M252 397 V427" stroke="#FFFFFF" stroke-opacity=".07" stroke-width="24"/>
+            <path d="M58 400 V424" stroke="#7C1E12" stroke-opacity=".16" stroke-width="3"/>
+            <path d="M342 400 V424" stroke="#7C1E12" stroke-opacity=".16" stroke-width="3"/>
+            <rect x="56" y="397" width="288" height="30" rx="5" fill="none" stroke="#8E2A1E" stroke-opacity=".5" stroke-width=".9"/>
+          </g>
         </g>
         </g>
 
@@ -821,6 +904,9 @@ svg{display:block}
     </div>
     <div class="hud-r">
       <span class="pill" id="stepPill">준비</span>
+      <button class="rnd off" id="shareBtn" aria-label="공유하기" aria-disabled="true" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5V4"/><path d="M8 8l4-4 4 4"/><path d="M5.5 13.5v5A1.5 1.5 0 0 0 7 20h10a1.5 1.5 0 0 0 1.5-1.5v-5"/></svg>
+      </button>
       <button class="rnd" id="soundBtn" aria-label="소리 끄기" aria-pressed="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a9 9 0 0 1 0 12"/></svg>
       </button>
@@ -842,6 +928,44 @@ svg{display:block}
   </div>
 </div>
 
+<!-- ---------- 공유 시트 ---------- -->
+<div class="share-wrap" id="shareWrap" aria-hidden="true">
+  <div class="share-veil" data-share-close></div>
+  <div class="share-sheet" role="dialog" aria-modal="true" aria-labelledby="shareTtl">
+    <div class="share-grab"></div>
+    <button class="share-x" data-share-close aria-label="닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <p class="share-eyebrow">공유하기</p>
+    <h2 class="share-ttl" id="shareTtl">내가 포장한 결과,<br>어디로 보낼까요?</h2>
+    <div class="share-opts">
+      <button class="sh" data-share="chat">
+        <span class="sh-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6c0 3.9-3.8 7.1-8.5 7.1-1 0-2-.15-2.9-.42L4.5 19.6l1.2-3.5C4.7 14.9 3.5 13.4 3.5 11.6c0-3.9 3.8-7.1 8.5-7.1s8.5 3.2 8.5 7.1Z"/><path d="M8.4 11.4h.01M12 11.4h.01M15.6 11.4h.01"/></svg>
+        </span>
+        <span class="sh-tx"><b>친구·단톡방에 공유하기</b><i>카톡·문자로 바로 보내요</i></span>
+        <span class="sh-ar">›</span>
+      </button>
+      <button class="sh" data-share="insta">
+        <span class="sh-ic insta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M16.9 7.1h.01"/></svg>
+        </span>
+        <span class="sh-tx"><b>인스타에 공유하기</b><i>포장 결과를 카드 이미지로</i></span>
+        <span class="sh-ar">›</span>
+      </button>
+      <button class="sh" data-share="copy">
+        <span class="sh-ic link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 13.8a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7L11.6 6.7"/><path d="M13.8 10.2a4 4 0 0 0-5.7 0L5.5 12.8a4 4 0 0 0 5.7 5.7l1.2-1.2"/></svg>
+        </span>
+        <span class="sh-tx"><b>링크 복사</b><i>어디에든 붙여넣기</i></span>
+        <span class="sh-ar">›</span>
+      </button>
+    </div>
+    <p class="share-note">실습 링크와 결과 카드에는 개인정보가 담기지 않아요.</p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
 (function(){
   "use strict";
@@ -851,10 +975,11 @@ svg{display:block}
   var scene = $("scene"), boxG = $("boxG");
   var padG = $("padG"), cookieG = $("cookieG"), wrapAir = $("wrapAir"), wrapPaper = $("wrapPaper");
   var icePack = $("icePack"), tapeV = $("tapeV"), tapeH = $("tapeH");
-  var iceTapeL = $("iceTapeL"), iceTapeR = $("iceTapeR"), iceTapeRing = $("iceTapeRing");
+  var iceTapeL = $("iceTapeL"), iceTapeR = $("iceTapeR"), iceTapeRing = $("iceTapeRing"), iceTapeMid = $("iceTapeMid");
   var postcard = $("postcard"), doneBubble = $("doneBubble");
   var revealGlow = $("revealGlow"), sparkles = $("sparkles");
   var cardEl = $("card"), chipEl = $("chip"), chipTxt = $("chipTxt"), badgeEl = $("badge"), pillEl = $("stepPill");
+  var shareBtn = $("shareBtn"), shareWrap = $("shareWrap"), toastEl = $("toast");
 
   /* ---------------- 소리 ---------------- */
   var SFX = (function(){
@@ -916,6 +1041,9 @@ svg{display:block}
     icePack: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v17M4.6 7.7l14.8 8.6M19.4 7.7 4.6 16.3"/><path d="M12 6.8 10 5m2 1.8L14 5m-2 12.2L10 19m2-1.8L14 19"/></svg>',
     tapeLine: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="17" height="10" rx="2"/><path d="M3.5 12h17"/></svg>',
     tapeCross: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="17" height="10" rx="2"/><path d="M12 6.2v11.6M5.5 12h13"/></svg>',
+    tapeRing: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6.5" width="16" height="11" rx="2.4"/><rect x="7.4" y="9.4" width="9.2" height="5.2" rx="1.1" stroke-dasharray="2.2 2"/></svg>',
+    tapeMid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6.5" width="16" height="11" rx="2.4"/><path d="M12 6.2v11.6"/><path d="M3.2 12h17.6"/></svg>',
+    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5V4"/><path d="M8 8l4-4 4 4"/><path d="M5.5 13.5v5A1.5 1.5 0 0 0 7 20h10a1.5 1.5 0 0 0 1.5-1.5v-5"/></svg>',
     arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h13M12 6.5 17.5 12 12 17.5"/></svg>',
     postcard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3" width="15" height="18" rx="2"/><path d="M8 7.5h8M8 11h5.5M8 14.5h3.5"/></svg>',
     cookie: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.2A8.6 8.6 0 1 1 12.8 3.5a3.6 3.6 0 0 0 4.2 4.2 3.6 3.6 0 0 0 3.5 3.5z"/><circle cx="9.4" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="12.6" cy="14.6" r=".9" fill="currentColor" stroke="none"/><circle cx="7.6" cy="15" r=".8" fill="currentColor" stroke="none"/></svg>'
@@ -961,8 +1089,8 @@ svg{display:block}
     if(ST.box === "ice"){
       return { tag: "6 / 6 · 테이프", q: "테이프는 어떻게 붙일까요?",
         sub: "스티로폼 뚜껑을 덮었어요.<br>뚜껑과 본체가 맞닿는 옆면에 붙여요.", opts: [
-        { v: "line", t: "옆면에 일자로 붙이기", s: "좌우 이음새에 한 줄씩", ic: "tapeLine" },
-        { v: "cross", t: "네 면 꼼꼼히 붙이기", s: "네 옆면 이음새를 빙 둘러", ic: "tapeCross" }
+        { v: "ring", t: "삥 두르기", s: "뚜껑 옆면 네 둘레를 빙 둘러요", ic: "tapeRing" },
+        { v: "ringMid", t: "삥 두르고 가운데 한 줄 더", s: "네 둘레를 감고 가운데를 한 번 더 고정해요", ic: "tapeMid" }
       ]};
     }
     return STEPS[6];
@@ -992,9 +1120,10 @@ svg{display:block}
       }).join("") + '</ul>';
     }
     if(cfg.opts) h += '<div class="c-opts">' + cfg.opts.map(optHTML).join("") + '</div>';
-    if(cfg.primary || cfg.secondary){
+    if(cfg.primary || cfg.secondary || cfg.share){
       h += '<div class="c-actions">';
       if(cfg.primary) h += '<button class="btn btn-primary" data-primary>' + (cfg.ic ? ICON[cfg.ic] : "") + cfg.primary + '</button>';
+      if(cfg.share) h += '<button class="btn btn-share" data-share>' + ICON.share + '공유하기</button>';
       if(cfg.secondary) h += '<button class="btn btn-ghost" data-secondary>' + cfg.secondary + '</button>';
       h += '</div>';
     }
@@ -1139,15 +1268,14 @@ svg{display:block}
     showChip("테이프를 붙이고 있어요");
     SFX.rip();
     if(ST.box === "ice"){
-      if(v === "cross"){
-        iceTapeRing.classList.add("on");
-        await wait(660);
-      } else {
-        iceTapeL.classList.add("on");
-        await wait(320);
+      iceTapeRing.classList.add("on");
+      if(v === "ringMid"){
+        await wait(640);
         SFX.rip();
-        iceTapeR.classList.add("on");
-        await wait(380);
+        iceTapeMid.classList.add("on");
+        await wait(560);
+      } else {
+        await wait(700);
       }
     } else {
       tapeH.classList.add("on");
@@ -1169,12 +1297,14 @@ svg{display:block}
     SFX.chime();
     sparkles.classList.add("on");
     showBadge();
+    setShareEnabled(true);
     showCard({
       eyebrow: "포장 완료",
       q: "포장이 끝났어요!",
       sub: "고객이 열어보는 순간까지<br>거꾸로 확인해 볼까요?",
       primary: "고객이 직접 열어볼게요",
       ic: "arrow",
+      share: true,
       secondary: "다시 포장해보기"
     });
   }
@@ -1184,7 +1314,9 @@ svg{display:block}
     await wait(250);
     SFX.tap();
 
-    showChip(ST.box === "ice" ? "고객이 옆면 테이프를 뜯고 있어요" : "고객이 테이프를 뜯고 있어요");
+    showChip(ST.box === "ice"
+      ? (ST.tape === "ringMid" ? "고객이 옆면·가운데 테이프를 뜯고 있어요" : "고객이 옆면 테이프를 뜯고 있어요")
+      : "고객이 테이프를 뜯고 있어요");
     boxG.classList.add("tearing");
     SFX.rip();
     await wait(ST.box === "ice" ? 960 : 840);
@@ -1229,6 +1361,26 @@ svg{display:block}
     showSummary();
   }
 
+  /* 테이프 선택 라벨 (요약·공유 카드 공통) */
+  function tapeLabel(){
+    if(ST.box === "ice"){
+      return ST.tape === "ringMid" ? "삥 두르고 가운데 한 줄 더" : "옆면 삥 둘러 붙임";
+    }
+    return ST.tape === "cross" ? "십자(+)로 붙임" : "가로 한 줄로 붙임";
+  }
+
+  /* 포장 결과 요약 (요약 시트·공유 카드 공통) */
+  function packSummary(){
+    return [
+      { k: "박스", v: ST.box === "ice" ? "아이스박스" : "종이박스" },
+      { k: "바닥", v: ST.pad ? "완충재 깔음" : "깔지 않음" },
+      { k: "쿠키", v: ST.wrap === "air" ? "에어캡 감쌈" : ST.wrap === "paper" ? "종이로 감쌈" : "그대로 담음" },
+      { k: "아이스팩", v: ST.ice ? "넣음" : "넣지 않음" },
+      { k: "엽서", v: ST.card ? "'맛있게 먹는 법'" : "넣지 않음", w: ST.box === "ice" },
+      { k: "테이프", v: tapeLabel(), w: ST.box === "ice" }
+    ];
+  }
+
   function showSummary(){
     ST.step = 8;
     setPill("완료");
@@ -1236,17 +1388,9 @@ svg{display:block}
       cls: "c-sum",
       eyebrow: "고객이 열어본 결과",
       q: "이렇게 포장되어 있었어요",
-      chips: [
-        { k: "박스", v: ST.box === "ice" ? "아이스박스" : "종이박스" },
-        { k: "바닥", v: ST.pad ? "완충재 깔음" : "깔지 않음" },
-        { k: "쿠키", v: ST.wrap === "air" ? "에어캡 감쌈" : ST.wrap === "paper" ? "종이로 감쌈" : "그대로 담음" },
-        { k: "아이스팩", v: ST.ice ? "넣음" : "넣지 않음" },
-        { k: "엽서", v: ST.card ? "'맛있게 먹는 법'" : "넣지 않음" },
-        { k: "테이프", v: ST.tape === "cross"
-            ? (ST.box === "ice" ? "네 면 빙 둘러 붙임" : "십자(+)로 붙임")
-            : (ST.box === "ice" ? "옆면 한 줄로 붙임" : "가로 한 줄로 붙임") }
-      ],
+      chips: packSummary(),
       primary: "다시 포장해보기",
+      share: true,
       note: "정답은 없어요. 내 방식대로 포장하면 됩니다."
     });
   }
@@ -1286,15 +1430,19 @@ svg{display:block}
     iceTapeL.classList.remove("on");
     iceTapeR.classList.remove("on");
     iceTapeRing.classList.remove("on");
+    iceTapeMid.classList.remove("on");
     scene.classList.remove("zoom");
     revealGlow.classList.remove("on");
+    closeShare();
+    setShareEnabled(false);
+    toastEl.classList.remove("on");
     hideCard();
     setTimeout(showStart, 220);
   }
 
   /* ---------------- 이벤트 ---------------- */
   cardEl.addEventListener("click", function(e){
-    var t = e.target.closest ? e.target.closest("[data-v],[data-primary],[data-secondary]") : null;
+    var t = e.target.closest ? e.target.closest("[data-v],[data-primary],[data-secondary],[data-share]") : null;
     if(!t) return;
     if(t.hasAttribute("data-v")){
       choose(t.getAttribute("data-v"));
@@ -1302,6 +1450,8 @@ svg{display:block}
       if(ST.step === 0){ startPacking(); }
       else if(ST.step === 7){ ST.busy = true; unbox().then(function(){ ST.busy = false; }); }
       else if(ST.step === 8){ resetAll(); }
+    } else if(t.hasAttribute("data-share")){
+      openShare();
     } else if(t.hasAttribute("data-secondary")){
       resetAll();
     }
@@ -1333,6 +1483,344 @@ svg{display:block}
   });
 
   $("resetBtn").addEventListener("click", function(){ resetAll(); });
+
+  /* ---------------- 공유하기 ---------------- */
+  var SHARE_TITLE = "쿠키 세트 포장 실습 · 택배 실전 창업반";
+  var toastTimer = null;
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("on"); }, 3000);
+  }
+
+  function shareText(){
+    return "쿠키 세트 포장 실습 해봤어요. 박스부터 테이프까지 직접 골라 포장하고, 고객이 여는 순간까지 확인했어요. 하나도 안 깨졌어요!";
+  }
+  function shareUrl(){ return location.href.split("#")[0]; }
+
+  function setShareEnabled(on){
+    shareBtn.disabled = !on;
+    shareBtn.setAttribute("aria-disabled", on ? "false" : "true");
+    if(on) shareBtn.classList.remove("off"); else shareBtn.classList.add("off");
+  }
+  function canShareNow(){ return !!ST && (ST.step === 7 || ST.step === 8); }
+
+  function openShare(){
+    if(!canShareNow()){ toast("포장을 마치면 공유할 수 있어요"); return; }
+    SFX.tap();
+    shareWrap.classList.add("on");
+    shareWrap.setAttribute("aria-hidden", "false");
+  }
+  function closeShare(){
+    shareWrap.classList.remove("on");
+    shareWrap.setAttribute("aria-hidden", "true");
+  }
+
+  function legacyCopy(t){
+    return new Promise(function(resolve, reject){
+      try{
+        var ta = document.createElement("textarea");
+        ta.value = t;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "0";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, t.length);
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if(ok) resolve(); else reject(new Error("copy failed"));
+      }catch(err){ reject(err); }
+    });
+  }
+  function copyText(t){
+    return new Promise(function(resolve, reject){
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(t).then(resolve).catch(function(){
+          legacyCopy(t).then(resolve, reject);
+        });
+      } else {
+        legacyCopy(t).then(resolve, reject);
+      }
+    });
+  }
+
+  /* 친구·단톡방 : 네이티브 공유 시트, 미지원이면 링크 복사 */
+  async function shareToChat(){
+    closeShare();
+    var text = shareText(), url = shareUrl();
+    if(typeof navigator.share === "function"){
+      try{
+        await navigator.share({ title: SHARE_TITLE, text: text, url: url });
+        return;
+      }catch(err){
+        if(err && err.name === "AbortError") return;
+      }
+    }
+    copyText(text + "\n" + url)
+      .then(function(){ toast("단톡방·친구에게 붙여넣을 링크가 복사되었어요"); })
+      .catch(function(){ toast("주소창의 링크를 복사해 붙여넣어 주세요"); });
+  }
+
+  /* 링크 복사 */
+  function shareCopy(){
+    closeShare();
+    copyText(shareText() + "\n" + shareUrl())
+      .then(function(){ toast("링크를 복사했어요. 원하는 곳에 붙여넣어 주세요"); })
+      .catch(function(){ toast("주소창의 링크를 복사해 붙여넣어 주세요"); });
+  }
+
+  /* ---------------- 공유 카드 이미지 (Canvas) ---------------- */
+  function rr(g, x, y, w, h, r){
+    var k = Math.min(r, w / 2, h / 2);
+    g.beginPath();
+    g.moveTo(x + k, y);
+    g.lineTo(x + w - k, y);
+    g.quadraticCurveTo(x + w, y, x + w, y + k);
+    g.lineTo(x + w, y + h - k);
+    g.quadraticCurveTo(x + w, y + h, x + w - k, y + h);
+    g.lineTo(x + k, y + h);
+    g.quadraticCurveTo(x, y + h, x, y + h - k);
+    g.lineTo(x, y + k);
+    g.quadraticCurveTo(x, y, x + k, y);
+    g.closePath();
+  }
+
+  function drawCookie(g, x, y, r){
+    g.fillStyle = "#D8913C";
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = "#AE6C22"; g.lineWidth = Math.max(1.4, r * .07); g.stroke();
+    g.fillStyle = "#4E2C11";
+    [[-.4, -.35, .17], [.22, -.42, .13], [.42, .22, .16], [-.28, .38, .14], [0, .02, .12]].forEach(function(p){
+      g.beginPath(); g.arc(x + p[0] * r, y + p[1] * r, p[2] * r, 0, Math.PI * 2); g.fill();
+    });
+    g.strokeStyle = "rgba(255,239,201,.5)"; g.lineWidth = Math.max(1.6, r * .12); g.lineCap = "round";
+    g.beginPath(); g.arc(x, y, r * .82, Math.PI * 1.08, Math.PI * 1.42); g.stroke();
+  }
+
+  function buildShareImage(){
+    var W = 1080, H = 1350;
+    var c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    var g = c.getContext("2d");
+    var sans = "-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif";
+    var serif = "'AppleMyungjo','Nanum Myeongjo','Noto Serif CJK KR','Noto Sans CJK KR',serif";
+
+    // 배경
+    var bg = g.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, "#FFFDF6");
+    bg.addColorStop(.55, "#F8E9D2");
+    bg.addColorStop(1, "#ECD0A9");
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    var glow = g.createRadialGradient(W / 2, 500, 40, W / 2, 500, 640);
+    glow.addColorStop(0, "rgba(255,255,255,.95)");
+    glow.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = glow; g.fillRect(0, 0, W, H);
+
+    // 머리말
+    g.textAlign = "center";
+    g.fillStyle = "#A9743C";
+    g.font = "800 29px " + sans;
+    g.fillText("택배 실전 창업반 · 쿠키 세트 포장 실습", W / 2, 146);
+
+    g.fillStyle = "#3A2619";
+    g.font = "700 64px " + serif;
+    g.fillText("쿠키 세트 포장 완료", W / 2, 240);
+
+    // '하나도 안 깨졌어요!' 배지
+    var btxt = "하나도 안 깨졌어요!";
+    g.font = "900 34px " + sans;
+    var bw = g.measureText(btxt).width + 118;
+    var bx = (W - bw) / 2, by = 288, bh = 80;
+    g.save();
+    g.shadowColor = "rgba(80,110,50,.26)";
+    g.shadowBlur = 24; g.shadowOffsetY = 8;
+    var bgr = g.createLinearGradient(0, by, 0, by + bh);
+    bgr.addColorStop(0, "#F4FAEC");
+    bgr.addColorStop(1, "#E3F1D3");
+    g.fillStyle = bgr;
+    rr(g, bx, by, bw, bh, bh / 2); g.fill();
+    g.restore();
+    g.strokeStyle = "rgba(110,140,80,.45)"; g.lineWidth = 2;
+    rr(g, bx, by, bw, bh, bh / 2); g.stroke();
+    g.beginPath(); g.arc(bx + 48, by + bh / 2, 22, 0, Math.PI * 2);
+    g.fillStyle = "#EAF4DD"; g.fill();
+    g.strokeStyle = "#A9C98A"; g.lineWidth = 2; g.stroke();
+    g.beginPath();
+    g.moveTo(bx + 38, by + 41); g.lineTo(bx + 45, by + 49); g.lineTo(bx + 59, by + 32);
+    g.strokeStyle = "#5E8A3E"; g.lineWidth = 5; g.lineCap = "round"; g.lineJoin = "round"; g.stroke();
+    g.fillStyle = "#3F5C33"; g.textAlign = "left";
+    g.fillText(btxt, bx + 84, by + 53);
+
+    // 일러스트 카드 (닫힌 박스 + 테이프)
+    var cx = 150, cy = 400, cw = 780, ch = 380;
+    g.save();
+    g.shadowColor = "rgba(90,60,30,.16)";
+    g.shadowBlur = 44; g.shadowOffsetY = 16;
+    g.fillStyle = "#FFFDF7";
+    rr(g, cx, cy, cw, ch, 44); g.fill();
+    g.restore();
+    g.strokeStyle = "rgba(169,116,60,.26)"; g.lineWidth = 2;
+    rr(g, cx, cy, cw, ch, 44); g.stroke();
+
+    var ice = ST.box === "ice";
+    var bw2 = 540, bh2 = 312;
+    var bx0 = cx + (cw - bw2) / 2, by0 = cy + (ch - bh2) / 2;
+    g.save();
+    g.shadowColor = "rgba(90,60,30,.3)";
+    g.shadowBlur = 28; g.shadowOffsetY = 16;
+    g.fillStyle = ice ? "#F6FBFE" : "#E4B884";
+    rr(g, bx0, by0, bw2, bh2, 26); g.fill();
+    g.restore();
+    g.strokeStyle = ice ? "#B7CCDB" : "#A9743C"; g.lineWidth = 3;
+    rr(g, bx0, by0, bw2, bh2, 26); g.stroke();
+
+    if(ice){
+      // 스티로폼 뚜껑 윗면
+      g.fillStyle = "#EAF3F9";
+      rr(g, bx0 + 34, by0 + 34, bw2 - 68, bh2 - 68, 16); g.fill();
+      g.strokeStyle = "rgba(159,187,206,.6)"; g.lineWidth = 2;
+      rr(g, bx0 + 34, by0 + 34, bw2 - 68, bh2 - 68, 16); g.stroke();
+      g.fillStyle = "rgba(183,207,223,.6)";
+      for(var i = 0; i < 12; i++){
+        for(var j = 0; j < 6; j++){
+          g.beginPath();
+          g.arc(bx0 + 60 + i * 38, by0 + 60 + j * 36, 3.1, 0, Math.PI * 2);
+          g.fill();
+        }
+      }
+    } else {
+      g.strokeStyle = "rgba(149,102,47,.3)"; g.lineWidth = 5; g.setLineDash([3, 10]);
+      rr(g, bx0 + 26, by0 + 24, bw2 - 52, bh2 - 48, 16); g.stroke();
+      g.setLineDash([]);
+      g.strokeStyle = "rgba(143,95,40,.22)"; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(bx0 + 26, by0 + bh2 / 2 - 46); g.lineTo(bx0 + bw2 - 26, by0 + bh2 / 2 - 46); g.stroke();
+    }
+
+    // 테이프 (박스 위에 붙은 빨간 테이프)
+    var midY = by0 + bh2 / 2;
+    g.save();
+    g.globalAlpha = .92;
+    g.fillStyle = "#D63526";
+    g.strokeStyle = "#D63526";
+    if(ice){
+      g.lineWidth = 15;
+      rr(g, bx0 + 14, by0 + 13, bw2 - 28, bh2 - 26, 20); g.stroke();
+      if(ST.tape === "ringMid"){
+        rr(g, bx0 - 12, midY - 14, bw2 + 24, 28, 7); g.fill();
+      }
+    } else {
+      rr(g, bx0 - 12, midY - 15, bw2 + 24, 30, 7); g.fill();
+      if(ST.tape === "cross"){
+        rr(g, bx0 + bw2 / 2 - 15, by0 - 12, 30, bh2 + 24, 7); g.fill();
+      }
+    }
+    g.restore();
+    // 테이프 광
+    g.save();
+    g.globalAlpha = .5;
+    g.strokeStyle = "#FFE1DA"; g.lineWidth = 3; g.lineCap = "round";
+    if(ice){
+      g.beginPath(); g.moveTo(bx0 + 30, by0 + 9); g.lineTo(bx0 + bw2 - 30, by0 + 9); g.stroke();
+    }
+    g.strokeStyle = "#FFE1DA"; g.lineWidth = 2.5;
+    g.beginPath(); g.moveTo(bx0 - 2, midY - 8); g.lineTo(bx0 + bw2 + 2, midY - 8); g.stroke();
+    g.restore();
+
+    // 요약
+    var rows = packSummary();
+    var ry = 920;
+    rows.forEach(function(r, i){
+      if(i){
+        g.strokeStyle = "rgba(122,86,52,.16)";
+        g.lineWidth = 1.5;
+        g.beginPath(); g.moveTo(130, ry - 36); g.lineTo(950, ry - 36); g.stroke();
+      }
+      g.font = "800 27px " + sans;
+      g.fillStyle = "#8A6446";
+      g.textAlign = "left";
+      g.fillText(r.k, 130, ry);
+      g.font = "900 30px " + sans;
+      g.fillStyle = "#3A2619";
+      g.textAlign = "right";
+      g.fillText(r.v, 950, ry);
+      ry += 56;
+    });
+
+    g.textAlign = "center";
+    g.fillStyle = "#8A5522";
+    g.font = "800 27px " + sans;
+    g.fillText("직접 골라 포장하는 6단계 실습", W / 2, 1268);
+    g.fillStyle = "#A9743C";
+    g.font = "700 24px " + sans;
+    g.fillText("정답은 없어요 · 내 방식대로 포장하면 됩니다", W / 2, 1312);
+
+    return c;
+  }
+
+  function canvasBlob(c){
+    return new Promise(function(resolve){
+      if(c.toBlob) c.toBlob(function(b){ resolve(b); }, "image/png");
+      else resolve(null);
+    });
+  }
+
+  /* 인스타 : 결과 카드 PNG로 공유, 미지원이면 저장 + 링크 복사 */
+  async function shareToInstagram(){
+    closeShare();
+    var blob = null;
+    try{
+      blob = await canvasBlob(buildShareImage());
+    }catch(err){ blob = null; }
+
+    if(blob && typeof navigator.share === "function" && navigator.canShare){
+      var file = null;
+      try{ file = new File([blob], "cookie-packing.png", { type: "image/png" }); }catch(err){ file = null; }
+      if(file){
+        var sharesFiles = false;
+        try{ sharesFiles = navigator.canShare({ files: [file] }); }catch(err){ sharesFiles = false; }
+        if(sharesFiles){
+          try{
+            await navigator.share({ files: [file], text: shareText() });
+            return;
+          }catch(err){
+            if(err && err.name === "AbortError") return;
+          }
+        }
+      }
+    }
+
+    if(blob){
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "cookie-packing.png";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ URL.revokeObjectURL(url); if(a.parentNode) a.parentNode.removeChild(a); }, 4000);
+    }
+
+    copyText(shareText() + "\n" + shareUrl())
+      .then(function(){ toast(blob ? "이미지를 저장했어요. 인스타에 올리고 링크도 붙여보세요" : "링크를 복사했어요. 인스타에 붙여넣어 보세요"); })
+      .catch(function(){ toast(blob ? "이미지를 저장했어요. 인스타에 올려보세요" : "주소창의 링크를 복사해 붙여넣어 주세요"); });
+  }
+
+  shareBtn.addEventListener("click", openShare);
+  shareWrap.addEventListener("click", function(e){
+    var t = e.target.closest ? e.target.closest("[data-share],[data-share-close]") : null;
+    if(!t) return;
+    if(t.hasAttribute("data-share-close")){ closeShare(); return; }
+    var k = t.getAttribute("data-share");
+    if(k === "chat") shareToChat();
+    else if(k === "insta") shareToInstagram();
+    else if(k === "copy") shareCopy();
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape") closeShare();
+  });
 
   /* ---------------- 시작 ---------------- */
   ST = newState();
