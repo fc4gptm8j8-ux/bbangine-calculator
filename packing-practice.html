@@ -3,1317 +3,1050 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>택배 포장 실습 · 택배 실전 창업반 2주차</title>
-<meta name="description" content="미션을 고르고 OPP 봉투, 완충재, 박스, 보냉팩, 송장까지 순서대로 눌러 보는 인터랙티브 택배 포장 실습.">
-<meta name="theme-color" content="#FBF3E4">
+<title>쿠키 세트 포장 실습 · 택배 실전 창업반</title>
+<meta name="description" content="쿠키 세트를 박스에 담고 완충재·아이스팩·테이프까지 직접 골라 포장한 뒤, 고객이 거꾸로 열어보는 언박싱까지 확인하는 인터랙티브 포장 실습.">
+<meta name="theme-color" content="#F7EAD4">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23FBF3E4'/%3E%3Cpath d='M14 24l18-8 18 8v22l-18 8-18-8z' fill='%23DCAC72'/%3E%3Cpath d='M14 24l18 8 18-8M32 32v22' fill='none' stroke='%23A97541' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FBF3E4'/%3E%3Cpath d='M14 26l18-8 18 8v22l-18 8-18-8z' fill='%23D5A265'/%3E%3Cpath d='M14 26l18 8 18-8M32 34v20' fill='none' stroke='%23A9743C' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
-/* =========================================================
-   택배 포장 실습 · 인터랙티브 시뮬레이터
-   외부 요청 0건 (폰트·이미지·스크립트 모두 내장)
-   ========================================================= */
-*,*::before,*::after{box-sizing:border-box;}
+/* =====================================================================
+   쿠키 세트 포장 실습 · 풀스크린 시뮬레이터
+   외부 요청 0건 (폰트·이미지·스크립트 모두 파일 안에 있음)
+   ===================================================================== */
+*,*::before,*::after{box-sizing:border-box}
 :root{
-  --cream:#FBF3E4; --cream2:#F6E6CB; --paper:#FFFDF7;
-  --ink:#33221A; --ink2:#5E4636; --ink3:#8D7461; --ink4:#A99280;
-  --line:rgba(140,100,62,.18); --line2:rgba(140,100,62,.32);
-  --terra:#BE603C; --terra-d:#95401F; --terra-l:#E9B79C;
-  --kraft:#C79457; --gold:#C89A4E; --butter:#F3D9A6;
-  --green:#6F8B5E; --green-l:#EDF3E4; --blue:#5E86A0; --blue-l:#EAF2F7;
+  --ink:#3A2619; --ink2:#6A4B34; --ink3:#9A7B60;
+  --cream:#FFFCF4; --line:rgba(122,86,52,.16);
   --serif:"AppleMyungjo","Nanum Myeongjo","Batang","바탕","Songti SC",serif;
   --sans:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Helvetica Neue",Arial,sans-serif;
-  --max:1040px;
 }
-html{-webkit-text-size-adjust:100%;}
+html,body{height:100%;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
 body{
-  margin:0;min-height:100svh;color:var(--ink);
-  font-family:var(--sans);
-  background:
-    radial-gradient(900px 520px at 50% -10%,#FFF9EC 0%,rgba(255,249,236,0) 62%),
-    radial-gradient(700px 480px at 8% 10%,rgba(243,217,166,.45),rgba(243,217,166,0) 64%),
-    radial-gradient(700px 520px at 92% 6%,rgba(200,140,105,.18),rgba(200,140,105,0) 62%),
-    linear-gradient(180deg,#FCF6EA 0%,#F9EFDC 45%,#F4E4CA 100%);
-  background-attachment:fixed;
+  font-family:var(--sans);color:var(--ink);
+  background:#2A1C14;
+  overflow:hidden;overscroll-behavior:none;
   -webkit-font-smoothing:antialiased;
-  word-break:keep-all;
-  overflow-wrap:break-word;
-  overflow-x:hidden;
   -webkit-tap-highlight-color:transparent;
+  word-break:keep-all;
 }
-body::before{
-  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-  background-image:radial-gradient(rgba(120,80,50,.075) 1px,transparent 1px);
-  background-size:15px 15px;opacity:.55;
-}
-.grain{
-  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.4;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.15'/%3E%3C/svg%3E");
-}
-h1,h2,h3,p,ul,ol{margin:0;}
-ul,ol{padding:0;list-style:none;}
-button{font:inherit;color:inherit;}
-svg{display:block;}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+h1,h2,p,ul,li{margin:0;padding:0;list-style:none}
+svg{display:block}
 
-/* ---------- 상단 ---------- */
-.top{
-  position:relative;z-index:4;max-width:var(--max);margin:0 auto;
-  padding:15px 18px 2px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+/* ---------- 무대 ---------- */
+.app{
+  position:fixed;inset:0;overflow:hidden;
+  background:radial-gradient(120% 80% at 50% 20%,#FFF7E8 0%,#F3E0C4 55%,#E8CFAA 100%);
 }
-.brand{display:flex;align-items:center;gap:10px;min-width:0;}
-.brand-ico{
-  width:31px;height:31px;flex:none;border-radius:10px;display:grid;place-items:center;
-  background:linear-gradient(160deg,#EBC695,#C79457 70%,#B5824A);
-  box-shadow:inset 0 1px 0 rgba(255,247,228,.85),0 3px 7px -3px rgba(120,70,30,.5);
-}
-.brand-ico svg{width:17px;height:17px;}
-.brand-txt{display:flex;flex-direction:column;gap:3px;min-width:0;}
-.brand-k{font-size:11px;font-weight:700;letter-spacing:.02em;line-height:1;}
-.brand-s{font-size:8.6px;font-weight:600;letter-spacing:.22em;color:var(--ink3);line-height:1;}
-.top-right{display:flex;align-items:center;gap:8px;}
-.chip-week{
-  font-size:9.4px;font-weight:700;letter-spacing:.1em;color:var(--terra-d);
-  padding:6px 10px;border-radius:999px;border:1px solid rgba(190,96,60,.24);
-  background:rgba(255,253,246,.7);white-space:nowrap;
-}
-.sound-btn{
-  width:31px;height:31px;border-radius:50%;border:1px solid var(--line);background:rgba(255,253,246,.7);
-  display:grid;place-items:center;cursor:pointer;color:var(--ink2);transition:background .2s,border-color .2s;
-}
-.sound-btn:hover{background:#FFFDF7;border-color:var(--line2);}
-.sound-btn svg{width:14px;height:14px;}
-.sound-btn .off{display:none;}
-.sound-btn.muted .on{display:none;}
-.sound-btn.muted .off{display:block;}
-
-/* ---------- 인트로 ---------- */
-.intro{position:relative;z-index:3;max-width:var(--max);margin:0 auto;padding:8px 18px 0;text-align:center;}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:9px;
-  font-size:9.2px;font-weight:700;letter-spacing:.3em;color:var(--terra);
-}
-.eyebrow::before,.eyebrow::after{content:"";width:18px;height:1px;background:linear-gradient(90deg,rgba(200,154,78,0),var(--gold));}
-.eyebrow::after{background:linear-gradient(90deg,var(--gold),rgba(200,154,78,0));}
-.intro h1{
-  font-family:var(--serif);font-weight:700;font-size:clamp(23px,6.6vw,38px);
-  line-height:1.3;letter-spacing:-.035em;margin-top:8px;text-wrap:balance;
-}
-.intro h1 em{font-style:normal;position:relative;white-space:nowrap;}
-.intro h1 em::after{
-  content:"";position:absolute;left:-1px;right:-1px;bottom:-.02em;height:.14em;z-index:-1;border-radius:99px;
-  background:linear-gradient(90deg,rgba(243,217,166,0),rgba(243,217,166,.95) 16%,rgba(243,217,166,.95) 84%,rgba(243,217,166,0));
-  transform:rotate(-.8deg);
-}
-.intro p.sub{margin-top:9px;font-size:11.6px;line-height:1.75;color:var(--ink3);text-wrap:balance;}
-.intro p.sub b{color:var(--ink2);font-weight:700;}
-
-/* ---------- 미션 카드 ---------- */
-.missions{position:relative;z-index:3;margin:0;padding:0;}
-.mission-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}
-.mission{
-  position:relative;text-align:left;cursor:pointer;padding:10px 11px 11px;border-radius:14px;
-  border:1px solid var(--line);background:linear-gradient(175deg,rgba(255,253,247,.9),rgba(250,238,219,.85));
-  box-shadow:0 6px 14px -12px rgba(90,50,25,.55);
-  transition:transform .18s,border-color .2s,background .2s,box-shadow .2s;
-}
-.mission:active{transform:scale(.985);}
-.mission .m-key{
-  display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;
-  font-size:9.5px;font-weight:800;color:var(--terra-d);
-  background:rgba(190,96,60,.1);border:1px solid rgba(190,96,60,.2);
-}
-.mission .m-name{display:block;font-size:12px;font-weight:800;letter-spacing:-.02em;margin-top:7px;line-height:1.2;position:relative;z-index:1;}
-.mission .m-meta{display:block;font-size:9.6px;color:var(--ink3);margin-top:3px;letter-spacing:-.01em;}
-.mission.on{
-  border-color:rgba(190,96,60,.55);
-  background:linear-gradient(175deg,#FFF8EC,#FBEBD3);
-  box-shadow:0 10px 20px -14px rgba(150,70,30,.8),inset 0 1px 0 #FFFDF6;
-}
-.mission.on .m-key{background:var(--terra);color:#FFF6E8;border-color:transparent;}
-.mission .m-art{display:none;}
-.mission.on .m-art{opacity:1;}
-.mission .m-check{
-  position:absolute;right:9px;top:9px;width:13px;height:13px;opacity:0;transform:scale(.6);
-  transition:opacity .2s,transform .25s;color:var(--terra);
-}
-.mission.on .m-check{opacity:1;transform:none;}
-
-/* ---------- 보드 ---------- */
-.board{
-  position:relative;z-index:3;max-width:var(--max);margin:9px auto 0;padding:0 18px;
-  display:grid;grid-template-columns:1fr;gap:11px;align-items:start;
-}
-.col-main,.col-side{display:flex;flex-direction:column;gap:11px;min-width:0;}
-.missions{margin:0;padding:0;}
-@media (min-width:900px){
-  .board{grid-template-columns:1.1fr .9fr;gap:24px;margin-top:18px;}
-  .col-main{gap:14px;}
-  .col-side{gap:14px;}
-  .mission .m-art{display:block;position:absolute;right:10px;bottom:8px;width:74px;height:54px;opacity:.9;pointer-events:none;}
-  .mission .m-name{padding-right:60px;}
-  .mission .m-meta{padding-right:60px;}
-  .mission{padding-bottom:16px;}
+.art{position:absolute;inset:0;overflow:hidden}
+.art svg{width:100%;height:100%;display:block}
+@media (min-width:620px){
+  .app{width:min(100vw,470px);left:50%;right:auto;transform:translateX(-50%);
+       box-shadow:0 40px 120px -20px rgba(0,0,0,.65)}
 }
 
-/* ---------- 작업대 ---------- */
-.stage{
-  position:relative;border-radius:22px;padding:8px;overflow:hidden;
-  background:linear-gradient(178deg,#FFFDF6 0%,#FCF2DF 60%,#F8EBD4 100%);
-  border:1px solid rgba(150,105,60,.2);
-  box-shadow:0 24px 42px -32px rgba(90,50,25,.75),0 2px 0 rgba(255,255,255,.7) inset;
-}
-.stage::after{
-  content:"";position:absolute;inset:6px;border-radius:17px;border:1px dashed rgba(150,105,60,.16);pointer-events:none;
-}
-.stage-tag{
-  position:absolute;left:16px;top:14px;z-index:3;display:flex;align-items:center;gap:6px;
-  font-size:8.2px;font-weight:800;letter-spacing:.18em;color:var(--ink4);
-}
-.stage-tag i{width:5px;height:5px;border-radius:50%;background:var(--gold);display:block;}
-.hud{position:absolute;right:14px;top:12px;z-index:3;display:flex;align-items:center;gap:6px;}
-.hud-temp{
-  font-size:8.8px;font-weight:800;letter-spacing:.06em;padding:4px 8px;border-radius:999px;
-  background:rgba(190,96,60,.1);color:var(--terra-d);border:1px solid rgba(190,96,60,.2);
-}
-.hud-temp.cold{background:rgba(94,134,160,.12);color:#41647A;border-color:rgba(94,134,160,.28);}
-#scene{width:100%;height:auto;display:block;border-radius:16px;}
-
-/* ---------- 말풍선 메시지 ---------- */
-.bubble{
-  position:absolute;left:50%;top:46px;transform:translate(-50%,-8px);z-index:6;
-  display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 54px);
-  padding:9px 14px 9px 11px;border-radius:999px;
-  background:rgba(51,34,26,.95);color:#F8E8CD;font-size:11.2px;font-weight:600;line-height:1.35;
-  box-shadow:0 12px 24px -10px rgba(40,20,10,.6);
-  opacity:0;pointer-events:none;transition:opacity .28s,transform .34s cubic-bezier(.2,.9,.3,1.25);
-  text-align:left;
-}
-.bubble.show{opacity:1;transform:translate(-50%,0);}
-.bubble .b-ico{
-  flex:none;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;
-  font-size:10px;font-weight:800;background:#F3D9A6;color:#6B4423;
-}
-.bubble.warn{background:rgba(149,64,31,.97);color:#FFEFE2;}
-.bubble.warn .b-ico{background:#FFD9BE;color:#8E3A1B;}
-.bubble.good{background:rgba(70,92,58,.97);color:#EDF4E4;}
-.bubble.good .b-ico{background:#DDEBCB;color:#4D6A3C;}
-
-/* ---------- 도구 ---------- */
-.panel{display:flex;flex-direction:column;gap:9px;}
-.tools{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
-.tool{
-  position:relative;display:flex;align-items:center;gap:9px;text-align:left;cursor:pointer;
-  padding:10px 11px;border-radius:14px;border:1px solid var(--line);
-  background:linear-gradient(175deg,#FFFDF7,#FAF0DD);
-  box-shadow:0 6px 14px -13px rgba(90,50,25,.7);
-  transition:transform .16s,border-color .2s,background .25s,box-shadow .25s,opacity .2s;
-  overflow:hidden;
-}
-.tool:active{transform:scale(.982);}
-.tool .t-ico{
-  flex:none;width:29px;height:29px;border-radius:9px;display:grid;place-items:center;
-  background:rgba(199,148,87,.16);color:#8B6334;border:1px solid rgba(199,148,87,.22);
-  transition:background .25s,color .25s,border-color .25s;
-}
-.tool .t-ico svg{width:16px;height:16px;}
-.tool .t-body{min-width:0;display:flex;flex-direction:column;gap:2px;}
-.tool .t-name{font-size:11.6px;font-weight:800;letter-spacing:-.02em;line-height:1.15;white-space:nowrap;}
-.tool .t-desc{font-size:9.2px;color:var(--ink3);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.tool .t-state{
-  margin-left:auto;flex:none;font-size:9.6px;font-weight:800;color:var(--ink4);letter-spacing:-.01em;
-}
-.tool.done{border-color:rgba(111,139,94,.42);background:linear-gradient(175deg,#FBFEF6,#EEF4E6);}
-.tool.done .t-ico{background:rgba(111,139,94,.16);color:#556E45;border-color:rgba(111,139,94,.3);}
-.tool.done .t-state{color:var(--green);}
-.tool.next{
-  border-color:rgba(190,96,60,.45);
-  box-shadow:0 0 0 2.5px rgba(190,96,60,.14),0 10px 18px -14px rgba(150,70,30,.8);
-  animation:nextPulse 2.6s ease-in-out infinite;
-}
-.tool.next .t-ico{background:rgba(190,96,60,.16);color:var(--terra-d);border-color:rgba(190,96,60,.28);}
-.tool.shake{animation:shake .42s cubic-bezier(.36,.07,.19,.97);}
-.tool[disabled]{opacity:.45;pointer-events:none;}
-.tool.primary{
-  grid-column:1 / -1;justify-content:center;gap:8px;height:48px;border:0;color:#FFF6E8;
-  background:linear-gradient(180deg,#CA7048 0%,#B0562F 55%,#95401F 100%);
-  box-shadow:inset 0 1px 0 rgba(255,220,190,.5),inset 0 -2px 0 rgba(80,25,10,.3),0 12px 22px -12px rgba(150,60,25,.75);
-}
-.tool.primary .t-ico{background:rgba(255,244,226,.16);border-color:rgba(255,244,226,.24);color:#FFF3DE;}
-.tool.primary .t-name{font-size:13.5px;color:#FFF6E8;}
-.tool.primary .t-desc{color:rgba(255,240,220,.75);}
-.tool.primary .t-state{color:rgba(255,240,220,.8);}
-.tool.primary::before{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(100deg,transparent 34%,rgba(255,255,255,.22) 48%,transparent 62%);
-  background-size:260% 100%;background-position:130% 0;animation:sheen 5.5s ease-in-out infinite;
+/* ---------- 상단 HUD ---------- */
+.hud{
+  position:absolute;top:0;left:0;right:0;z-index:6;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:calc(9px + env(safe-area-inset-top)) 14px 12px;
+  background:linear-gradient(180deg,rgba(255,249,238,.94) 0%,rgba(255,249,238,.6) 60%,rgba(255,249,238,0) 100%);
   pointer-events:none;
 }
-.tool.primary[disabled]{opacity:1;filter:saturate(.5) brightness(.9);}
-.hint{
-  font-size:10.4px;line-height:1.6;color:var(--ink3);text-align:center;min-height:16px;letter-spacing:-.01em;
+.hud-l{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hud .kick{font-size:9px;font-weight:800;letter-spacing:.16em;color:#A9743C;white-space:nowrap}
+.hud .ttl{font-size:13px;font-weight:900;letter-spacing:-.01em;color:#4A3120;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-r{display:flex;align-items:center;gap:6px;flex:none;pointer-events:auto}
+.pill{
+  font-size:10.5px;font-weight:900;letter-spacing:.04em;font-variant-numeric:tabular-nums;
+  padding:6px 9px;border-radius:999px;color:#8A4A22;
+  background:rgba(255,252,244,.8);border:1px solid rgba(169,116,60,.26);
+  box-shadow:0 2px 6px -3px rgba(90,60,30,.4);white-space:nowrap;
 }
-.hint b{color:var(--terra-d);font-weight:700;}
+.rnd{
+  width:31px;height:31px;flex:none;border-radius:50%;
+  display:grid;place-items:center;color:#6A4B34;
+  background:rgba(255,252,244,.8);border:1px solid rgba(169,116,60,.22);
+  box-shadow:0 2px 6px -3px rgba(90,60,30,.35);
+  transition:transform .12s ease,background .2s;
+}
+.rnd:active{transform:scale(.92)}
+.rnd svg{width:16px;height:16px}
+.rnd[aria-pressed="false"]{color:#B9A48C}
 
-/* ---------- 다시하기 ---------- */
-.reset-row{display:flex;justify-content:center;margin-top:2px;}
-.reset-btn{
-  display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:rgba(255,253,247,.7);
-  color:var(--ink3);font-size:10.2px;font-weight:700;letter-spacing:.02em;
-  padding:7px 13px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s,border-color .2s;
+/* ---------- 상태 칩 / 완료 배지 ---------- */
+.chip{
+  position:absolute;z-index:6;left:50%;top:calc(58px + env(safe-area-inset-top));
+  transform:translate(-50%,-8px);opacity:0;pointer-events:none;
+  display:flex;align-items:center;gap:6px;
+  padding:7px 14px;border-radius:999px;white-space:nowrap;
+  font-size:12px;font-weight:800;color:#7A4A25;
+  background:rgba(255,251,242,.92);border:1px solid rgba(169,116,60,.22);
+  box-shadow:0 8px 20px -12px rgba(90,60,30,.7);
+  transition:opacity .25s ease,transform .32s cubic-bezier(.2,1,.4,1);
 }
-.reset-btn:hover{background:#FFFDF7;color:var(--ink2);border-color:var(--line2);}
-.reset-btn svg{width:12px;height:12px;}
+.chip.on{opacity:1;transform:translate(-50%,0)}
+.chip i{width:6px;height:6px;border-radius:50%;background:#D08A4B;animation:pulse 1s infinite ease-in-out}
+@keyframes pulse{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
 
-/* ---------- 결과 카드 ---------- */
-.lesson-wrap{margin:0;padding:0;}
-.lesson-card{
-  border-radius:18px;border:1px solid var(--line);padding:16px 16px 15px;
-  background:linear-gradient(170deg,rgba(255,253,247,.85),rgba(249,238,219,.7));
+.badge{
+  position:absolute;z-index:5;left:50%;top:calc(72px + env(safe-area-inset-top));
+  transform:translate(-50%,-10px) scale(.9);opacity:0;pointer-events:none;
+  display:flex;align-items:center;gap:7px;
+  padding:8px 15px 8px 11px;border-radius:999px;
+  font-size:13px;font-weight:900;color:#3F5C33;
+  background:linear-gradient(180deg,#F2F9E8,#E6F2D8);
+  border:1px solid rgba(110,140,80,.32);
+  box-shadow:0 10px 24px -14px rgba(70,100,40,.8),inset 0 1px 0 #fff;
+  transition:opacity .35s ease,transform .5s cubic-bezier(.2,1.5,.4,1);
 }
-.lesson-card h3{font-size:10px;font-weight:800;letter-spacing:.22em;color:var(--ink4);}
-.lesson-card p{margin-top:9px;font-size:11.4px;line-height:1.8;color:var(--ink2);}
-.lesson-card p b{color:var(--terra-d);}
+.badge.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.badge svg{width:16px;height:16px}
 
-footer{
-  position:relative;z-index:3;max-width:var(--max);margin:26px auto 0;padding:18px 18px 30px;
-  text-align:center;border-top:1px solid rgba(140,100,62,.14);
+/* ---------- 가운데 플로팅 카드 ---------- */
+.center{
+  position:absolute;inset:0;z-index:7;
+  display:flex;align-items:center;justify-content:center;
+  padding:64px 15px calc(12px + env(safe-area-inset-bottom));
+  pointer-events:none;
 }
-footer p{font-size:9.6px;color:var(--ink4);line-height:1.8;}
-footer .f-brand{font-family:var(--serif);font-size:11.5px;font-weight:700;color:var(--ink3);letter-spacing:.04em;}
+.card{
+  position:relative;top:17%;
+  width:100%;max-width:344px;pointer-events:auto;
+  padding:13px 14px 13px;border-radius:23px;
+  background:rgba(255,252,245,.9);
+  -webkit-backdrop-filter:blur(16px) saturate(1.15);
+  backdrop-filter:blur(16px) saturate(1.15);
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:
+    0 26px 60px -26px rgba(74,45,18,.55),
+    0 4px 14px -8px rgba(74,45,18,.35),
+    inset 0 1px 0 rgba(255,255,255,.9);
+  opacity:0;transform:translateY(16px) scale(.975);
+  transition:opacity .26s ease,transform .34s cubic-bezier(.2,1.1,.4,1);
+}
+.card.is-in{opacity:1;transform:none}
+.card.is-out{opacity:0;transform:translateY(10px) scale(.985);transition-duration:.2s}
+.c-eyebrow{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:9.5px;font-weight:900;letter-spacing:.1em;color:#A9743C;
+  margin:0 0 5px;
+}
+.c-eyebrow::before{content:"";width:13px;height:2px;border-radius:2px;background:#D8A96E}
+.c-q{
+  font-family:var(--serif);font-size:19px;line-height:1.32;letter-spacing:-.02em;
+  color:#37220F;font-weight:700;
+}
+.c-sub{margin-top:4px;font-size:11px;line-height:1.45;color:#8A6A50;font-weight:600}
+.c-opts{display:flex;flex-direction:column;gap:7px;margin-top:11px}
 
-/* ---------- 모달 ---------- */
-.modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:18px;}
-.modal[hidden]{display:none;}
-.modal-bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(60,32,16,.5),rgba(28,15,8,.86));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .4s;}
-.modal.open .modal-bg{opacity:1;}
-.sheet{
-  position:relative;width:min(93vw,398px);max-height:92svh;overflow-y:auto;overscroll-behavior:contain;
-  border-radius:24px;background:linear-gradient(178deg,#FFFDF6,#FBF0DC 55%,#F6E6CB);
-  box-shadow:0 40px 70px -26px rgba(40,18,8,.72),inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(150,105,60,.15);
-  transform:translateY(18px) scale(.96);opacity:0;transition:transform .48s cubic-bezier(.22,.9,.3,1.12),opacity .34s;
-  padding:24px 22px 20px;
+/* 선택 버튼 */
+.opt{
+  position:relative;display:flex;align-items:center;gap:10px;width:100%;
+  padding:7px 10px;border-radius:15px;text-align:left;
+  background:linear-gradient(180deg,#FFFFFF,#FFF8EA);
+  border:1px solid rgba(169,116,60,.2);
+  box-shadow:0 2px 0 rgba(169,116,60,.09),0 10px 18px -16px rgba(90,60,30,.9);
+  transition:transform .13s ease,box-shadow .13s ease,background .2s;
+  opacity:0;transform:translateY(8px);
+  animation:optIn .42s cubic-bezier(.2,1.1,.4,1) forwards;
 }
-.modal.open .sheet{transform:none;opacity:1;}
-.sheet::-webkit-scrollbar{width:0;}
-.seal{
-  width:52px;height:52px;margin:0 auto;border-radius:50%;display:grid;place-items:center;
-  background:radial-gradient(circle at 34% 28%,#F3DFAF,#DDB86A 60%,#C79A4B);
-  box-shadow:inset 0 1px 0 rgba(255,250,232,.9),0 8px 16px -8px rgba(140,90,25,.7);
-  color:#6B4A18;
+.opt:nth-child(1){animation-delay:.04s}
+.opt:nth-child(2){animation-delay:.1s}
+.opt:nth-child(3){animation-delay:.16s}
+@keyframes optIn{to{opacity:1;transform:none}}
+.opt:active{transform:translateY(2px) scale(.995);box-shadow:0 0 0 rgba(0,0,0,0)}
+.opt-ic{
+  width:36px;height:36px;flex:none;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(160deg,#FFF3DC,#F6E3C4);
+  border:1px solid rgba(169,116,60,.16);color:#9A6A38;
 }
-.seal svg{width:24px;height:24px;}
-.sheet h2{
-  font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:-.03em;text-align:center;margin-top:14px;
-}
-.sheet .s-sub{text-align:center;font-size:11.4px;color:var(--ink3);margin-top:6px;}
-.sum{margin-top:18px;display:grid;gap:7px;}
-.sum li{
-  display:flex;align-items:center;gap:9px;font-size:11.4px;color:var(--ink2);
-  padding:9px 12px;border-radius:11px;background:rgba(255,255,255,.55);border:1px solid rgba(140,100,62,.12);
-}
-.sum li .c{
-  flex:none;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;
-  background:rgba(111,139,94,.16);color:#4F6B3F;
-}
-.sum li .c svg{width:9px;height:9px;}
-.sum li b{font-weight:800;color:var(--ink);}
-.sum li span:last-child{margin-left:auto;font-weight:800;color:var(--ink3);font-size:10.4px;}
-.lesson{
-  margin-top:14px;padding:12px 13px;border-radius:12px;font-size:11px;line-height:1.75;
-  background:rgba(190,96,60,.07);border:1px dashed rgba(190,96,60,.28);color:var(--ink2);
-}
-.lesson b{color:var(--terra-d);}
-.sheet-actions{display:flex;gap:8px;margin-top:16px;}
-.sheet-actions button{
-  flex:1;height:46px;border-radius:12px;font-size:12px;font-weight:800;cursor:pointer;
-  border:1px solid rgba(140,100,62,.22);background:rgba(255,253,247,.85);color:var(--ink2);
-  transition:transform .16s,background .2s;
-}
-.sheet-actions button:active{transform:scale(.98);}
-.sheet-actions button.main{
-  border:0;color:#FFF6E8;background:linear-gradient(180deg,#CA7048,#A84E2B);
-  box-shadow:inset 0 1px 0 rgba(255,220,190,.5),0 10px 18px -12px rgba(150,60,25,.8);
-}
+.opt-ic svg{width:19px;height:19px}
+.opt-tx{display:flex;flex-direction:column;gap:0;min-width:0}
+.opt-tx b{font-size:14px;font-weight:900;letter-spacing:-.01em;color:#3A2619;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opt-tx i{font-style:normal;font-size:10px;font-weight:700;color:#A08569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opt-ar{margin-left:auto;flex:none;color:#C4AA8C;font-size:15px;line-height:1}
 
-/* ---------- 컨페티 ---------- */
-#confetti{position:fixed;inset:0;z-index:80;pointer-events:none;}
-
-/* ---------- 애니메이션 ---------- */
-@keyframes nextPulse{0%,100%{box-shadow:0 0 0 2.5px rgba(190,96,60,.13),0 10px 18px -14px rgba(150,70,30,.8)}50%{box-shadow:0 0 0 5px rgba(190,96,60,.08),0 10px 18px -14px rgba(150,70,30,.8)}}
-@keyframes shake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}30%,50%,70%{transform:translateX(-3px)}40%,60%{transform:translateX(3px)}}
-@keyframes sheen{0%,70%{background-position:130% 0}100%{background-position:-40% 0}}
-@keyframes puff{0%{transform:scale(.4);opacity:.65}100%{transform:scale(1.9);opacity:0}}
-@keyframes popBag{0%{transform:scale(.72);opacity:0}60%{transform:scale(1.06);opacity:1}100%{transform:scale(1);opacity:1}}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
-
-/* ---------- SVG 요소 상태 ---------- */
-#scene .item{
-  transform-box:fill-box;transform-origin:50% 50%;
-  transition:transform .64s cubic-bezier(.34,1.34,.6,1);
-  will-change:transform;
+/* 기본 버튼 */
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:7px;width:100%;
+  padding:13px 16px;border-radius:16px;font-size:14.5px;font-weight:900;letter-spacing:-.01em;
+  transition:transform .13s ease,box-shadow .13s ease;
 }
-#scene .it-bag{opacity:0;transform-box:fill-box;transform-origin:50% 50%;transform:scale(.8);transition:opacity .3s,transform .45s cubic-bezier(.2,1.3,.4,1);}
-#scene .item.bagged .it-bag{opacity:1;transform:scale(1);}
-#scene .item.bagged .it-body{animation:floaty 3.4s ease-in-out infinite;}
-#scene .cushion,#scene .coldbag,#scene .icepack{opacity:0;transition:opacity .45s ease,transform .5s cubic-bezier(.2,1.1,.4,1);}
-#scene .cushion{transform:translateY(10px);}
-#scene .cushion.on{opacity:1;transform:none;}
-#scene .coldbag.on + .cushion{opacity:.55;}
-#scene .coldbag{transform:scale(.96);}
-#scene .coldbag.on{opacity:1;transform:none;}
-#scene .icepack{transform:translateY(-14px) rotate(-14deg);}
-#scene .icepack.on{opacity:1;transform:rotate(-6deg);}
-#scene .wings .wing{transform-box:fill-box;transition:transform .5s cubic-bezier(.4,0,.6,1),opacity .45s;}
-#scene.scene-close .wing-l{transform:translate(30px,-4px) rotate(18deg) scale(.85);opacity:0;}
-#scene.scene-close .wing-r{transform:translate(-30px,-4px) rotate(-18deg) scale(.85);opacity:0;}
-#scene .lid{opacity:0;transition:opacity .25s ease .1s;}
-#scene .lid .lid-l,#scene .lid .lid-r{transform-box:fill-box;transition:transform .58s cubic-bezier(.34,1.06,.5,1);}
-#scene .lid .lid-l{transform-origin:0% 50%;transform:rotate(-20deg) translateY(-6px);}
-#scene .lid .lid-r{transform-origin:100% 50%;transform:rotate(20deg) translateY(-6px);}
-#scene.scene-close .lid{opacity:1;}
-#scene.scene-close .lid .lid-l{transform:rotate(0) translateY(0);}
-#scene.scene-close .lid .lid-r{transform:rotate(0) translateY(0);}
-#scene .tape{}
-#scene.scene-close .tape{transform:scaleY(1);}
-#scene .tape-group{transform-box:fill-box;transform-origin:50% 0%;transform:scaleY(0);transition:transform .5s cubic-bezier(.4,0,.5,1) .78s;}
-#scene.scene-close .tape-group{transform:scaleY(1);}
-#scene .label{opacity:0;transform:translateY(-26px) rotate(-7deg) scale(1.12);transform-box:fill-box;transform-origin:50% 50%;transition:opacity .3s .96s,transform .5s cubic-bezier(.2,1.4,.4,1) .96s;}
-#scene.scene-close .label{opacity:1;transform:rotate(0) translateY(0) scale(1);}
-#scene .stamp{opacity:0;transform:scale(1.75) rotate(-2deg);transform-box:fill-box;transform-origin:50% 50%;transition:opacity .2s 1.3s,transform .34s cubic-bezier(.2,1.6,.4,1) 1.3s;}
-#scene.scene-close .stamp{opacity:1;transform:scale(1) rotate(-8deg);}
-#scene .cold-tag{opacity:0;transition:opacity .35s;}
-#scene .cold-tag.on{opacity:1;}
-#scene .tray-empty{opacity:0;transition:opacity .4s;}
-#scene .tray-empty.on{opacity:1;}
-#scene .box-shake{animation:shake .42s cubic-bezier(.36,.07,.19,.97);transform-box:fill-box;transform-origin:50% 50%;}
-#scene .sparkle{opacity:0;transform-box:fill-box;transform-origin:50% 50%;}
-#scene.scene-close .sparkle{animation:sparkPop .9s ease-out 1.7s forwards;}
-@keyframes sparkPop{0%{opacity:0;transform:scale(.4)}40%{opacity:.9;transform:scale(1.15)}100%{opacity:0;transform:scale(1.5)}}
+.btn:active{transform:translateY(2px) scale(.995)}
+.btn-primary{
+  color:#FFF8ED;
+  background:linear-gradient(180deg,#C87A4B,#B15F31);
+  box-shadow:0 10px 22px -12px rgba(150,70,30,.95),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.btn-primary svg{width:17px;height:17px}
+.btn-ghost{
+  color:#8A6A50;font-size:12px;font-weight:800;padding:9px 8px 1px;
+  background:none;box-shadow:none;
+}
+.c-actions{display:flex;flex-direction:column;gap:2px;margin-top:11px}
+.c-note{margin-top:7px;font-size:10px;line-height:1.45;color:#A08569;font-weight:600;text-align:center}
 
-@media (min-width:900px){
-  .top{padding-top:22px;}
-  .intro{padding-top:20px;}
-  .intro h1{font-size:clamp(30px,3.2vw,40px);}
-  .intro p.sub{font-size:12.4px;}
-  .mission-row{gap:10px;}
-  .mission{padding:12px 14px 13px;}
-  .mission .m-name{font-size:13px;}
-  .tools{gap:9px;}
-  .tool{padding:12px 13px;}
-  .tool .t-name{font-size:12.4px;}
-  .tool.primary{height:54px;}
-  .hint{font-size:11px;}
+/* 시작 카드 */
+.card.c-start{top:13%}
+.card.c-start .c-q{font-size:22px;line-height:1.34}
+.card.c-start .c-actions{margin-top:14px}
+.card.c-start .btn-primary{padding:15px}
+
+/* 결과 요약 */
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:10px}
+.chips li{
+  display:flex;align-items:center;gap:6px;padding:7px 9px;border-radius:11px;
+  background:rgba(255,255,255,.72);border:1px solid rgba(169,116,60,.14);
 }
-@media (max-width:359px){
-  .tool .t-name{font-size:10.6px;}
-  .tool .t-desc{font-size:8.6px;}
-  .intro h1{font-size:21px;}
-}
+.chips li.wide{grid-column:1 / -1}
+.chips span{font-size:9px;font-weight:900;letter-spacing:.02em;color:#B79A7B;flex:none}
+.chips b{font-size:11px;font-weight:900;color:#4A3120;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- SVG 연출 ---------- */
+#scene{transform-box:view-box;transform-origin:200px 320px;transition:transform 1.15s cubic-bezier(.32,.86,.3,1)}
+#scene.zoom{transform:scale(1.08)}
+#boxG{transform-box:view-box;transform-origin:200px 420px}
+.bump{animation:bump .5s cubic-bezier(.3,1.4,.4,1)}
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.03,.968)}70%{transform:scale(.996,1.006)}100%{transform:scale(1)}}
+
+/* 박스 색 변수 */
+#boxG{--k1:#E1B782;--k2:#D2A268;--k3:#C08F4E;--kin:#C89E6C;--kin2:#875F35;--kside:#A67C4A;--ktrim:#F3DAB2;--kedge:#96672F}
+#boxG[data-box="none"]{--k1:#DCBB8C;--k2:#CFAA76;--k3:#C39B65;--kin:#B08658;--kin2:#7E5730;--kside:#9C7444;--ktrim:#EFD9B4;--kedge:#96672F}
+#boxG[data-box="paper"]{--k1:#E1B782;--k2:#D2A268;--k3:#C08F4E;--kin:#B58A5A;--kin2:#7E5730;--kside:#9E7644;--ktrim:#F4DCB6;--kedge:#96672F}
+#boxG[data-box="ice"]{--k1:#F0F7FB;--k2:#DEEDF5;--k3:#CDE1EC;--kin:#D2E5EF;--kin2:#94B6C8;--kside:#B2CEDD;--ktrim:#FFFFFF;--kedge:#7FA6BB}
+#boxG .c1{fill:var(--k1);transition:fill .55s ease}
+#boxG .c2{fill:var(--k2);transition:fill .55s ease}
+#boxG .c3{fill:var(--k3);transition:fill .55s ease}
+#boxG .cin{fill:var(--kin);transition:fill .55s ease}
+#boxG .cin2{fill:var(--kin2);transition:fill .55s ease}
+#boxG .cins{fill:var(--kside);transition:fill .55s ease}
+#boxG .tr{stroke:var(--ktrim);transition:stroke .55s ease}
+#boxG .ed{stroke:var(--kedge);transition:stroke .55s ease}
+#iceFx{opacity:0;transition:opacity .5s ease}
+#boxG[data-box="ice"] #iceFx{opacity:1}
+
+/* 뚜껑 */
+.flap{transform-box:view-box;transition:transform .58s cubic-bezier(.34,1.06,.42,1),opacity .18s ease .42s}
+#flapBack{transform-origin:200px 160px;transform:scaleY(.03);opacity:0}
+#flapFront{transform-origin:200px 310px;transform:scaleY(.03);opacity:0}
+#boxG.flap1 #flapBack,#boxG.flap2 #flapFront{transform:scaleY(1);opacity:1;
+  transition:transform .58s cubic-bezier(.34,1.06,.42,1),opacity .12s ease 0s}
+#openFlap{transform-box:view-box;transform-origin:200px 160px;opacity:1;transform:scaleY(1);
+  transition:opacity .34s ease .22s,transform .5s cubic-bezier(.3,1,.4,1) .1s}
+#boxG.flap1 #openFlap{opacity:0;transform:scaleY(.15);transition:opacity .22s ease 0s,transform .5s cubic-bezier(.4,0,.6,1) 0s}
+
+/* 내용물 */
+#padG{transform-box:view-box;transform-origin:200px 306px;opacity:0;transform:scale(.7,.45) translateY(12px);
+  transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .3s ease}
+#padG.on{opacity:1;transform:none}
+#cookieG{transform-box:view-box;transform-origin:200px 262px;opacity:0;transform:translateY(-76px) scale(1.1);
+  transition:transform .58s cubic-bezier(.2,1.35,.42,1),opacity .3s ease}
+#cookieG.on{opacity:1;transform:scale(1.2)}
+#wrapAir,#wrapPaper{transform-box:view-box;transform-origin:200px 262px;opacity:0;transform:scale(1.5) rotate(-2deg);
+  transition:transform .55s cubic-bezier(.2,1.2,.4,1),opacity .35s ease}
+#wrapAir.on,#wrapPaper.on{opacity:1;transform:scale(1.2)}
+#icePack{transform-box:view-box;transform-origin:200px 246px;opacity:0;transform:translateY(-130px) scale(1.05);
+  transition:transform .52s cubic-bezier(.3,1.45,.5,1),opacity .3s ease}
+#icePack.on{opacity:1;transform:scale(1.12)}
+#icePack.lift{opacity:0;transform:translate(86px,-176px) rotate(16deg) scale(1);
+  transition:transform 1.05s cubic-bezier(.4,.05,.6,1),opacity .9s ease .15s}
+
+/* 테이프 */
+#tapeVtop,#tapeVfront,#tapeH{transform-box:view-box}
+#tapeVtop{transform-origin:200px 160px;transform:scaleY(0);opacity:0;transition:transform .36s cubic-bezier(.3,1,.4,1),opacity .2s}
+#tapeVfront{transform-origin:200px 310px;transform:scaleY(0);opacity:0;transition:transform .36s cubic-bezier(.3,1,.4,1),opacity .2s}
+#tapeH{transform-origin:200px 235px;transform:scaleX(0);opacity:0;transition:transform .42s cubic-bezier(.3,1,.4,1),opacity .2s}
+#tapeVtop.on,#tapeVfront.on,#tapeH.on{transform:none;opacity:1}
+#boxG.tearing #tapeVtop{transform:translateY(-30px) scaleY(.06);opacity:0;
+  transition:transform .72s cubic-bezier(.4,0,.7,1),opacity .6s ease .1s}
+#boxG.tearing #tapeVfront{transform:translateY(46px) rotate(4deg);opacity:0;
+  transition:transform .72s cubic-bezier(.4,0,.7,1),opacity .55s ease .12s}
+#boxG.tearing #tapeH{transform:translate(-64px,-12px) rotate(-9deg);opacity:0;
+  transition:transform .8s cubic-bezier(.4,0,.7,1),opacity .55s ease .16s}
+
+/* 스포트라이트 */
+#revealGlow{opacity:0;transition:opacity .8s ease}
+#revealGlow.on{opacity:1}
+
+/* 반짝임 */
+#sparkles{opacity:0;transition:opacity .4s ease}
+#sparkles.on{opacity:1}
+#sparkles g{transform-box:fill-box;transform-origin:center;animation:tw 1.8s ease-in-out infinite}
+#sparkles g:nth-child(2){animation-delay:.3s}
+#sparkles g:nth-child(3){animation-delay:.55s}
+#sparkles g:nth-child(4){animation-delay:.2s}
+#sparkles g:nth-child(5){animation-delay:.7s}
+@keyframes tw{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.1s !important;}
+  *{animation-duration:.001s !important;transition-duration:.001s !important}
 }
 </style>
 </head>
 <body>
-<div class="grain" aria-hidden="true"></div>
+<div class="app" id="app">
 
-<header class="top">
-  <div class="brand">
-    <span class="brand-ico" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#5B3A1C" stroke-width="1.7" stroke-linejoin="round">
-        <path d="M12 2.6 21 7v10l-9 4.4L3 17V7z"/><path d="M3 7l9 4.4L21 7M12 11.4V21"/>
-      </svg>
-    </span>
-    <span class="brand-txt">
-      <span class="brand-k">택배 실전 창업반</span>
-      <span class="brand-s">PACKING LAB</span>
-    </span>
-  </div>
-  <div class="top-right">
-    <span class="chip-week">2주차 · 포장 실습</span>
-    <button class="sound-btn" id="soundBtn" type="button" aria-label="효과음 켜기/끄기" aria-pressed="true">
-      <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
-      <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>
-    </button>
-  </div>
-</header>
+  <div class="art">
+    <svg id="svg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFFBF2"/>
+          <stop offset=".38" stop-color="#FCEFDB"/>
+          <stop offset=".72" stop-color="#F6E4C8"/>
+          <stop offset="1" stop-color="#EFD9B7"/>
+        </linearGradient>
+        <linearGradient id="tableG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#E0B785"/>
+          <stop offset=".10" stop-color="#D2A46F"/>
+          <stop offset=".55" stop-color="#C69459"/>
+          <stop offset="1" stop-color="#AE7C44"/>
+        </linearGradient>
+        <linearGradient id="tableEdgeG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#F2D0A4"/>
+          <stop offset="1" stop-color="#D7A875"/>
+        </linearGradient>
+        <radialGradient id="vigG" cx=".5" cy=".42" r=".8">
+          <stop offset=".45" stop-color="#4A2C12" stop-opacity="0"/>
+          <stop offset="1" stop-color="#4A2C12" stop-opacity=".22"/>
+        </radialGradient>
+        <radialGradient id="glowG" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#FFF7E2" stop-opacity=".95"/>
+          <stop offset=".5" stop-color="#FFEAC2" stop-opacity=".4"/>
+          <stop offset="1" stop-color="#FFEAC2" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="archG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#F7FAF0" stop-opacity=".95"/>
+          <stop offset=".55" stop-color="#EDF1E3" stop-opacity=".5"/>
+          <stop offset="1" stop-color="#D9E1CE" stop-opacity=".15"/>
+        </linearGradient>
+        <linearGradient id="shadeTop" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2E1A08" stop-opacity=".5"/>
+          <stop offset=".55" stop-color="#2E1A08" stop-opacity=".22"/>
+          <stop offset="1" stop-color="#2E1A08" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="floorLit" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFF6E0" stop-opacity=".18"/>
+          <stop offset=".5" stop-color="#FFF6E0" stop-opacity=".03"/>
+          <stop offset="1" stop-color="#3A2008" stop-opacity=".22"/>
+        </linearGradient>
+        <linearGradient id="frontLit" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFFFFF" stop-opacity=".18"/>
+          <stop offset=".45" stop-color="#FFFFFF" stop-opacity="0"/>
+          <stop offset="1" stop-color="#4A2A0C" stop-opacity=".16"/>
+        </linearGradient>
+        <linearGradient id="tapeG" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#E4CDA0" stop-opacity=".5"/>
+          <stop offset=".34" stop-color="#FFF7DE" stop-opacity=".72"/>
+          <stop offset="1" stop-color="#DFC796" stop-opacity=".5"/>
+        </linearGradient>
+        <filter id="soft" x="-70%" y="-70%" width="240%" height="240%">
+          <feGaussianBlur stdDeviation="10"/>
+        </filter>
+        <filter id="soft2" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="3"/>
+        </filter>
+        <pattern id="bub" width="12" height="12" patternUnits="userSpaceOnUse">
+          <circle cx="6" cy="6" r="2.7" fill="#FFFFFF" fill-opacity=".55"/>
+          <circle cx="6" cy="6" r="2.7" fill="none" stroke="#9FBFD0" stroke-width=".7" stroke-opacity=".45"/>
+          <circle cx="5.2" cy="5.2" r=".9" fill="#FFFFFF" fill-opacity=".8"/>
+        </pattern>
+        <clipPath id="cavClip">
+          <path d="M95 160 L305 160 L320 310 L80 310 Z"/>
+        </clipPath>
 
-<main>
-  <section class="intro">
-    <p class="eyebrow">손으로 익히는 포장</p>
-    <h1>같은 빵도 <em>포장 순서</em>에 따라<br> 도착했을 때가 달라요</h1>
-    <p class="sub">미션을 고르고, 아래 버튼을 <b>순서대로</b> 눌러 보세요. 순서가 틀리면 바로 알려드릴게요.</p>
-  </section>
+        <g id="ck">
+          <ellipse rx="17" ry="17" fill="#D8913C"/>
+          <ellipse rx="17" ry="17" fill="none" stroke="#AE6C22" stroke-width="1.2"/>
+          <ellipse cx="-4.5" cy="-5" rx="8.5" ry="6" fill="#F0BC6C" opacity=".55"/>
+          <ellipse cx="-6" cy="-3" rx="2.6" ry="2.2" fill="#4E2C11"/>
+          <ellipse cx="5" cy="-6.5" rx="2.2" ry="1.9" fill="#4E2C11"/>
+          <ellipse cx="6.5" cy="4.5" rx="2.8" ry="2.3" fill="#4E2C11"/>
+          <ellipse cx="-4" cy="6.5" rx="2.2" ry="1.8" fill="#4E2C11"/>
+          <ellipse cx=".5" cy="1" rx="1.9" ry="1.5" fill="#60371A" opacity=".8"/>
+          <ellipse cx="0" cy="0" rx="16" ry="16" fill="none" stroke="#E8AE60" stroke-width=".8" opacity=".45"/>
+        </g>
+      </defs>
 
-
-  <section class="board">
-    <div class="col-main">
-  <section class="missions" aria-label="실습 미션 선택">
-        <div class="mission-row" id="missionRow">
-          <button class="mission on" type="button" data-m="A" aria-pressed="true">
-            <span class="m-key">A</span>
-            <svg class="m-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>
-            <span class="m-name">휘낭시에</span>
-            <span class="m-meta">3개 · 실온</span>
-            <svg class="m-art" viewBox="0 0 60 44" aria-hidden="true">
-          <rect x="6" y="14" width="48" height="22" rx="9" fill="#C9884A" opacity=".5"/>
-          <path d="M13 20h34M13 25h34M13 30h34" stroke="#9A6128" stroke-width="2" stroke-linecap="round" opacity=".45"/>
-          <path d="M14 16c6-4 14-4 19 0" stroke="#F0CFA0" stroke-width="3" stroke-linecap="round" fill="none" opacity=".6"/>
-        </svg>
-      </button>
-          <button class="mission" type="button" data-m="B" aria-pressed="false">
-            <span class="m-key">B</span>
-            <svg class="m-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>
-            <span class="m-name">쿠키 세트</span>
-            <span class="m-meta">6개 · 실온</span>
-            <svg class="m-art" viewBox="0 0 60 44" aria-hidden="true">
-          <circle cx="30" cy="24" r="17" fill="#C9884A" opacity=".5"/>
-          <circle cx="24" cy="19" r="2.4" fill="#7C4A1E" opacity=".5"/>
-          <circle cx="34" cy="17" r="2" fill="#7C4A1E" opacity=".45"/>
-          <circle cx="37" cy="27" r="2.3" fill="#7C4A1E" opacity=".5"/>
-          <circle cx="26" cy="30" r="1.9" fill="#7C4A1E" opacity=".4"/>
-          <circle cx="20" cy="26" r="1.6" fill="#7C4A1E" opacity=".35"/>
-        </svg>
-      </button>
-          <button class="mission" type="button" data-m="C" aria-pressed="false">
-            <span class="m-key">C</span>
-            <svg class="m-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>
-            <span class="m-name">생크림 디저트</span>
-            <span class="m-meta">3개 · 냉장</span>
-            <svg class="m-art" viewBox="0 0 60 44" aria-hidden="true">
-          <path d="M18 20l3 16h18l3-16z" fill="#D9A96E" opacity=".55"/>
-          <path d="M16 20q14-14 28 0z" fill="#F6E3C6" opacity=".75"/>
-          <circle cx="30" cy="12" r="4" fill="#C0574A" opacity=".6"/>
-          <path d="M21 27h18" stroke="#B07C46" stroke-width="2.4" opacity=".4"/>
-        </svg>
-      </button>
-        </div>
-      </section>
-
-    <div class="stage" id="stage">
-      <span class="stage-tag"><i></i>PACKING BENCH</span>
-      <div class="hud">
-        <span class="hud-temp" id="hudTemp">실온</span>
-      </div>
-      <div class="bubble" id="bubble"><span class="b-ico" id="bubbleIco">i</span><span id="bubbleTxt"></span></div>
-
-      <svg id="scene" viewBox="0 0 400 400" role="img" aria-label="포장 작업대. 아래 버튼으로 포장재를 하나씩 올려 보세요.">
-        <defs>
-          <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#FFF9EB"/><stop offset="1" stop-color="#F6E6CB"/>
-          </linearGradient>
-          <radialGradient id="wallGlow" cx="50%" cy="30%" r="60%">
-            <stop offset="0" stop-color="#FFE7B8" stop-opacity=".85"/><stop offset="1" stop-color="#FFE7B8" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="tableG" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#F0D5AE"/><stop offset=".18" stop-color="#E9C99C"/><stop offset="1" stop-color="#D8AF80"/>
-          </linearGradient>
-          <linearGradient id="cardG" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#E7BB85"/><stop offset=".42" stop-color="#D8A66C"/><stop offset="1" stop-color="#BE8B53"/>
-          </linearGradient>
-          <linearGradient id="cardSide" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#C08C53"/><stop offset="1" stop-color="#A4703C"/>
-          </linearGradient>
-          <linearGradient id="innerG" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#6E4325"/><stop offset=".42" stop-color="#553019"/><stop offset="1" stop-color="#6B3F20"/>
-          </linearGradient>
-          <linearGradient id="lidL" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#F7D8AB"/><stop offset=".5" stop-color="#E9BE8A"/><stop offset="1" stop-color="#D5A46F"/>
-          </linearGradient>
-          <linearGradient id="lidR" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#F2D1A2"/><stop offset=".5" stop-color="#E4B783"/><stop offset="1" stop-color="#CF9E69"/>
-          </linearGradient>
-          <linearGradient id="edgeL" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#8A5A2C" stop-opacity=".22"/><stop offset="1" stop-color="#8A5A2C" stop-opacity="0"/>
-          </linearGradient>
-          <linearGradient id="edgeR" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#8A5A2C" stop-opacity="0"/><stop offset="1" stop-color="#8A5A2C" stop-opacity=".26"/>
-          </linearGradient>
-          <linearGradient id="lipShade" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#8A5A2C" stop-opacity=".3"/><stop offset="1" stop-color="#8A5A2C" stop-opacity="0"/>
-          </linearGradient>
-          <linearGradient id="foilG" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#E9F0F4"/><stop offset=".3" stop-color="#C2D1DA"/><stop offset=".52" stop-color="#F2F7FA"/><stop offset=".72" stop-color="#B7C8D2"/><stop offset="1" stop-color="#D2DEE5"/>
-          </linearGradient>
-          <linearGradient id="tapeG" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#EAD3A7" stop-opacity=".9"/><stop offset=".45" stop-color="#F9ECCE" stop-opacity=".96"/><stop offset="1" stop-color="#DFC69A" stop-opacity=".9"/>
-          </linearGradient>
-          <linearGradient id="madG" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#E9B674"/><stop offset="1" stop-color="#BC7B38"/>
-          </linearGradient>
-          <linearGradient id="cookieG" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#E4BB80"/><stop offset="1" stop-color="#B9834A"/>
-          </linearGradient>
-          <linearGradient id="creamG" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#FFFDF7"/><stop offset="1" stop-color="#EFDFC6"/>
-          </linearGradient>
-          <pattern id="bubblePat" width="11" height="11" patternUnits="userSpaceOnUse">
-            <rect width="11" height="11" fill="#F0F5F6" opacity=".85"/>
-            <circle cx="5.5" cy="5.5" r="3.3" fill="#FFFFFF" opacity=".95"/>
-            <circle cx="5.5" cy="5.5" r="3.3" fill="none" stroke="#BFD4DF" stroke-width=".7"/>
-          </pattern>
-          <linearGradient id="innerShade" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#1E0D04" stop-opacity=".62"/><stop offset="1" stop-color="#1E0D04" stop-opacity="0"/>
-          </linearGradient>
-          <radialGradient id="vig" cx="50%" cy="46%" r="72%">
-            <stop offset="52%" stop-color="#7A4A22" stop-opacity="0"/><stop offset="100%" stop-color="#6B3E1C" stop-opacity=".2"/>
-          </radialGradient>
-          <filter id="blur3" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="3.4"/></filter>
-          <filter id="blur2" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2"/></filter>
-          <clipPath id="boxClip"><rect x="104" y="160" width="192" height="88" rx="7"/></clipPath>
-        </defs>
-
+      <g id="scene">
         <!-- 벽 -->
-        <rect x="0" y="0" width="400" height="272" fill="url(#wallG)"/>
-        <ellipse cx="200" cy="42" rx="185" ry="88" fill="url(#wallGlow)"/>
+        <rect x="-300" y="-300" width="1000" height="1100" fill="url(#wallG)"/>
+        <ellipse cx="200" cy="250" rx="230" ry="210" fill="#FFFDF6" opacity=".6" filter="url(#soft)"/>
+        <ellipse cx="200" cy="330" rx="150" ry="130" fill="#FFEBCB" opacity=".45" filter="url(#soft)"/>
 
-        <!-- 선반 소품 -->
-        <g opacity=".42">
-          <rect x="268" y="112" width="114" height="3.4" rx="1.7" fill="#C89C6A"/>
-          <rect x="278" y="90" width="15" height="22" rx="3" fill="#E8CAA1"/>
-          <rect x="280" y="84" width="11" height="7" rx="2" fill="#BE8A50"/>
-          <rect x="302" y="97" width="21" height="15" rx="2.4" fill="#DFC099"/>
-          <rect x="305" y="100" width="15" height="1.6" rx=".8" fill="#C08F5D" opacity=".7"/>
-          <circle cx="344" cy="104" r="8" fill="#DAB98C"/>
-          <circle cx="344" cy="104" r="3" fill="#B98D5C"/>
+        <!-- 배경 아치 -->
+        <g id="backdrop">
+          <path d="M44 480 L44 246 A156 156 0 0 1 356 246 L356 480 Z" fill="#E6EADD"/>
+          <path d="M44 480 L44 246 A156 156 0 0 1 356 246 L356 480 Z" fill="url(#archG)"/>
+          <path d="M44 246 A156 156 0 0 1 356 246" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2"/>
         </g>
 
-        <!-- 벽에 붙은 포장 체크 메모 -->
-        <g opacity=".9" transform="rotate(-3.5 64 104)">
-          <rect x="34" y="74" width="62" height="54" rx="3" fill="#FFFDF6" stroke="#E4D2B6" stroke-width="1"/>
-          <rect x="34" y="74" width="62" height="11" rx="3" fill="#F4E3C6"/>
-          <rect x="41" y="92" width="26" height="2.8" rx="1.4" fill="#D6C2A4"/>
-          <rect x="41" y="99" width="42" height="2.4" rx="1.2" fill="#E0CFB4"/>
-          <rect x="41" y="105" width="36" height="2.4" rx="1.2" fill="#E0CFB4"/>
-          <rect x="41" y="111" width="20" height="2.4" rx="1.2" fill="#E0CFB4"/>
-          <rect x="55" y="68" width="19" height="9" rx="1" fill="#EDD8B6" opacity=".9" transform="rotate(-7 64 72)"/>
+        <!-- 작업대 -->
+        <g id="table">
+          <rect x="-300" y="390" width="1000" height="500" fill="url(#tableG)"/>
+          <rect x="-300" y="386" width="1000" height="9" fill="url(#tableEdgeG)"/>
+          <path d="M-300 402 C -60 395 60 398 200 398 C 340 398 470 395 700 402" fill="none" stroke="#A97640" stroke-opacity=".22" stroke-width="2"/>
+          <path d="M-300 442 C -40 434 90 440 210 437 C 330 434 480 439 700 432" fill="none" stroke="#A97640" stroke-opacity=".13" stroke-width="3"/>
+          <path d="M-300 496 C -20 488 120 496 240 491 C 360 486 500 493 700 485" fill="none" stroke="#9C6A36" stroke-opacity=".12" stroke-width="2"/>
+          <path d="M-300 566 C -30 558 110 567 230 561 C 350 555 500 564 700 555" fill="none" stroke="#9C6A36" stroke-opacity=".1" stroke-width="4"/>
+          <path d="M-300 648 C -30 640 110 649 230 643 C 350 637 500 646 700 637" fill="none" stroke="#9C6A36" stroke-opacity=".08" stroke-width="5"/>
+          <path d="M-300 730 C -30 722 110 731 230 725 C 350 719 500 728 700 719" fill="none" stroke="#9C6A36" stroke-opacity=".07" stroke-width="6"/>
         </g>
 
-        <!-- 테이블 -->
-        <path d="M0 272 H400 V400 H0 Z" fill="url(#tableG)"/>
-        <path d="M0 272 H400" stroke="#CB9F6F" stroke-width="2"/>
-        <g stroke="#A0764A" stroke-opacity=".12" stroke-width="1.2" fill="none">
-          <path d="M0 300 C 80 296, 170 304, 400 298"/>
-          <path d="M0 334 C 110 328, 250 338, 400 330"/>
-          <path d="M0 370 C 90 364, 260 374, 400 366"/>
+        <!-- 소품: 테이프 롤 -->
+        <g opacity=".85">
+          <ellipse cx="60" cy="716" rx="30" ry="11" fill="#7A4C1E" opacity=".16" filter="url(#soft2)"/>
+          <circle cx="60" cy="702" r="27" fill="#E7C79A"/>
+          <circle cx="60" cy="702" r="27" fill="none" stroke="#C9A470" stroke-width="1.5"/>
+          <circle cx="60" cy="702" r="16" fill="#C89253"/>
+          <circle cx="60" cy="702" r="16" fill="none" stroke="#A9743C" stroke-width="1.2"/>
+          <path d="M60 675 A27 27 0 0 1 84 690" fill="none" stroke="#FFF4DF" stroke-width="3" opacity=".7"/>
+        </g>
+        <!-- 소품: 종이 완충재 더미 -->
+        <g opacity=".9">
+          <ellipse cx="336" cy="722" rx="34" ry="10" fill="#7A4C1E" opacity=".14" filter="url(#soft2)"/>
+          <path d="M304 716 C312 702 326 712 336 704 C346 696 358 706 370 700 L374 724 L302 724 Z" fill="#E9D5B2"/>
+          <path d="M310 712 C320 702 334 710 344 702" fill="none" stroke="#D2B78E" stroke-width="1.2"/>
+          <path d="M322 720 C334 710 348 718 360 710" fill="none" stroke="#D8C098" stroke-width="1.2"/>
         </g>
 
+        <!-- 벽에 드리우는 그림자 -->
+        <ellipse cx="204" cy="300" rx="152" ry="172" fill="#6B4520" opacity=".1" filter="url(#soft)"/>
         <!-- 박스 그림자 -->
-        <ellipse cx="202" cy="326" rx="108" ry="11" fill="#7A4A22" opacity=".17" filter="url(#blur3)"/>
+        <ellipse cx="200" cy="424" rx="130" ry="17" fill="#6B3F16" opacity=".22" filter="url(#soft)"/>
 
-        <!-- 열린 날개 -->
-        <g class="wings">
-          <path class="wing wing-l" d="M104 164 L104 240 L57 223 L57 148 Z" fill="#DAAE77" stroke="#C08A50" stroke-opacity=".35" stroke-width="1"/>
-          <path class="wing wing-r" d="M296 164 L296 240 L343 223 L343 148 Z" fill="#D6A972" stroke="#C08A50" stroke-opacity=".35" stroke-width="1"/>
-          <path d="M104 164 V240" stroke="#8A5A32" stroke-width="2.6" opacity=".22"/>
-          <path d="M296 164 V240" stroke="#8A5A32" stroke-width="2.6" opacity=".22"/>
-        </g>
-
-        <!-- 박스 옆면 -->
-        <path d="M296 156 L316 146 L316 310 L296 322 Z" fill="url(#cardSide)"/>
-        <path d="M296 156 L316 146" stroke="#E6BE8C" stroke-opacity=".55" stroke-width="1.2"/>
-
-        <!-- 박스 안쪽 -->
-        <rect x="104" y="160" width="192" height="88" rx="7" fill="url(#innerG)"/>
-        <rect x="104" y="160" width="192" height="34" fill="url(#innerShade)"/>
-        <ellipse cx="200" cy="242" rx="90" ry="11" fill="#331C0B" opacity=".9"/>
-        <ellipse cx="200" cy="236" rx="76" ry="7.5" fill="#6E4423" opacity=".5"/>
-        <path d="M106 246 V166" stroke="#2A1508" stroke-width="2" opacity=".3"/>
-        <path d="M294 246 V166" stroke="#2A1508" stroke-width="2" opacity=".3"/>
-
-        <!-- 보냉백 -->
-        <g class="coldbag" clip-path="url(#boxClip)">
-          <rect x="102" y="166" width="196" height="84" fill="url(#foilG)"/>
-          <path d="M102 166 h196" stroke="#6E4325" stroke-width="3" opacity=".45"/>
-          <path d="M122 166 L140 166 L114 250 L96 250 Z" fill="#FFFFFF" opacity=".22"/>
-          <path d="M212 166 L224 166 L198 250 L186 250 Z" fill="#FFFFFF" opacity=".13"/>
-          <path d="M272 166 L294 166 L268 250 L246 250 Z" fill="#8FA6B2" opacity=".14"/>
-          <path d="M102 250 h196" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="1.2"/>
-          <path d="M110 238 h180" stroke="#A9BEC8" stroke-opacity=".4" stroke-width="1.2"/>
-        </g>
-
-        <!-- 완충재 -->
-        <g class="cushion">
-          <g clip-path="url(#boxClip)">
-            <rect x="102" y="204" width="196" height="60" fill="url(#bubblePat)" opacity=".95"/>
-            <rect x="102" y="204" width="196" height="60" fill="#E4EDF0" opacity=".16"/>
+        <!-- ================= 박스 ================= -->
+        <g id="boxG" data-box="none">
+          <!-- 내부: 바닥 · 안쪽 벽 -->
+          <g clip-path="url(#cavClip)">
+            <path class="cin" d="M110 210 L290 210 L320 310 L80 310 Z"/>
+            <path class="cin2" d="M95 160 L305 160 L290 210 L110 210 Z"/>
+            <path class="cins" d="M95 160 L110 210 L80 310 Z"/>
+            <path class="cins" d="M305 160 L290 210 L320 310 Z"/>
+            <rect x="70" y="154" width="260" height="60" fill="url(#shadeTop)"/>
+            <rect x="70" y="208" width="260" height="106" fill="url(#floorLit)"/>
+            <path d="M95 160 L305 160 L302 178 L98 178 Z" fill="#000" opacity=".12"/>
+            <path d="M200 160 L200 210" stroke="#000" stroke-opacity=".08" stroke-width="1"/>
+            <path d="M200 210 L200 310" stroke="#000" stroke-opacity=".07" stroke-width="1.2"/>
+            <path d="M200 210 L200 310" stroke="#FFFFFF" stroke-opacity=".12" stroke-width="1.2" transform="translate(1.5,0)"/>
+            <path d="M110 210 L290 210 L320 310 L80 310 Z" fill="none" stroke="#000" stroke-opacity=".07" stroke-width="1"/>
+            <path d="M80 298 L320 298 L320 310 L80 310 Z" fill="#000" opacity=".1"/>
           </g>
-          <path d="M106 216 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"
-                fill="none" stroke="#EFDCBC" stroke-width="5.5" stroke-linecap="round" opacity=".95"/>
-        </g>
 
-        <!-- 제품 받침대 -->
-        <g class="tray">
-          <ellipse cx="200" cy="389" rx="84" ry="6.5" fill="#8A5A32" opacity=".22" filter="url(#blur2)"/>
-          <rect x="115" y="339" width="170" height="47" rx="11" fill="#DDBA8F"/>
-          <rect x="115" y="339" width="170" height="47" rx="11" fill="none" stroke="#C79C6C" stroke-width="1"/>
-          <rect x="119" y="343" width="162" height="35" rx="8" fill="#EDD3AE"/>
-          <rect x="119" y="343" width="162" height="8" rx="4" fill="#F8E4C6"/>
-          <path d="M127 358 h146" stroke="#D3A97C" stroke-width="1" opacity=".45"/>
-          <text class="tray-empty" x="200" y="370" text-anchor="middle" font-size="8.4" fill="#A58055" font-family="sans-serif">다 담았어요</text>
-        </g>
+          <!-- 안쪽 내용물 -->
+          <g clip-path="url(#cavClip)">
+            <ellipse id="revealGlow" cx="200" cy="272" rx="108" ry="62" fill="url(#glowG)"/>
 
-        <!-- 제품 -->
-        <g id="itemsLayer"></g>
-        <g id="puffs"></g>
+            <!-- 바닥 완충재 -->
+            <g id="padG">
+              <path d="M96 292 C104 272 120 268 132 258 C146 247 162 262 178 254 C194 246 208 262 224 256 C240 250 254 264 268 258 C282 252 296 268 304 284 L308 314 L92 314 Z" fill="#D6B78A"/>
+              <path d="M104 284 C112 266 128 262 140 252 C154 241 168 256 184 248 C200 240 214 256 230 250 C246 244 260 258 274 252 C286 247 296 262 302 276 L304 310 L98 310 Z" fill="#E2C597"/>
+              <path d="M96 292 C104 272 120 268 132 258 C146 247 162 262 178 254 C194 246 208 262 224 256 C240 250 254 264 268 258 C282 252 296 268 304 284" fill="none" stroke="#C7A87A" stroke-width="1.1"/>
+              <path d="M104 284 C112 266 128 262 140 252 C154 241 168 256 184 248 C200 240 214 256 230 250 C246 244 260 258 274 252 C286 247 296 262 302 276" fill="none" stroke="#F1DCB8" stroke-width="1.2"/>
+              <path d="M120 290 C136 276 150 294 168 284" fill="none" stroke="#C9AA7C" stroke-width="1"/>
+              <path d="M196 292 C214 278 228 296 246 286" fill="none" stroke="#C9AA7C" stroke-width="1"/>
+              <path d="M140 302 C158 290 174 306 192 296" fill="none" stroke="#CBAE80" stroke-width="1"/>
+              <path d="M222 300 C240 288 254 304 272 294" fill="none" stroke="#CBAE80" stroke-width="1"/>
+              <path d="M100 296 L114 280 L124 300 Z" fill="#D6B98F"/>
+              <path d="M262 288 L282 276 L290 300 Z" fill="#D6B98F"/>
+              <path d="M164 262 L178 250 L190 266 Z" fill="#E9D2AC"/>
+              <path d="M240 268 L252 256 L262 272 Z" fill="#E9D2AC"/>
+            </g>
 
-        <!-- 아이스팩 -->
-        <g class="icepack">
-          <ellipse cx="232" cy="236" rx="26" ry="3.6" fill="#3A1F0C" opacity=".25"/>
-          <rect x="206" y="200" width="52" height="30" rx="7" fill="#FBFDFE" stroke="#A9C6D6" stroke-width="1.2"/>
-          <rect x="209.5" y="203.5" width="45" height="23" rx="5" fill="#CDE7F6"/>
-          <g stroke="#5E93AE" stroke-width="1.1" stroke-linecap="round" opacity=".85">
-            <path d="M220 209v12M215 212l10 7M225 212l-10 7"/>
+            <!-- 쿠키 세트 -->
+            <g id="cookieG">
+              <path d="M152 224 L248 224 L264 300 L136 300 Z" fill="#E2C193"/>
+              <path d="M152 224 L248 224 L249.5 231 L150.5 231 Z" fill="#C9A46E"/>
+              <path d="M136 300 L264 300 L264 310 L136 310 Z" fill="#BE9560"/>
+              <path d="M148 231 C162 225 178 235 196 229 C214 223 232 233 252 229 L257 297 L143 297 Z" fill="#F8EFDC"/>
+              <use href="#ck" transform="translate(172,242) scale(1,.72)"/>
+              <use href="#ck" transform="translate(200,242) scale(1,.72)"/>
+              <use href="#ck" transform="translate(228,242) scale(1,.72)"/>
+              <use href="#ck" transform="translate(158,280) scale(1.03,.78)"/>
+              <use href="#ck" transform="translate(200,280) scale(1.03,.78)"/>
+              <use href="#ck" transform="translate(242,280) scale(1.03,.78)"/>
+            </g>
+
+            <!-- 에어캡 -->
+            <g id="wrapAir">
+              <path d="M134 214 Q134 209 139 209 L261 209 Q266 209 266 214 L272 292 Q272 298 266 298 L134 298 Q128 298 128 292 Z" fill="#EAF4F9" fill-opacity=".13"/>
+              <path d="M134 214 Q134 209 139 209 L261 209 Q266 209 266 214 L272 292 Q272 298 266 298 L134 298 Q128 298 128 292 Z" fill="url(#bub)" opacity=".42"/>
+              <path d="M134 214 Q134 209 139 209 L261 209 Q266 209 266 214 L272 292 Q272 298 266 298 L134 298 Q128 298 128 292 Z" fill="none" stroke="#A4C2D2" stroke-width="1.2"/>
+              <path d="M140 214 C150 240 146 268 154 298" fill="none" stroke="#FFFFFF" stroke-width="2.4" opacity=".5"/>
+              <path d="M256 214 C248 242 254 270 246 298" fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".4"/>
+              <path d="M150 232 C176 224 226 240 254 230" fill="none" stroke="#C6DBE6" stroke-width="1" opacity=".6"/>
+              <path d="M124 296 L152 302 L142 288 Z" fill="#FFFFFF" opacity=".5"/>
+              <rect x="252" y="204" width="24" height="10" rx="3" fill="#FBF2D9" opacity=".9" transform="rotate(16 264 209)"/>
+            </g>
+
+            <!-- 종이 완충재 감싸기 -->
+            <g id="wrapPaper">
+              <path d="M128 208 L144 202 L164 209 L184 201 L204 209 L224 202 L244 209 L266 204 L274 222 L278 266 L272 298 L254 304 L230 297 L206 305 L182 297 L158 304 L136 297 L122 270 Z" fill="#EAD5B0"/>
+              <path d="M128 208 L144 202 L164 209 L184 201 L204 209 L224 202 L244 209 L266 204 L274 222 L278 266 L272 298 L254 304 L230 297 L206 305 L182 297 L158 304 L136 297 L122 270 Z" fill="none" stroke="#D3B786" stroke-width="1.2"/>
+              <path d="M144 218 L150 294" fill="none" stroke="#D7BC8C" stroke-width="1"/>
+              <path d="M200 210 L198 300" fill="none" stroke="#D7BC8C" stroke-width="1"/>
+              <path d="M250 216 L244 296" fill="none" stroke="#D7BC8C" stroke-width="1"/>
+              <path d="M134 254 L138 284" fill="none" stroke="#DCC49A" stroke-width="1"/>
+              <path d="M264 250 L268 286" fill="none" stroke="#DCC49A" stroke-width="1"/>
+              <path d="M138 240 C170 232 230 246 268 236" fill="none" stroke="#B79A6C" stroke-width="1.6" opacity=".8"/>
+              <circle cx="203" cy="239" r="4.4" fill="none" stroke="#B79A6C" stroke-width="1.6"/>
+              <path d="M203 243 L196 254 M203 243 L211 253" stroke="#B79A6C" stroke-width="1.6" fill="none"/>
+            </g>
+
+            <!-- 아이스팩 -->
+            <g id="icePack">
+              <g transform="rotate(-4 200 244)">
+                <rect x="148" y="218" width="104" height="54" rx="10" fill="#8ECCDF"/>
+                <rect x="148" y="218" width="104" height="54" rx="10" fill="none" stroke="#FFFFFF" stroke-opacity=".9" stroke-width="2.6"/>
+                <path d="M154 236 Q160 223 178 222 L178 228 Q163 229 158 238 Z" fill="#FFFFFF" opacity=".45"/>
+                <g stroke="#FFFFFF" stroke-opacity=".8" stroke-width="1.6" stroke-linecap="round">
+                  <path d="M200 232 L200 252"/>
+                  <path d="M191 237 L209 247"/>
+                  <path d="M209 237 L191 247"/>
+                  <path d="M200 232 L197 235 M200 232 L203 235"/>
+                </g>
+              </g>
+            </g>
           </g>
-          <text x="239" y="216" text-anchor="middle" font-size="5.4" font-weight="700" fill="#3F6E88" font-family="sans-serif">ICE</text>
-          <text x="239" y="223" text-anchor="middle" font-size="4.4" fill="#6E93A8" font-family="sans-serif">PACK</text>
-          <path d="M209.5 203.5h45" stroke="#FFFFFF" stroke-width="1.5" opacity=".9"/>
-        </g>
 
-        <!-- 박스 앞면 -->
-        <rect x="96" y="242" width="208" height="80" rx="7" fill="url(#cardG)"/>
-        <path d="M96 242 H304" stroke="#F6DFB8" stroke-width="2.6"/>
-        <path d="M96 250 H304" stroke="#B88448" stroke-opacity=".28" stroke-width="1"/>
-        <path d="M104 314 H296" stroke="#B88448" stroke-opacity=".18" stroke-width="1"/>
-        <rect x="96" y="242" width="14" height="80" fill="url(#edgeL)"/>
-        <rect x="290" y="242" width="14" height="80" fill="url(#edgeR)"/>
-        <path d="M110 318 q20 2 34 0 M146 320 q18 2 30 0" stroke="#A5713C" stroke-opacity=".16" stroke-width="1.2" fill="none"/>
+          <!-- 앞면 -->
+          <path class="c2" d="M80 310 L320 310 L320 420 L80 420 Z"/>
+          <path d="M80 310 L320 310 L320 420 L80 420 Z" fill="url(#frontLit)"/>
+          <path d="M80 310 L320 310 L320 328 L80 328 Z" fill="#000" opacity=".11"/>
+          <path d="M80 412 L320 412 L320 420 L80 420 Z" fill="#000" opacity=".12"/>
+          <path d="M80 310 L86 310 L86 420 L80 420 Z" fill="#000" opacity=".05"/>
+          <path d="M314 310 L320 310 L320 420 L314 420 Z" fill="#000" opacity=".07"/>
 
-        <!-- 냉장 스티커 -->
-        <g class="cold-tag">
-          <rect x="112" y="252" width="40" height="17" rx="3.4" fill="#5E86A0"/>
-          <text x="132" y="264" text-anchor="middle" font-size="8" font-weight="700" fill="#FFFFFF" font-family="sans-serif">냉장</text>
-        </g>
+          <!-- 실루엣 -->
+          <path d="M95 160 L305 160 L320 310 L320 420 L80 420 L80 310 Z" fill="none" stroke="var(--kedge)" stroke-opacity=".38" stroke-width="1.3" stroke-linejoin="round"/>
 
-        <!-- 뚜껑 -->
-        <g class="lid">
-          <rect class="lid-l" x="96" y="156" width="104" height="92" rx="2.5" fill="url(#lidL)"/>
-          <rect class="lid-r" x="200" y="156" width="104" height="92" rx="2.5" fill="url(#lidR)"/>
-          <path d="M200 156 V248" stroke="#A9743C" stroke-width="2" opacity=".38"/>
-          <path d="M97 157 H303" stroke="#FDF0D8" stroke-width="2" opacity=".95"/>
-          <path d="M96 247 H304" stroke="#96622F" stroke-width="2" opacity=".45"/>
-          <path d="M98 162 H302" stroke="#C08C52" stroke-width="1" opacity=".18"/>
-          <path d="M96 160 q6 4 0 8 M304 160 q-6 4 0 8" stroke="#B07C43" stroke-width="1.2" opacity=".25" fill="none"/>
-        </g>
-        <rect x="96" y="248" width="208" height="17" fill="url(#lipShade)"/>
-
-        <!-- 테이프 -->
-        <g class="tape-group">
-          <rect class="tape" x="187" y="152" width="26" height="174" fill="url(#tapeG)"/>
-          <path class="tape" d="M187 152 V326" stroke="#C9A874" stroke-opacity=".35" stroke-width="1"/>
-          <path class="tape" d="M213 152 V326" stroke="#C9A874" stroke-opacity=".35" stroke-width="1"/>
-        </g>
-
-        <!-- 송장 -->
-        <g class="label">
-          <rect x="236" y="276" width="56" height="40" rx="3" fill="#FFFDF7" stroke="#CBB393" stroke-width=".8"/>
-          <rect x="240" y="280" width="26" height="4" rx="1" fill="#C9B49A"/>
-          <rect x="240" y="288" width="40" height="2.4" rx="1.2" fill="#DCCDBA"/>
-          <rect x="240" y="294" width="34" height="2.4" rx="1.2" fill="#DCCDBA"/>
-          <g fill="#3A2A1E">
-            <rect x="240" y="302" width="1.4" height="7"/><rect x="243" y="302" width="2.4" height="7"/><rect x="247" y="302" width="1" height="7"/>
-            <rect x="250" y="302" width="2" height="7"/><rect x="254" y="302" width="1.4" height="7"/><rect x="257" y="302" width="2.6" height="7"/>
-            <rect x="261" y="302" width="1.2" height="7"/><rect x="264" y="302" width="2.2" height="7"/><rect x="268" y="302" width="1.6" height="7"/>
+          <!-- 테두리(카드보드 단면) -->
+          <g clip-path="url(#cavClip)">
+            <path class="tr" d="M95 160 L305 160 L320 310 L80 310 Z" fill="none" stroke-width="13" stroke-linejoin="round"/>
+            <path class="ed" d="M95 160 L305 160 L320 310 L80 310 Z" fill="none" stroke-width="1.4" opacity=".4"/>
           </g>
-          <text x="284" y="309" text-anchor="middle" font-size="4.6" fill="#9C8672" font-family="sans-serif">송장</text>
-        </g>
 
-        <!-- 취급주의 스탬프 -->
-        <g class="stamp">
-          <rect x="112" y="278" width="58" height="26" rx="3" fill="none" stroke="#A9532F" stroke-width="1.6" stroke-dasharray="3.4 2.4" opacity=".85"/>
-          <text x="141" y="291" text-anchor="middle" font-size="7.4" font-weight="700" fill="#A9532F" font-family="sans-serif">취급주의</text>
-          <text x="141" y="299" text-anchor="middle" font-size="4.6" fill="#A9532F" font-family="sans-serif" letter-spacing="1">FRAGILE</text>
-        </g>
+          <!-- 아이스박스 디테일 -->
+          <g id="iceFx">
+            <path d="M80 310 L320 310 L320 420 L80 420 Z" fill="#D3E8F2" opacity=".28"/>
+            <path d="M95 160 L305 160 L320 310 L80 310 Z" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" opacity=".45"/>
+            <path d="M84 338 L316 338" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="2.4"/>
+            <path d="M84 400 L316 400" stroke="#B8D2DF" stroke-opacity=".8" stroke-width="1.6"/>
+            <circle cx="118" cy="358" r="1.8" fill="#A9C7D8" opacity=".8"/>
+            <circle cx="272" cy="372" r="1.5" fill="#A9C7D8" opacity=".8"/>
+            <circle cx="146" cy="386" r="1.2" fill="#A9C7D8" opacity=".7"/>
+            <circle cx="246" cy="350" r="1.2" fill="#A9C7D8" opacity=".7"/>
+          </g>
 
-        <rect x="0" y="0" width="400" height="400" fill="url(#vig)" pointer-events="none"/>
+          <!-- 라벨 -->
+          <g transform="rotate(-2.5 118 350)">
+            <rect x="92" y="330" width="54" height="38" rx="4" fill="#FFF9EC" opacity=".95"/>
+            <rect x="92" y="330" width="54" height="38" rx="4" fill="none" stroke="#D9C39C" stroke-width="1"/>
+            <circle cx="106" cy="342" r="6" fill="#DCA356"/>
+            <circle cx="104.4" cy="341" r="1" fill="#6B4426"/>
+            <circle cx="108" cy="344" r="1.2" fill="#6B4426"/>
+            <path d="M98 354 L140 354 M98 359 L132 359 M98 363 L120 363" stroke="#C9AF88" stroke-width="1.4" stroke-linecap="round"/>
+          </g>
+
+          <!-- 뚜껑 -->
+          <g id="openFlap">
+            <path d="M95 160 L305 160 L299 128 Q297 124 290 124 L110 124 Q103 124 101 128 Z" fill="#5A3A18" opacity=".18" filter="url(#soft2)" transform="translate(0,-5)"/>
+            <path class="c1" d="M95 160 L305 160 L299 128 Q297 124 290 124 L110 124 Q103 124 101 128 Z"/>
+            <path d="M95 160 L305 160 L299 128 Q297 124 290 124 L110 124 Q103 124 101 128 Z" fill="#FFFFFF" opacity=".12"/>
+            <path d="M108 125 L292 125" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1.2"/>
+            <path d="M101 128 L110 124 M299 128 L290 124" stroke="#000" stroke-opacity=".06" stroke-width="1.4"/>
+            <path d="M95 160 L305 160 L302 152 L98 152 Z" fill="#000" opacity=".14"/>
+          </g>
+          <g id="flapBack" class="flap">
+            <path class="c1" d="M95 160 L305 160 L310 235 L90 235 Z"/>
+            <path d="M95 160 L305 160 L310 235 L90 235 Z" fill="#FFFFFF" opacity=".12"/>
+            <path d="M95 160 L305 160 L310 235 L90 235 Z" fill="none" stroke="#000" stroke-opacity=".07" stroke-width="1"/>
+            <path d="M95 160 L305 160" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="2"/>
+          </g>
+          <g id="flapFront" class="flap">
+            <path class="c1" d="M90 235 L310 235 L320 310 L80 310 Z"/>
+            <path d="M90 235 L310 235 L320 310 L80 310 Z" fill="#000" opacity=".04"/>
+            <path d="M90 235 L310 235 L320 310 L80 310 Z" fill="url(#frontLit)" opacity=".5"/>
+            <path d="M90 235 L310 235 L320 310 L80 310 Z" fill="none" stroke="#000" stroke-opacity=".08" stroke-width="1"/>
+            <path d="M90 235 L310 235" stroke="#000" stroke-opacity=".12" stroke-width="1.4"/>
+            <path d="M90 235 L310 235" stroke="#FFFFFF" stroke-opacity=".25" stroke-width=".8"/>
+          </g>
+
+          <!-- 테이프 -->
+          <g id="tapeVtop">
+            <path d="M189 160 L211 160 L211 310 L189 310 Z" fill="url(#tapeG)"/>
+            <path d="M192 160 L195 160 L195 310 L192 310 Z" fill="#FFFFFF" opacity=".7"/>
+            <path d="M189 160 L211 160 L211 310 L189 310 Z" fill="none" stroke="#B99A66" stroke-width=".7" opacity=".5"/>
+          </g>
+          <g id="tapeH" clip-path="url(#cavClip)">
+            <path d="M80 224 L320 224 L320 246 L80 246 Z" fill="url(#tapeG)"/>
+            <path d="M80 227 L320 227 L320 230 L80 230 Z" fill="#FFFFFF" opacity=".65"/>
+            <path d="M80 224 L320 224 L320 246 L80 246 Z" fill="none" stroke="#B99A66" stroke-width=".7" opacity=".5"/>
+          </g>
+          <g id="tapeVfront">
+            <path d="M189 310 L211 310 L211 412 L189 412 Z" fill="url(#tapeG)"/>
+            <path d="M192 310 L195 310 L195 412 L192 412 Z" fill="#FFFFFF" opacity=".7"/>
+            <path d="M189 310 L211 310 L211 412 L189 412 Z" fill="none" stroke="#B99A66" stroke-width=".7" opacity=".5"/>
+            <path d="M189 412 L211 412 L211 420 L189 420 Z" fill="#E3C998" opacity=".85"/>
+            <path d="M189 412 L211 412 L211 420 L189 420 Z" fill="none" stroke="#B99A66" stroke-width=".7" opacity=".4"/>
+          </g>
+        </g>
 
         <!-- 반짝임 -->
-        <g class="sparkle"><path d="M318 196 l2.6 6 6 2.6 -6 2.6 -2.6 6 -2.6 -6 -6 -2.6 6 -2.6z" fill="#E8C079"/></g>
-        <g class="sparkle" style="animation-delay:1.85s"><path d="M86 214 l2 4.6 4.6 2 -4.6 2 -2 4.6 -2 -4.6 -4.6 -2 4.6 -2z" fill="#DDB26A"/></g>
-      </svg>
-    </div>
+        <g id="sparkles" fill="#E7A94E">
+          <g><path d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4 Z" transform="translate(96,168) scale(.95)"/></g>
+          <g><path d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4 Z" transform="translate(310,186) scale(.8)"/></g>
+          <g><path d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4 Z" transform="translate(72,268) scale(.62)"/></g>
+          <g><path d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4 Z" transform="translate(328,276) scale(.85)"/></g>
+          <g><path d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4 Z" transform="translate(200,110) scale(.7)"/></g>
+        </g>
 
-    </div>
-    <div class="col-side">
-    <div class="panel">
-      <div class="tools" id="tools">
-        <button class="tool" type="button" data-act="bag">
-          <span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8V5.5a4 4 0 0 1 8 0V8"/><path d="M5 8h14l-1.2 12H6.2z"/></svg></span>
-          <span class="t-body"><span class="t-name">개별 포장</span><span class="t-desc">OPP 봉투</span></span>
-          <span class="t-state" data-state="bag">0/3</span>
-        </button>
-        <button class="tool" type="button" data-act="cushion">
-          <span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.6"/><circle cx="8" cy="9" r="1.5"/><circle cx="14" cy="9" r="1.5"/><circle cx="11" cy="14" r="1.5"/><circle cx="17" cy="14.5" r="1.5"/><circle cx="6" cy="15" r="1.3"/></svg></span>
-          <span class="t-body"><span class="t-name">완충재</span><span class="t-desc">에어캡 · 종이</span></span>
-          <span class="t-state" data-state="cushion">—</span>
-        </button>
-        <button class="tool" type="button" data-act="pack">
-          <span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 21 7.4v9.2L12 21l-9-4.4V7.4z"/><path d="M3 7.4 12 12l9-4.6M12 12v9"/></svg></span>
-          <span class="t-body"><span class="t-name">박스에 담기</span><span class="t-desc">한 번에 1개씩</span></span>
-          <span class="t-state" data-state="pack">0/3</span>
-        </button>
-        <button class="tool" type="button" data-act="cold">
-          <span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.5 6.6l15 10.8M19.5 6.6l-15 10.8"/><path d="M12 6.4 10 4.4M12 6.4l2-2M12 17.6l-2 2M12 17.6l2 2"/></svg></span>
-          <span class="t-body"><span class="t-name">보냉팩</span><span class="t-desc">아이스팩 함께</span></span>
-          <span class="t-state" data-state="cold">—</span>
-        </button>
-        <button class="tool primary" type="button" data-act="close">
-          <span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 12h18M8 8V5.5A2.5 2.5 0 0 1 10.5 3h3A2.5 2.5 0 0 1 16 5.5V8"/></svg></span>
-          <span class="t-body"><span class="t-name">박스 닫고 송장 붙이기</span><span class="t-desc">테이프 · 송장 · 취급주의</span></span>
-        </button>
-      </div>
-      <p class="hint" id="hint">① OPP 봉투로 <b>하나씩</b> 포장해 보세요.</p>
-      <div class="reset-row">
-        <button class="reset-btn" id="resetBtn" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
-          처음부터 다시
-        </button>
-      </div>
-    </div>
-  <section class="lesson-wrap">
-        <div class="lesson-card">
-          <h3>포장의 기본 3가지</h3>
-          <p>① 제품은 <b>개별 포장</b>해서 서로 부딪히지 않게, ② 박스 안 <b>빈 공간은 완충재로 꽉</b>, ③ 냉장·냉동은 <b>보냉백+아이스팩</b>으로 온도를 지켜요. 실온 제품에 아이스팩을 넣으면 결로로 눅눅해질 수 있어요.</p>
-        </div>
-      </section>
+        <rect x="-300" y="-300" width="1000" height="1400" fill="url(#vigG)" pointer-events="none"/>
+      </g>
+    </svg>
+  </div>
 
+  <div class="hud">
+    <div class="hud-l">
+      <span class="kick">택배 실전 창업반</span>
+      <span class="ttl">쿠키 세트 포장 실습</span>
     </div>
-  </section>
-
-</main>
-
-<footer>
-  <p class="f-brand">택배 실전 창업반 · 2주차</p>
-  <p>포장 실습 시뮬레이터 · 수업 자료용<br> 화면의 포장은 연습용이라 실제 포장재와 다를 수 있어요.</p>
-</footer>
-
-<!-- 결과 -->
-<div class="modal" id="modal" hidden>
-  <div class="modal-bg" id="modalBg"></div>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
-    <div class="seal">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>
+    <div class="hud-r">
+      <span class="pill" id="stepPill">준비</span>
+      <button class="rnd" id="soundBtn" aria-label="소리 끄기" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a9 9 0 0 1 0 12"/></svg>
+      </button>
+      <button class="rnd" id="resetBtn" aria-label="처음부터 다시">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5V10H9"/></svg>
+      </button>
     </div>
-    <h2 id="doneTitle">포장 완료!</h2>
-    <p class="s-sub" id="doneSub">흔들림 없이 안전하게 보낼 준비가 됐어요.</p>
-    <ul class="sum" id="sumList"></ul>
-    <p class="lesson" id="doneLesson"></p>
-    <div class="sheet-actions">
-      <button type="button" class="main" id="againBtn">다시 포장하기</button>
-      <button type="button" id="closeBtn">닫기</button>
-    </div>
+  </div>
+
+  <div class="chip" id="chip" role="status" aria-live="polite"><i></i><span id="chipTxt"></span></div>
+
+  <div class="badge" id="badge" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
+    <span>포장 완료!</span>
+  </div>
+
+  <div class="center" id="center">
+    <div class="card" id="card"></div>
   </div>
 </div>
 
-<canvas id="confetti" aria-hidden="true"></canvas>
-
 <script>
-(function () {
-  'use strict';
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var NS = 'http://www.w3.org/2000/svg';
-  var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function(){
+  "use strict";
 
-  /* =========================================================
-     미션 정의
-     slots : 박스 안에 놓일 위치 (SVG 좌표, 제품 중심)
-     tray  : 받침대에 놓일 위치
-     ========================================================= */
-  var MISSIONS = {
-    A: {
-      key: 'A', name: '휘낭시에 3개', short: '휘낭시에', qty: 3, temp: 'room', shape: 'madeleine', r: 18,
-      slots: [[152, 224], [200, 230], [248, 224]],
-      tray: [[156, 364], [200, 365], [244, 364]],
-      lesson: '실온 구움과자는 <b>아이스팩 없이</b> 보내요. 봉투 포장으로 기름과 습기를 막고, 완충재로 빈 공간을 채워 흔들림을 잡아요.'
-    },
-    B: {
-      key: 'B', name: '쿠키 6개 세트', short: '쿠키', qty: 6, temp: 'room', shape: 'cookie', r: 15,
-      slots: [[146, 212], [200, 216], [254, 212], [166, 236], [220, 236], [274, 236]],
-      tray: [[152, 354], [200, 355], [248, 354], [152, 372], [200, 373], [248, 372]],
-      lesson: '쿠키는 <b>개별 포장</b>해야 부스러지지 않아요. 6개처럼 개수가 많을 땐 한 층씩 고르게 담고, 위아래 빈 공간을 완충재로 채워요.'
-    },
-    C: {
-      key: 'C', name: '생크림 디저트 3개', short: '생크림 디저트', qty: 3, temp: 'cold', shape: 'cake', r: 18,
-      slots: [[152, 224], [200, 230], [248, 224]],
-      tray: [[156, 364], [200, 365], [244, 364]],
-      lesson: '냉장·냉동 제품은 <b>보냉백 + 아이스팩</b>이 꼭 필요해요. 아이스팩은 제품 위에 올리고, 흔들리지 않게 완충재로 고정해요.'
+  var $ = function(id){ return document.getElementById(id); };
+  var wait = function(ms){ return new Promise(function(r){ setTimeout(r, ms); }); };
+  var scene = $("scene"), boxG = $("boxG");
+  var padG = $("padG"), cookieG = $("cookieG"), wrapAir = $("wrapAir"), wrapPaper = $("wrapPaper");
+  var icePack = $("icePack"), tapeVtop = $("tapeVtop"), tapeVfront = $("tapeVfront"), tapeH = $("tapeH");
+  var revealGlow = $("revealGlow"), sparkles = $("sparkles");
+  var cardEl = $("card"), chipEl = $("chip"), chipTxt = $("chipTxt"), badgeEl = $("badge"), pillEl = $("stepPill");
+
+  /* ---------------- 소리 ---------------- */
+  var SFX = (function(){
+    var ctx = null, on = true;
+    function ac(){
+      if(!ctx){
+        var C = window.AudioContext || window.webkitAudioContext;
+        if(!C) return null;
+        try { ctx = new C(); } catch(e){ return null; }
+      }
+      if(ctx.state === "suspended"){ try { ctx.resume(); } catch(e){} }
+      return ctx;
     }
+    function tone(freq, dur, type, vol, delay){
+      if(!on) return; var c = ac(); if(!c) return;
+      var t = c.currentTime + (delay || 0);
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = type || "sine";
+      o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol || 0.06, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(c.destination);
+      o.start(t); o.stop(t + dur + 0.03);
+    }
+    function hiss(dur, freq, q, vol, delay){
+      if(!on) return; var c = ac(); if(!c) return;
+      var t = c.currentTime + (delay || 0);
+      var len = Math.max(1, Math.floor(c.sampleRate * dur));
+      var buf = c.createBuffer(1, len, c.sampleRate);
+      var d = buf.getChannelData(0);
+      for(var i = 0; i < len; i++){ d[i] = (Math.random() * 2 - 1) * (1 - i / len); }
+      var src = c.createBufferSource(); src.buffer = buf;
+      var bp = c.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = freq; bp.Q.value = q;
+      var g = c.createGain(); g.gain.value = vol;
+      src.connect(bp); bp.connect(g); g.connect(c.destination);
+      src.start(t);
+    }
+    return {
+      set: function(v){ on = v; },
+      isOn: function(){ return on; },
+      tap: function(){ tone(560, .09, "sine", .05); tone(840, .07, "sine", .025, .02); },
+      pop: function(){ tone(220, .16, "sine", .07); tone(340, .12, "sine", .03, .04); },
+      drop: function(){ tone(150, .22, "sine", .08); hiss(.14, 950, .8, .03); },
+      crinkle: function(){ hiss(.3, 2700, .7, .05); hiss(.2, 1600, .9, .03, .09); },
+      rip: function(){ hiss(.44, 3300, .6, .07); hiss(.26, 900, .8, .04, .18); },
+      chime: function(){ [523.25, 659.25, 783.99].forEach(function(f, i){ tone(f, .55, "sine", .05, i * .085); }); }
+    };
+  })();
+
+  /* ---------------- 아이콘 ---------------- */
+  var ICON = {
+    boxPaper: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.2 12 4l8.5 4.2v7.6L12 20l-8.5-4.2z"/><path d="M3.5 8.2 12 12.4l8.5-4.2M12 12.4V20"/><path d="M12 4v4.2"/></svg>',
+    boxIce: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.2 12 4l8.5 4.2v7.6L12 20l-8.5-4.2z"/><path d="M3.5 8.2 12 12.4l8.5-4.2M12 12.4V20"/><path d="M12 5.6v1.8M10.6 6.6l2.8 1.4M13.4 6.6l-2.8 1.4"/></svg>',
+    pad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.2 12 4l8.5 4.2v7.6L12 20l-8.5-4.2z"/><path d="M6 13.4c1.6-1.3 2.8.7 4.4-.4s2.6.8 4.2-.3 2.6.6 3.4.2"/><path d="M6.2 16c1.5-1.2 2.7.6 4.2-.3"/></svg>',
+    skip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5 10.5 12 5 17.5z" fill="currentColor" stroke="none"/><path d="M12.5 6.5 18 12l-5.5 5.5z" fill="currentColor" stroke="none"/></svg>',
+    air: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="2.1"/><circle cx="12" cy="7" r="2.1"/><circle cx="17" cy="7" r="2.1"/><circle cx="7" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="17" cy="12" r="2.1"/><circle cx="7" cy="17" r="2.1"/><circle cx="12" cy="17" r="2.1"/><circle cx="17" cy="17" r="2.1"/></svg>',
+    wrapPaper: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5 8 5l3.5 1.8L15 5l4.5 1.8-1.2 4.4 1 4.6-3.6 1.6-3.2-1.3-3.4 1.4L5.6 16l-.9-4.6z"/><path d="M9 9.5c1.6 1 4.4.6 6 .4"/></svg>',
+    icePack: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v17M4.6 7.7l14.8 8.6M19.4 7.7 4.6 16.3"/><path d="M12 6.8 10 5m2 1.8L14 5m-2 12.2L10 19m2-1.8L14 19"/></svg>',
+    tapeLine: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="17" height="10" rx="2"/><path d="M12 3.6v16.8"/></svg>',
+    tapeCross: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="17" height="10" rx="2"/><path d="M12 6.2v11.6M5.5 12h13"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h13M12 6.5 17.5 12 12 17.5"/></svg>',
+    cookie: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.2A8.6 8.6 0 1 1 12.8 3.5a3.6 3.6 0 0 0 4.2 4.2 3.6 3.6 0 0 0 3.5 3.5z"/><circle cx="9.4" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="12.6" cy="14.6" r=".9" fill="currentColor" stroke="none"/><circle cx="7.6" cy="15" r=".8" fill="currentColor" stroke="none"/></svg>'
   };
 
-  var scene = $('#scene');
-  var itemsLayer = $('#itemsLayer');
-  var puffs = $('#puffs');
-  var bubble = $('#bubble');
-  var bubbleTxt = $('#bubbleTxt');
-  var bubbleIco = $('#bubbleIco');
-  var hint = $('#hint');
-  var hudTemp = $('#hudTemp');
-  var tools = $('#tools');
-  var modal = $('#modal');
+  /* ---------------- 단계 정의 ---------------- */
+  var STEPS = {
+    1: { tag: "1 / 5 · 박스", q: "어떤 박스에 담을까요?",
+         sub: "정답은 없어요. 어떻게 포장해도 괜찮아요.", opts: [
+      { v: "paper", t: "종이박스", s: "가볍게, 기본으로", ic: "boxPaper" },
+      { v: "ice", t: "아이스박스", s: "차갑게 보내야 할 때", ic: "boxIce" }
+    ]},
+    2: { tag: "2 / 5 · 바닥 완충재", q: "바닥에 완충재를 깔까요?",
+         sub: "깔면 흔들림이 줄어요.", opts: [
+      { v: "pad", t: "종이완충재 깔기", s: "바닥을 한 겹 채워요", ic: "pad" },
+      { v: "skip", t: "건너뛰기", s: "그냥 담아요", ic: "skip" }
+    ]},
+    3: { tag: "3 / 5 · 쿠키 감싸기", q: "쿠키 세트를 감쌀까요?",
+         sub: "어떤 방식이든 괜찮아요.", opts: [
+      { v: "air", t: "에어캡 감싸기", s: "뽁뽁이로 한 겹", ic: "air" },
+      { v: "paper", t: "종이완충재 감싸기", s: "종이로 부드럽게", ic: "wrapPaper" },
+      { v: "skip", t: "건너뛰기", s: "그대로 담아요", ic: "skip" }
+    ]},
+    4: { tag: "4 / 5 · 아이스팩", q: "아이스팩을 넣을까요?",
+         sub: "차갑게 보내야 하면 넣어요.", opts: [
+      { v: "ice", t: "아이스팩 넣기", s: "맨 위에 올려요", ic: "icePack" },
+      { v: "skip", t: "넣지 않기", s: "상온으로 보내요", ic: "skip" }
+    ]},
+    5: { tag: "5 / 5 · 테이프", q: "테이프는 어떻게 붙일까요?",
+         sub: "박스 뚜껑을 덮었어요.", opts: [
+      { v: "line", t: "일자로만 붙이기", s: "가운데 한 줄", ic: "tapeLine" },
+      { v: "cross", t: "십자(+) 붙이기", s: "가운데 + 가로로", ic: "tapeCross" }
+    ]}
+  };
 
-  var S = null;
-  var busy = false;
-  var bubbleTimer = 0;
+  var ST = null;
+  function newState(){
+    return { step: 0, box: null, pad: false, wrap: null, ice: false, tape: null, busy: false };
+  }
 
-  /* ---------- 사운드 ---------- */
-  var AC = null, soundOn = true;
-  try { soundOn = localStorage.getItem('packing_sound') !== 'off'; } catch (e) {}
-  function ac() {
-    if (!soundOn) return null;
-    try {
-      if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
-      if (AC.state === 'suspended') AC.resume();
-      return AC;
-    } catch (e) { return null; }
+  /* ---------------- 카드 ---------------- */
+  function optHTML(o){
+    return '<button class="opt" data-v="' + o.v + '">' +
+      '<span class="opt-ic">' + (ICON[o.ic] || "") + '</span>' +
+      '<span class="opt-tx"><b>' + o.t + '</b><i>' + o.s + '</i></span>' +
+      '<span class="opt-ar">›</span></button>';
   }
-  function tone(f, d, type, g, delay) {
-    var c = ac(); if (!c) return;
-    var t0 = c.currentTime + (delay || 0);
-    var o = c.createOscillator(), gn = c.createGain();
-    o.type = type || 'sine'; o.frequency.value = f;
-    gn.gain.setValueAtTime(0.0001, t0);
-    gn.gain.exponentialRampToValueAtTime(g || 0.05, t0 + 0.012);
-    gn.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
-    o.connect(gn); gn.connect(c.destination);
-    o.start(t0); o.stop(t0 + d + 0.03);
-  }
-  function noise(dur, freq, q, gain, type) {
-    var c = ac(); if (!c) return;
-    var len = Math.floor(c.sampleRate * dur);
-    var buf = c.createBuffer(1, len, c.sampleRate);
-    var d = buf.getChannelData(0);
-    for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2);
-    var src = c.createBufferSource(); src.buffer = buf;
-    var bp = c.createBiquadFilter(); bp.type = type || 'bandpass'; bp.frequency.value = freq; bp.Q.value = q || 1;
-    var g = c.createGain(); g.gain.value = gain || 0.1;
-    src.connect(bp); bp.connect(g); g.connect(c.destination);
-    src.start();
-  }
-  function sfxBag() { noise(0.22, 3200, 0.7, 0.07); }
-  function sfxCushion() { noise(0.3, 1400, 0.6, 0.09); }
-  function sfxPack() { tone(190, 0.14, 'sine', 0.07); noise(0.09, 900, 1.2, 0.05); }
-  function sfxCold() { noise(0.3, 2600, 0.8, 0.05); tone(880, 0.2, 'sine', 0.03, 0.05); }
-  function sfxWarn() { tone(320, 0.1, 'square', 0.03); tone(240, 0.14, 'square', 0.03, 0.1); }
-  function sfxClose() {
-    noise(0.5, 2400, 0.8, 0.1); tone(150, 0.2, 'sine', 0.06, 0.05);
-    tone(1046, 0.5, 'sine', 0.045, 1.5); tone(1568, 0.5, 'sine', 0.026, 1.56);
-  }
-  var soundBtn = $('#soundBtn');
-  function renderSound() {
-    soundBtn.classList.toggle('muted', !soundOn);
-    soundBtn.setAttribute('aria-pressed', String(soundOn));
-  }
-  renderSound();
-  soundBtn.addEventListener('click', function () {
-    soundOn = !soundOn;
-    try { localStorage.setItem('packing_sound', soundOn ? 'on' : 'off'); } catch (e) {}
-    renderSound();
-    if (soundOn) tone(720, 0.09, 'sine', 0.04);
-  });
 
-  /* ---------- 제품 그림 ---------- */
-  function bodyMarkup(shape) {
-    if (shape === 'madeleine') {
-      return '<ellipse cx="0" cy="13" rx="18" ry="4.4" fill="#7A4A22" opacity=".18"/>' +
-        '<rect x="-20" y="-12" width="40" height="24" rx="9" fill="url(#madG)"/>' +
-        '<path d="M-15 -3.5h30M-15 2.5h30M-15 8.5h30" stroke="#8E5320" stroke-width="2" stroke-linecap="round" opacity=".38"/>' +
-        '<path d="M-15 -3.5h30M-15 2.5h30" stroke="#F2CE97" stroke-width=".9" stroke-linecap="round" opacity=".35"/>' +
-        '<path d="M-12.5 -8.5c4-3 9-3 13 0" stroke="#FBE7C2" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".6"/>' +
-        '<path d="M-19 -1v10" stroke="#A4682C" stroke-width="1.4" stroke-linecap="round" opacity=".3"/>' +
-        '<path d="M19 -1v10" stroke="#A4682C" stroke-width="1.4" stroke-linecap="round" opacity=".3"/>';
+  function renderCard(cfg){
+    var h = "";
+    if(cfg.eyebrow) h += '<div class="c-eyebrow">' + cfg.eyebrow + '</div>';
+    if(cfg.q) h += '<h2 class="c-q">' + cfg.q + '</h2>';
+    if(cfg.sub) h += '<p class="c-sub">' + cfg.sub + '</p>';
+    if(cfg.chips){
+      h += '<ul class="chips">' + cfg.chips.map(function(c){
+        return '<li' + (c.w ? ' class="wide"' : '') + '><span>' + c.k + '</span><b>' + c.v + '</b></li>';
+      }).join("") + '</ul>';
     }
-    if (shape === 'cookie') {
-      return '<ellipse cx="0" cy="12" rx="16" ry="4" fill="#7A4A22" opacity=".16"/>' +
-        '<circle r="16" fill="url(#cookieG)"/>' +
-        '<circle r="16" fill="none" stroke="#A9743C" stroke-width="1.1" opacity=".5"/>' +
-        '<circle cx="-6" cy="-5" r="2.1" fill="#6B3A1C" opacity=".8"/>' +
-        '<circle cx="4" cy="-7" r="1.7" fill="#6B3A1C" opacity=".75"/>' +
-        '<circle cx="7" cy="3" r="2" fill="#6B3A1C" opacity=".8"/>' +
-        '<circle cx="-3.5" cy="6" r="1.6" fill="#6B3A1C" opacity=".7"/>' +
-        '<circle cx="-9" cy="1" r="1.3" fill="#6B3A1C" opacity=".6"/>' +
-        '<circle cx="1" cy="-1" r="1.2" fill="#6B3A1C" opacity=".55"/>';
+    if(cfg.opts) h += '<div class="c-opts">' + cfg.opts.map(optHTML).join("") + '</div>';
+    if(cfg.primary || cfg.secondary){
+      h += '<div class="c-actions">';
+      if(cfg.primary) h += '<button class="btn btn-primary" data-primary>' + (cfg.ic ? ICON[cfg.ic] : "") + cfg.primary + '</button>';
+      if(cfg.secondary) h += '<button class="btn btn-ghost" data-secondary>' + cfg.secondary + '</button>';
+      h += '</div>';
     }
-    /* cake */
-    return '<g transform="scale(1.14)"><ellipse cx="0" cy="15" rx="15" ry="4" fill="#7A4A22" opacity=".18"/>' +
-      '<path d="M-12 3 L-9.5 16 H9.5 L12 3 Z" fill="#DDB37E"/>' +
-      '<path d="M-12 3 L-9.5 16 H9.5 L12 3 Z" fill="none" stroke="#C49E6A" stroke-width=".9"/>' +
-      '<path d="M-10.5 9 h21" stroke="#C9584A" stroke-width="2.6" opacity=".85"/>' +
-      '<path d="M-13 3 q13 -13 26 0 z" fill="#FFFDF6"/>' +
-      '<path d="M-13 3 q13 -13 26 0" fill="none" stroke="#DFC9A6" stroke-width="1"/>' +
-      '<circle cx="0" cy="-7" r="4.2" fill="#C24E40"/>' +
-      '<circle cx="-1.4" cy="-8.4" r="1.4" fill="#E79080" opacity=".85"/>' +
-      '<path d="M-9 7 h18" stroke="#C99A62" stroke-width="1.1" opacity=".8"/></g>';
-  }
-  function bagMarkup() {
-    return '<g class="it-bag">' +
-      '<path d="M-22 -17 h44 v31 a5 5 0 0 1 -5 5 h-34 a5 5 0 0 1 -5 -5 z" fill="#FFFFFF" opacity=".24"/>' +
-      '<path d="M-22 -17 h44 v31 a5 5 0 0 1 -5 5 h-34 a5 5 0 0 1 -5 -5 z" fill="none" stroke="#FFFFFF" stroke-opacity=".92" stroke-width="1.2"/>' +
-      '<rect x="-23" y="-24" width="46" height="7.5" rx="1.6" fill="#F4F8FC" opacity=".9"/>' +
-      '<path d="M-20 -22.6 v4.6 M-16 -22.6 v4.6 M-12 -22.6 v4.6 M-8 -22.6 v4.6 M-4 -22.6 v4.6 M0 -22.6 v4.6 M4 -22.6 v4.6 M8 -22.6 v4.6 M12 -22.6 v4.6 M16 -22.6 v4.6 M20 -22.6 v4.6" stroke="#D3DFEA" stroke-width=".9"/>' +
-      '<path d="M-19 -16.4 h38" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="1"/>' +
-      '<path d="M-13 9 c9 5 21 1 25 -8" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.8" fill="none"/>' +
-      '</g>';
+    if(cfg.note) h += '<p class="c-note">' + cfg.note + '</p>';
+    cardEl.className = "card" + (cfg.cls ? " " + cfg.cls : "");
+    cardEl.innerHTML = h;
+    void cardEl.offsetWidth;
+    cardEl.classList.add("is-in");
   }
 
-  function buildItems(m) {
-    itemsLayer.innerHTML = '';
-    var html = '';
-    for (var i = 0; i < m.qty; i++) {
-      var t = m.tray[i];
-      var rot = (i % 2 === 0 ? -1 : 1) * (2 + (i % 3)) + 'deg';
-      html += '<g class="item" data-i="' + i + '" style="transform:translate(' + t[0] + 'px,' + t[1] + 'px) rotate(' + rot + ')">' +
-        '<g class="it-body">' + bodyMarkup(m.shape) + '</g>' + bagMarkup() + '</g>';
-    }
-    itemsLayer.innerHTML = html;
+  function hideCard(){
+    cardEl.classList.remove("is-in");
+    cardEl.classList.add("is-out");
+  }
+  function showCard(cfg){
+    cardEl.classList.remove("is-out");
+    renderCard(cfg);
   }
 
-  /* ---------- 상태 ---------- */
-  function startMission(key) {
-    var m = MISSIONS[key];
-    S = { key: key, m: m, bagged: 0, cushion: false, inBox: 0, cold: false, closed: false };
-    busy = false;
-    scene.classList.remove('scene-close', 'box-shake');
-    $$('.lid,.tape,.label,.stamp,.cushion,.coldbag,.icepack,.cold-tag,.tray-empty').forEach(function (el) {
-      el.classList.remove('on');
-    });
-    $$('.item').forEach(function (el) { el.classList.remove('bagged'); });
-    puffs.innerHTML = '';
-    buildItems(m);
-    renderMission();
-    updateTools();
-    hideBubble();
-    if (key === 'C') {
-      hudTemp.textContent = '냉장·냉동';
-      hudTemp.classList.add('cold');
-    } else {
-      hudTemp.textContent = '실온';
-      hudTemp.classList.remove('cold');
-    }
-    $$('.mission').forEach(function (b) {
-      var on = b.dataset.m === key;
-      b.classList.toggle('on', on);
-      b.setAttribute('aria-pressed', String(on));
-    });
-    var nextBtn = tools.querySelector('[data-act="bag"]');
-    if (nextBtn) nextBtn.classList.remove('shake');
-  }
+  function showChip(t){ chipTxt.textContent = t; chipEl.classList.add("on"); }
+  function hideChip(){ chipEl.classList.remove("on"); }
+  function showBadge(){ badgeEl.classList.add("on"); }
+  function hideBadge(){ badgeEl.classList.remove("on"); }
+  function setPill(t){ pillEl.textContent = t; }
 
-  function renderMission() {
-    if (!S) return;
-    var q = S.m.qty;
-    setState('bag', S.bagged + '/' + q);
-    setState('pack', S.inBox + '/' + q);
-    setState('cushion', S.cushion ? '완료' : '—');
-    if (S.m.temp === 'cold') setState('cold', S.cold ? '완료' : '필수');
-    else setState('cold', '불필요');
-  }
-  function setState(act, txt) {
-    var el = tools.querySelector('[data-state="' + act + '"]');
-    var btn = tools.querySelector('[data-act="' + act + '"]');
-    if (!btn) return;
-    var done = false;
-    if (act === 'bag') done = S && S.bagged >= S.m.qty;
-    if (act === 'cushion') done = S && S.cushion;
-    if (act === 'pack') done = S && S.inBox >= S.m.qty;
-    if (act === 'cold') done = S && S.m.temp === 'cold' && S.cold;
-    btn.classList.toggle('done', !!done);
-    if (el) el.textContent = (done ? '✓ ' : '') + txt;
-  }
-
-  function nextStep() {
-    if (!S || S.closed) return null;
-    if (S.bagged < S.m.qty) return 'bag';
-    if (!S.cushion) return 'cushion';
-    if (S.inBox < S.m.qty) return 'pack';
-    if (S.m.temp === 'cold' && !S.cold) return 'cold';
-    return 'close';
-  }
-  function updateTools() {
-    var nx = nextStep();
-    $$('.tool').forEach(function (b) {
-      b.classList.toggle('next', !S.closed && b.dataset.act === nx);
-    });
-    $$('.tool').forEach(function (b) { b.disabled = !!(S && S.closed); });
-    var hints = {
-      bag: '① OPP 봉투로 <b>하나씩</b> 포장해 보세요.',
-      cushion: '② 박스 바닥에 <b>완충재</b>를 깔아 주세요.',
-      pack: '③ <b>한 번에 1개씩</b> 눌러 차곡차곡 담아 보세요. (' + (S ? S.inBox : 0) + '/' + (S ? S.m.qty : 0) + ')',
-      cold: '④ 냉장·냉동 제품은 <b>보냉백 + 아이스팩</b>이 꼭 필요해요.',
-      close: '⑤ 다 됐어요. <b>박스를 닫고 송장</b>을 붙여 보세요.'
-    };
-    hint.innerHTML = S && S.closed ? '포장이 끝났어요. <b>다시 포장하기</b>로 한 번 더 연습해 보세요.' : (hints[nx] || '');
-  }
-
-  /* ---------- 메시지 ---------- */
-  function showBubble(text, type) {
-    bubbleTxt.innerHTML = text;
-    bubble.className = 'bubble show' + (type ? ' ' + type : '');
-    bubbleIco.textContent = type === 'warn' ? '!' : (type === 'good' ? '✓' : 'i');
-    clearTimeout(bubbleTimer);
-    var dur = type === 'warn' ? 4200 : 3200;
-    bubbleTimer = setTimeout(hideBubble, dur);
-  }
-  function hideBubble() { bubble.classList.remove('show'); }
-
-  /* ---------- 동작 ---------- */
-  function act(a) {
-    if (!S || S.closed) return;
-    if (a === 'bag') doBag();
-    else if (a === 'cushion') doCushion();
-    else if (a === 'pack') doPack();
-    else if (a === 'cold') doCold();
-    else if (a === 'close') doClose();
-  }
-
-  function doBag() {
-    var q = S.m.qty;
-    if (S.bagged >= q) { showBubble('이미 모두 봉투에 포장했어요.'); return; }
-    var items = $$('.item');
-    var from = S.bagged;
-    S.bagged = q;
-    for (var i = from; i < q; i++) {
-      (function (idx, delay) {
-        setTimeout(function () {
-          var it = items[idx];
-          if (!it) return;
-          it.classList.add('bagged');
-          sfxBag();
-          if (idx === q - 1) {
-            renderMission(); updateTools();
-            showBubble('OPP 봉투로 하나씩 포장했어요. 습기와 흔들림을 막아줘요.', 'good');
-          }
-        }, delay);
-      })(i, (i - from) * 130);
-    }
-    if (from >= q) { renderMission(); updateTools(); }
-  }
-
-  function doCushion() {
-    if (S.cushion) { showBubble('완충재는 이미 넣었어요.'); return; }
-    S.cushion = true;
-    scene.querySelector('.cushion').classList.add('on');
-    sfxCushion();
-    renderMission(); updateTools();
-    showBubble('바닥에 에어캡을 깔았어요. 빈 공간을 채워 흔들림을 줄여요.', 'good');
-  }
-
-  function doPack() {
-    var q = S.m.qty;
-    if (S.inBox >= q) { showBubble('모두 담았어요. 이제 박스를 닫아 볼까요?'); return; }
-    var it = $$('.item')[S.inBox];
-    if (!it) return;
-    var sl = S.m.slots[S.inBox];
-    it.style.transform = 'translate(' + sl[0] + 'px,' + sl[1] + 'px) rotate(' + (S.inBox % 2 === 0 ? '-3deg' : '3deg') + ')';
-    S.inBox++;
-    sfxPack();
-    puffAt(S.m.slots[S.inBox - 1]);
-    renderMission(); updateTools();
-    if (S.inBox >= q) {
-      scene.querySelector('.tray-empty').classList.add('on');
-      showBubble(q + '개 모두 담았어요! 이제 박스를 닫아 볼까요?', 'good');
-    } else {
-      showBubble((S.inBox) + '개 담았어요. ' + (q - S.inBox) + '개 남았어요.');
-    }
-  }
-
-  function doCold() {
-    var m = S.m;
-    if (m.temp !== 'cold') {
-      sfxWarn();
-      shakeBox();
-      shakeTool('cold');
-      showBubble('실온 구움과자에 아이스팩을 넣으면 결로로 눅눅해질 수 있어요!', 'warn');
-      return;
-    }
-    S.cold = !S.cold;
-    scene.querySelector('.coldbag').classList.toggle('on', S.cold);
-    scene.querySelector('.cold-tag').classList.toggle('on', S.cold);
-    scene.querySelector('.icepack').classList.toggle('on', S.cold);
-    if (S.cold) {
-      sfxCold();
-      showBubble('보냉백을 세우고 아이스팩을 넣었어요. 온도를 지켜줘요.', 'good');
-    } else {
-      showBubble('보냉팩과 아이스팩을 뺐어요.');
-    }
-    renderMission(); updateTools();
-  }
-
-  function doClose() {
-    var m = S.m, q = m.qty;
-    if (S.inBox < q) {
-      shakeBox(); shakeTool('pack'); sfxWarn();
-      showBubble('아직 ' + (q - S.inBox) + '개가 남았어요. 박스에 모두 담아 주세요.', 'warn');
-      return;
-    }
-    if (S.bagged < q) {
-      shakeTool('bag'); sfxWarn();
-      showBubble('개별 포장을 먼저 해 주세요. 봉투 없이 보내면 서로 부딪혀요.', 'warn');
-      return;
-    }
-    if (!S.cushion) {
-      shakeTool('cushion'); sfxWarn();
-      showBubble('완충재가 없어요. 빈 공간을 채우지 않으면 부서질 수 있어요!', 'warn');
-      return;
-    }
-    if (m.temp === 'cold' && !S.cold) {
-      shakeTool('cold'); sfxWarn();
-      showBubble('냉장·냉동 제품은 보냉백+아이스팩이 꼭 필요해요!', 'warn');
-      return;
-    }
-    closeBox();
-  }
-
-  function closeBox() {
-    S.closed = true;
-    busy = true;
-    hideBubble();
-    sfxClose();
-    scene.classList.add('scene-close');
-    updateTools();
-    $$('.tool').forEach(function (b) { b.disabled = true; });
-    hint.innerHTML = '테이프로 밀봉하고 송장을 붙이는 중…';
-    var wait = REDUCED ? 700 : 2000;
-    setTimeout(function () {
-      confettiBurst();
-      openDone();
-    }, wait);
-  }
-
-  /* ---------- 작은 효과 ---------- */
-  function puffAt(pt) {
-    var c = document.createElementNS(NS, 'circle');
-    c.setAttribute('cx', pt[0]); c.setAttribute('cy', pt[1]);
-    c.setAttribute('r', 16); c.setAttribute('fill', '#FFF1D4');
-    c.setAttribute('opacity', '.5');
-    c.style.transformBox = 'fill-box';
-    c.style.transformOrigin = '50% 50%';
-    c.style.animation = 'puff .6s ease-out forwards';
-    puffs.appendChild(c);
-    setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, 700);
-  }
-  function shakeBox() {
-    scene.classList.remove('box-shake');
-    void scene.offsetWidth;
-    scene.classList.add('box-shake');
-    setTimeout(function () { scene.classList.remove('box-shake'); }, 460);
-  }
-  function shakeTool(a) {
-    var b = tools.querySelector('[data-act="' + a + '"]');
-    if (!b) return;
-    b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
-    setTimeout(function () { b.classList.remove('shake'); }, 460);
-  }
-
-  /* ---------- 완료 ---------- */
-  function openDone() {
-    var m = S.m;
-    var rows = [
-      ['미션', m.name],
-      ['개별 포장', 'OPP 봉투 ' + m.qty + '개'],
-      ['완충재', '에어캡 · 종이'],
-      ['온도 관리', m.temp === 'cold' ? '보냉백 + 아이스팩' : '실온 · 아이스팩 없음'],
-      ['마감', '테이프 · 송장 · 취급주의']
-    ];
-    $('#sumList').innerHTML = rows.map(function (r) {
-      return '<li><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></span><b>' + r[0] + '</b><span>' + r[1] + '</span></li>';
-    }).join('');
-    $('#doneLesson').innerHTML = m.lesson;
-    $('#doneSub').textContent = m.temp === 'cold'
-      ? '온도를 지키고 흔들림 없이 마감했어요.'
-      : '흔들림 없이 안전하게 보낼 준비가 됐어요.';
-    modal.hidden = false;
-    document.body.style.overflow = 'hidden';
-    requestAnimationFrame(function () {
-      modal.classList.add('open');
-      setTimeout(function () { $('#againBtn').focus({ preventScroll: true }); }, 320);
+  /* ---------------- 흐름 ---------------- */
+  function showStart(){
+    setPill("준비");
+    hideChip(); hideBadge();
+    showCard({
+      cls: "c-start",
+      eyebrow: "쿠키 세트 포장 실습",
+      q: "쿠키 세트,<br>어떻게 포장할까요?",
+      sub: "5단계로 직접 골라 포장하고<br>고객이 여는 순간까지 확인해요.",
+      primary: "쿠키 세트 포장하기",
+      ic: "cookie",
+      note: "정답은 없어요 · 어떤 조합도 괜찮아요"
     });
   }
-  function closeDone() {
-    modal.classList.remove('open');
-    document.body.style.overflow = '';
-    setTimeout(function () { modal.hidden = true; }, 380);
+
+  function goStep(n){
+    ST.step = n;
+    setPill(n + " / 5");
+    var c = STEPS[n];
+    showCard({ eyebrow: c.tag, q: c.q, sub: c.sub, opts: c.opts });
   }
 
-  /* ---------- 컨페티 ---------- */
-  var cv = $('#confetti'), ctx = cv.getContext('2d');
-  var parts = [], raf = 0;
-  function sizeCv() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
-    cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  function bump(el){
+    el.classList.remove("bump");
+    void el.getBoundingClientRect();
+    el.classList.add("bump");
   }
-  sizeCv();
-  window.addEventListener('resize', sizeCv);
-  var COLORS = ['#C79457', '#E4BE79', '#BE603C', '#F6E3BE', '#A9532F', '#FFF6E2', '#8FA97B'];
-  function confettiBurst() {
-    if (REDUCED) return;
-    var box = scene.getBoundingClientRect();
-    var cx = box.left + box.width / 2, cy = box.top + box.height * 0.42;
-    for (var i = 0; i < 110; i++) {
-      var a = -Math.PI / 2 + (Math.random() - 0.5) * 2.4;
-      var sp = 3 + Math.random() * 7;
-      parts.push({
-        x: cx + (Math.random() - 0.5) * 24, y: cy + (Math.random() - 0.5) * 16,
-        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1.4,
-        w: 4 + Math.random() * 6, h: 6 + Math.random() * 8,
-        rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.3,
-        col: COLORS[(Math.random() * COLORS.length) | 0],
-        life: 1, dec: 0.008 + Math.random() * 0.006, round: Math.random() < 0.2
-      });
+
+  function closeLid(){
+    boxG.classList.add("flap1");
+    return wait(300).then(function(){
+      boxG.classList.add("flap2");
+      return wait(560);
+    });
+  }
+  function openLid(){
+    boxG.classList.remove("flap2");
+    return wait(320).then(function(){
+      boxG.classList.remove("flap1");
+      return wait(540);
+    });
+  }
+
+  async function doBox(v){
+    ST.box = v;
+    boxG.setAttribute("data-box", v);
+    bump(boxG);
+    SFX.pop();
+    await wait(640);
+    goStep(2);
+  }
+
+  async function doPad(v){
+    ST.pad = (v === "pad");
+    if(ST.pad){ padG.classList.add("on"); SFX.crinkle(); }
+    else { SFX.drop(); }
+    await wait(700);
+    goStep(3);
+  }
+
+  async function doWrap(v){
+    ST.wrap = (v === "skip") ? null : v;
+    cookieG.classList.add("on");
+    SFX.drop();
+    await wait(520);
+    if(ST.wrap === "air"){ wrapAir.classList.add("on"); SFX.crinkle(); }
+    if(ST.wrap === "paper"){ wrapPaper.classList.add("on"); SFX.crinkle(); }
+    await wait(780);
+    goStep(4);
+  }
+
+  async function doIce(v){
+    ST.ice = (v === "ice");
+    if(ST.ice){ icePack.classList.add("on"); SFX.drop(); }
+    await wait(800);
+    await enterStep5();
+  }
+
+  async function enterStep5(){
+    ST.step = 5;
+    setPill("5 / 5");
+    showChip("박스 뚜껑을 덮고 있어요");
+    SFX.crinkle();
+    await closeLid();
+    await wait(240);
+    hideChip();
+    var c = STEPS[5];
+    showCard({ eyebrow: c.tag, q: c.q, sub: c.sub, opts: c.opts });
+  }
+
+  async function doTape(v){
+    ST.tape = v;
+    showChip("테이프를 붙이고 있어요");
+    SFX.rip();
+    tapeVtop.classList.add("on");
+    await wait(340);
+    tapeVfront.classList.add("on");
+    await wait(440);
+    if(v === "cross"){
+      tapeH.classList.add("on");
+      SFX.rip();
+      await wait(520);
     }
-    if (!raf) raf = requestAnimationFrame(tick);
+    await wait(180);
+    hideChip();
+    finishPacking();
   }
-  function tick() {
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
-    var alive = 0;
-    for (var i = 0; i < parts.length; i++) {
-      var p = parts[i];
-      if (p.life <= 0) continue;
-      alive++;
-      p.vy += 0.15; p.vx *= 0.994; p.vy *= 0.994; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= p.dec;
-      ctx.save();
-      ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
-      ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.col;
-      if (p.round) { ctx.beginPath(); ctx.arc(0, 0, p.w / 2, 0, 6.283); ctx.fill(); }
-      else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-      ctx.restore();
+
+  function finishPacking(){
+    ST.step = 6;
+    setPill("완료");
+    SFX.chime();
+    sparkles.classList.add("on");
+    showBadge();
+    showCard({
+      eyebrow: "포장 완료",
+      q: "포장이 끝났어요!",
+      sub: "고객이 열어보는 순간까지<br>거꾸로 확인해 볼까요?",
+      primary: "고객이 직접 열어볼게요",
+      ic: "arrow",
+      secondary: "다시 포장해보기"
+    });
+  }
+
+  async function unbox(){
+    hideCard(); hideBadge(); sparkles.classList.remove("on");
+    await wait(250);
+    SFX.tap();
+
+    showChip("고객이 테이프를 뜯고 있어요");
+    boxG.classList.add("tearing");
+    SFX.rip();
+    await wait(760);
+
+    showChip("박스 뚜껑을 열어요");
+    await openLid();
+    await wait(220);
+
+    if(ST.ice){
+      showChip("아이스팩을 들어 올려요");
+      icePack.classList.add("lift");
+      SFX.crinkle();
+      await wait(950);
     }
-    if (alive > 0) raf = requestAnimationFrame(tick);
-    else { ctx.clearRect(0, 0, innerWidth, innerHeight); raf = 0; }
+
+    showChip("쿠키 세트가 모습을 드러내요");
+    scene.classList.add("zoom");
+    revealGlow.classList.add("on");
+    SFX.chime();
+    await wait(1200);
+
+    hideChip();
+    showSummary();
   }
 
-  /* ---------- 이벤트 ---------- */
-  tools.addEventListener('click', function (e) {
-    var b = e.target.closest('.tool');
-    if (!b || b.disabled) return;
-    act(b.dataset.act);
-  });
-  $('#missionRow').addEventListener('click', function (e) {
-    var b = e.target.closest('.mission');
-    if (!b) return;
-    ac(); tone(620, 0.08, 'sine', 0.035);
-    startMission(b.dataset.m);
-  });
-  $('#resetBtn').addEventListener('click', function () {
-    startMission(S ? S.key : 'A');
-    closeDone();
-    window.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' });
-  });
-  $('#againBtn').addEventListener('click', function () {
-    closeDone();
-    setTimeout(function () { startMission(S.key); }, 220);
-    window.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' });
-  });
-  $('#closeBtn').addEventListener('click', closeDone);
-  $('#modalBg').addEventListener('click', closeDone);
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !modal.hidden) closeDone();
+  function showSummary(){
+    ST.step = 7;
+    setPill("완료");
+    showCard({
+      eyebrow: "고객이 열어본 결과",
+      q: "이렇게 포장되어 있었어요",
+      chips: [
+        { k: "박스", v: ST.box === "ice" ? "아이스박스" : "종이박스" },
+        { k: "바닥", v: ST.pad ? "완충재 깔음" : "깔지 않음" },
+        { k: "쿠키", v: ST.wrap === "air" ? "에어캡 감쌈" : ST.wrap === "paper" ? "종이로 감쌈" : "그대로 담음" },
+        { k: "아이스팩", v: ST.ice ? "넣음" : "넣지 않음" },
+        { k: "테이프", v: ST.tape === "cross" ? "십자(+)로 붙임" : "일자로 붙임", w: true }
+      ],
+      primary: "다시 포장해보기",
+      note: "정답은 없어요. 내 방식대로 포장하면 됩니다."
+    });
+  }
+
+  async function choose(v){
+    if(ST.busy) return;
+    var n = ST.step;
+    ST.busy = true;
+    SFX.tap();
+    hideCard();
+    await wait(230);
+    if(n === 1) await doBox(v);
+    else if(n === 2) await doPad(v);
+    else if(n === 3) await doWrap(v);
+    else if(n === 4) await doIce(v);
+    else if(n === 5){ await doTape(v); }
+    ST.busy = false;
+  }
+
+  function resetAll(){
+    if(ST.busy) return;
+    ST = newState();
+    hideChip(); hideBadge();
+    sparkles.classList.remove("on");
+    boxG.classList.remove("flap1", "flap2", "tearing");
+    boxG.setAttribute("data-box", "none");
+    padG.classList.remove("on");
+    cookieG.classList.remove("on");
+    wrapAir.classList.remove("on");
+    wrapPaper.classList.remove("on");
+    icePack.classList.remove("on", "lift");
+    tapeVtop.classList.remove("on");
+    tapeVfront.classList.remove("on");
+    tapeH.classList.remove("on");
+    scene.classList.remove("zoom");
+    revealGlow.classList.remove("on");
+    hideCard();
+    setTimeout(showStart, 220);
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+  cardEl.addEventListener("click", function(e){
+    var t = e.target.closest ? e.target.closest("[data-v],[data-primary],[data-secondary]") : null;
+    if(!t) return;
+    if(t.hasAttribute("data-v")){
+      choose(t.getAttribute("data-v"));
+    } else if(t.hasAttribute("data-primary")){
+      if(ST.step === 0){ startPacking(); }
+      else if(ST.step === 6){ ST.busy = true; unbox().then(function(){ ST.busy = false; }); }
+      else if(ST.step === 7){ resetAll(); }
+    } else if(t.hasAttribute("data-secondary")){
+      resetAll();
+    }
   });
 
-  /* ---------- 시작 ---------- */
-  startMission('A');
+  async function startPacking(){
+    if(ST.busy) return;
+    ST.busy = true;
+    SFX.tap();
+    hideCard();
+    await wait(240);
+    SFX.pop();
+    bump(boxG);
+    await wait(560);
+    ST.busy = false;
+    goStep(1);
+  }
+
+  var soundBtn = $("soundBtn");
+  soundBtn.addEventListener("click", function(){
+    var next = !SFX.isOn();
+    SFX.set(next);
+    soundBtn.setAttribute("aria-pressed", next ? "true" : "false");
+    soundBtn.setAttribute("aria-label", next ? "소리 끄기" : "소리 켜기");
+    soundBtn.innerHTML = next
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a9 9 0 0 1 0 12"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9.5 21 14.5M21 9.5 16 14.5"/></svg>';
+    if(next) SFX.tap();
+  });
+
+  $("resetBtn").addEventListener("click", function(){ resetAll(); });
+
+  /* ---------------- 시작 ---------------- */
+  ST = newState();
+  showStart();
 })();
 </script>
 </body>
