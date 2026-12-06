@@ -1221,6 +1221,8 @@ svg{display:block}
     sparkles.classList.add("on");
     showBadge();
     setShareEnabled(true);
+    /* 아이폰에서 탭 즉시 공유 시트가 뜨도록 결과 카드를 미리 만들어 둔다 */
+    cardFile().catch(function(){});
     showCard({
       eyebrow: "포장 완료",
       q: "포장이 끝났어요!",
