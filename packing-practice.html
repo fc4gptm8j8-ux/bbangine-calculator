@@ -1167,6 +1167,7 @@ footer .f-brand{font-family:var(--serif);font-size:11.5px;font-weight:700;color:
   function closeBox() {
     S.closed = true;
     busy = true;
+    hideBubble();
     sfxClose();
     scene.classList.add('scene-close');
     updateTools();
