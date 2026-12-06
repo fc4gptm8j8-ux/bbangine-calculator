@@ -506,6 +506,197 @@
     .sticker-layout .sticker-preview-col{position:static;order:-1;width:100%}
   }
 
+  /* ---------- 원가 계산 (재료 단가 · 제품 원가) ---------- */
+  .seg{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;min-width:0}
+  .seg::-webkit-scrollbar{display:none}
+  .seg button{
+    flex:0 0 auto;border:1.5px solid var(--line);background:#fff;color:#7A5B45;
+    font-size:12.5px;font-weight:700;border-radius:999px;padding:7px 13px;cursor:pointer;white-space:nowrap;
+  }
+  .seg button[aria-pressed="true"]{background:var(--brown-2);color:#FFF7EC;border-color:var(--brown-2)}
+  .seg button .c{font-size:10.5px;opacity:.72;margin-left:4px;font-weight:800}
+  .cost-toolbar{display:flex;flex-direction:column;gap:9px;padding:12px 13px;margin-bottom:10px}
+  .cost-subnav{background:#F1E3CE;border:1px solid #E6D3B9;border-radius:999px;padding:4px;margin:0 0 14px}
+  .cost-subnav button{flex:1;border:0;background:transparent;border-radius:999px;padding:9px 8px;font-size:13px}
+  .cost-subnav button[aria-pressed="true"]{background:#fff;color:var(--brown-2);box-shadow:0 2px 6px rgba(107,74,51,.15)}
+  .search{
+    display:flex;align-items:center;gap:7px;border:1.5px solid var(--line);
+    background:#FFFBF4;border-radius:11px;padding:8px 11px;min-width:0;
+  }
+  .search input{border:0;background:transparent;font:inherit;color:var(--ink);width:100%;min-width:0;outline:none;font-size:16px}
+  .search svg{flex:0 0 auto;opacity:.45}
+  .search:focus-within{border-color:var(--caramel);box-shadow:0 0 0 3px rgba(198,124,62,.12);background:#fff}
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+  .strip div{background:#fff;border:1px solid var(--line);border-radius:13px;padding:9px 11px;box-shadow:var(--shadow);min-width:0}
+  .strip .k{font-size:10.5px;color:var(--muted);display:block;margin-bottom:2px;font-weight:600}
+  .strip .v{font-size:16px;font-weight:800;letter-spacing:-.4px;color:var(--brown-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .strip .v small{font-size:10.5px;font-weight:700;color:var(--muted);margin-left:2px}
+
+  .recipe-ing-box{padding:15px 16px 15px;margin-bottom:14px}
+  .rib-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:11px}
+  .rib-title{font-size:14.5px;font-weight:800;color:var(--brown-2);letter-spacing:-.01em}
+  .rib-sub{font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:3px}
+  .ing-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .ing-chip{
+    display:inline-flex;align-items:center;gap:6px;border:1.5px dashed #DCC7AA;background:#FFFBF4;
+    border-radius:999px;padding:5px 7px 5px 11px;font-size:12px;font-weight:700;color:#7A5B45;max-width:100%;
+  }
+  .ing-chip .u{font-size:10.5px;color:var(--muted);font-weight:800}
+  .ing-chip button{
+    border:0;background:#F3E3CB;color:var(--brown);font-size:11px;font-weight:800;
+    border-radius:999px;padding:3px 8px;cursor:pointer;
+  }
+  .ing-chip button:hover{background:#EAD5B6}
+  .ing-chip.done{border-style:solid;border-color:#D9E6C7;background:#F4F9ED;color:#4F6339}
+  .ing-chip.done .u{color:#65755A}
+
+  .cost-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+  .cost-card{padding:13px 14px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+  .cost-card:focus-within{border-color:#DFC3A1;box-shadow:0 4px 18px rgba(198,124,62,.12)}
+  .cc-head{display:flex;align-items:center;gap:7px;min-width:0}
+  .cc-head h3{font-size:15px;font-weight:800;color:var(--brown-2);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .kind-chip{flex:0 0 auto;font-size:9.5px;font-weight:800;padding:2.5px 7px;border-radius:999px;border:1px solid transparent}
+  .k-재료{background:#F4EDDF;color:#8A6435;border-color:#E9DAC0}
+  .k-포장재{background:#EAF0F3;color:#4F6B7A;border-color:#D3E1E7}
+  .k-부자재{background:#F1ECF6;color:#6B5A85;border-color:#E0D6EC}
+  .icon-mini{
+    width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--muted);
+    font-size:12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  }
+  .icon-mini:hover{background:#FBF1E2;color:var(--brown)}
+  .icon-mini.del{color:var(--rose);border-color:#F0D8D1}
+  .icon-mini.del:hover{background:#FDF1EE}
+  .cc-sub{font-size:11.5px;color:var(--muted);line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cc-nums{display:flex;align-items:flex-end;gap:10px;border-top:1px dashed #F0E3D1;padding-top:8px;flex-wrap:wrap}
+  .cc-nums .cell{min-width:0}
+  .cc-nums .k{display:block;font-size:9.5px;color:var(--muted);font-weight:700}
+  .cc-nums .v{display:block;font-size:12px;font-weight:700;color:#5C4636;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .cc-nums .up{margin-left:auto;text-align:right}
+  .cc-nums .up .v{font-size:15.5px;font-weight:800;letter-spacing:-.4px;color:var(--caramel-2)}
+  .cc-nums .up .v small{font-size:10px;font-weight:700;color:var(--muted);margin-left:1px}
+  .cc-nums .up .v.none{font-size:12px;color:var(--muted);font-weight:700}
+
+  .add-row{
+    display:block;width:100%;margin-top:12px;border:1.5px dashed #DCC7AA;background:rgba(255,255,255,.55);
+    color:#8A6A4C;font:inherit;font-size:13px;font-weight:800;border-radius:14px;padding:12px;cursor:pointer;
+    transition:background .16s,border-color .16s;
+  }
+  .add-row:hover{background:#FFF7EA;border-color:var(--caramel);color:var(--caramel-2)}
+  .add-row.small{margin-top:9px;padding:9px;font-size:12px}
+
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;min-width:0}
+  .chips::-webkit-scrollbar{display:none}
+  .chips button{
+    flex:0 0 auto;border:1.5px solid var(--line);background:#fff;color:#7A5B45;
+    font:inherit;font-size:12.5px;font-weight:700;padding:8px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  }
+  .chips button[aria-pressed="true"]{background:var(--brown-2);color:#FFF7EC;border-color:var(--brown-2)}
+  .chips button .m{font-size:10.5px;font-weight:800;opacity:.8;margin-left:4px}
+
+  .cost-prod-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+  .cost-fields{padding:15px 16px 16px}
+  .cost-fields .field{margin-bottom:0}
+  .cost-fields .panel-help{margin-top:9px}
+  table.cost-table{width:100%;border-collapse:collapse;font-size:12.5px}
+  table.cost-table th,table.cost-table td{padding:7px 2px;border-bottom:1px dotted #F1E5D4;text-align:left;vertical-align:middle}
+  table.cost-table tr:last-child th,table.cost-table tr:last-child td{border-bottom:0}
+  table.cost-table th{font-weight:600;color:#5C4636}
+  table.cost-table th.num,table.cost-table td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  table.cost-table td{color:#4F3A2B;font-weight:700}
+  table.cost-table td.name{text-align:left;color:#5C4636;font-weight:600;white-space:normal}
+  table.cost-table .muted{color:var(--muted);font-weight:600}
+  table.cost-table .warn{color:var(--rose);font-weight:700}
+  .crow-list{display:flex;flex-direction:column}
+  .crow{display:grid;grid-template-columns:minmax(0,1fr) 132px 80px 30px;gap:6px;align-items:center;padding:7px 0;border-bottom:1px dotted #F0E4D3}
+  .crow:last-child{border-bottom:0}
+  .crow .c-qty{display:flex;align-items:center;gap:5px;min-width:0}
+  .crow .c-qty input{flex:1 1 auto;width:auto;min-width:0}
+  .crow .c-qty .u{flex:0 0 auto}
+  .crow select,.crow input{
+    width:100%;min-width:0;padding:8px 8px;border:1.5px solid var(--line);border-radius:9px;
+    background:#FFFBF4;font-size:15px;color:var(--ink);outline:none;
+  }
+  .crow input{text-align:right;-moz-appearance:textfield;appearance:textfield}
+  .crow input::-webkit-outer-spin-button,.crow input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .crow select:focus,.crow input:focus{border-color:var(--caramel);background:#fff;box-shadow:0 0 0 3px rgba(198,124,62,.12)}
+  .crow .u{font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap;text-align:left}
+
+  .totals{padding:16px 16px 15px;position:relative;overflow:hidden}
+  .totals::before{content:"";position:absolute;inset:6px;border:1px solid #F2E7D6;border-radius:13px;pointer-events:none}
+  .totals-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;position:relative}
+  .totals-head h3{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.06em}
+  .totals-head .unit-tag{font-size:10.5px;font-weight:800;color:#8A6435;background:#F6ECDC;border:1px solid #EBD9BD;border-radius:999px;padding:2px 8px}
+  .rate{display:flex;align-items:flex-end;gap:6px;margin:8px 0 2px;position:relative}
+  .rate .num{font-size:42px;line-height:1;font-weight:800;letter-spacing:-2px;color:var(--sage);font-variant-numeric:tabular-nums}
+  .rate .num.none{font-size:24px;color:var(--muted);letter-spacing:-1px}
+  .rate .num.minus{color:var(--rose)}
+  .rate .unit{font-size:13px;font-weight:800;color:var(--muted);padding-bottom:4px}
+  .rate-cap{font-size:11.5px;color:var(--muted);margin-bottom:12px;position:relative}
+  .rate-cap b{color:#5C4636}
+  .bars{border-top:1px solid #F1E5D4;padding-top:9px;display:flex;flex-direction:column;gap:6px;position:relative}
+  .bar{display:flex;align-items:baseline;gap:8px;font-size:12.5px}
+  .bar .k{color:#7B6553;min-width:70px;font-weight:600}
+  .bar .v{margin-left:auto;font-weight:700;font-size:13px;white-space:nowrap;color:#4F3A2B;font-variant-numeric:tabular-nums}
+  .bar .v.big{font-size:15px;font-weight:800}
+  .bar .v.sage{color:#5C6B4C}
+  .bar .v.berry{color:var(--rose)}
+  .bar.line{border-top:1px dashed #EEDFCB;padding-top:7px;margin-top:2px}
+  .gauge{height:9px;border-radius:99px;background:#F4EBDD;margin-top:12px;overflow:hidden;display:flex;position:relative}
+  .gauge i{display:block;height:100%}
+  .gauge .g-mat{background:var(--caramel)}
+  .gauge .g-pack{background:#9DB3C0}
+  .gauge .g-ship{background:#A8B99A}
+  .gauge .g-fee{background:#D6BF9E}
+  .legend{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:7px;font-size:10px;color:var(--muted);font-weight:700;position:relative}
+  .legend span{display:inline-flex;align-items:center;gap:4px}
+  .legend i{width:7px;height:7px;border-radius:2px;display:inline-block}
+  .per-item{
+    margin-top:11px;padding:9px 11px;border-radius:11px;background:#FFFBF3;border:1px solid #F3E7D5;
+    font-size:11.5px;color:#6B5544;line-height:1.55;position:relative;
+  }
+  .per-item b{color:var(--caramel-2);font-weight:800}
+  .warn-list{margin:10px 0 0;padding:0;list-style:none;font-size:10.8px;color:#A5502F;display:flex;flex-direction:column;gap:4px;position:relative;line-height:1.45}
+  .warn-list li::before{content:"· ";font-weight:900}
+  .empty-inline{padding:18px 6px;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+  /* 모바일 하단 마진 요약 */
+  .msum{display:none}
+  .msum .ms-left{display:flex;align-items:baseline;gap:6px;flex:0 0 auto}
+  .msum .ms-k{font-size:10.5px;font-weight:800;color:var(--muted)}
+  .msum .ms-v{font-size:20px;font-weight:800;letter-spacing:-.8px;color:#5C6B4C;font-variant-numeric:tabular-nums}
+  .msum .ms-v.none{font-size:15px;color:var(--muted);letter-spacing:0}
+  .msum .ms-v.minus{color:var(--rose)}
+  .msum .ms-right{display:flex;flex-direction:column;gap:1px;margin-left:auto;text-align:right}
+  .msum .ms-right span{font-size:10.5px;color:var(--muted);font-weight:700;line-height:1.35}
+  .msum .ms-right b{color:#4F3A2B;font-weight:800;font-size:11.5px}
+
+  @media (min-width:760px){
+    .cost-prod-grid{grid-template-columns:minmax(0,1.28fr) minmax(290px,.82fr);align-items:start}
+    .totals-col{position:sticky;top:88px}
+  }
+  @media (max-width:640px){
+    .strip{grid-template-columns:1fr 1fr 1fr;gap:6px}
+    .strip .v{font-size:14px}
+    .cost-grid{grid-template-columns:1fr}
+    .rate .num{font-size:38px}
+    .crow{grid-template-columns:minmax(0,1fr) 30px;grid-template-areas:"sel del" "qty qty";gap:6px;padding:9px 0}
+    .crow .c-sel{grid-area:sel}
+    .crow .c-del{grid-area:del}
+    .crow .c-qty{grid-area:qty;display:flex;align-items:center;gap:6px}
+    .crow .c-qty input{flex:0 0 auto;width:112px}
+    .msum{
+      display:flex;align-items:center;gap:10px;
+      position:fixed;left:0;right:0;bottom:0;z-index:45;
+      padding:9px 14px calc(9px + env(safe-area-inset-bottom));
+      background:rgba(255,251,244,.97);border-top:1px solid var(--line);
+      box-shadow:0 -6px 18px rgba(107,74,51,.08);
+      backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    }
+    .msum[hidden]{display:none}
+    body.cost-msum-open{padding-bottom:66px}
+    body.cost-msum-open .toast{bottom:78px}
+  }
+
   /* ---------- print ---------- */
   @media print{
     @page{margin:12mm 10mm}
@@ -532,7 +723,7 @@
     body.print-sticker .label-title{border-bottom:2px solid #000 !important}
     #view-calc .section-head{display:none !important}
     .topbar,.settings-card,.hint-card,.privacy-card,.foot-note,.manage-view,.manage-toolbar,.manage-note,.manage-guide,.manage-list,
-    #view-manage,.toast,.empty-state .btn{display:none !important}
+    #view-manage,#view-cost,.msum,.toast,.empty-state .btn{display:none !important}
     main{padding:0;max-width:none}
     #orderList{display:none !important}
     .output{border:0;box-shadow:none;background:#fff;padding:0;margin:0}
@@ -569,6 +760,7 @@
         <button type="button" class="tab active" data-view="calc">주문 계산</button>
         <button type="button" class="tab" data-view="manage">레시피 관리</button>
         <button type="button" class="tab" data-view="sticker">스티커</button>
+        <button type="button" class="tab" data-view="cost">원가 계산</button>
       </nav>
     </div>
   </div>
@@ -612,6 +804,7 @@
     <p class="hint-card">
       <strong>계산 방식</strong> · 총 생산 수량 = 주문 수량 + 안전재고. 재료량은 제품의 <strong>기준 수량</strong> 대비 자동으로 늘어납니다.<br>
       안전재고가 필요 없으면 카드에서 체크를 풀면 돼요. 레시피는 <strong>레시피 관리</strong>에서 언제든 고치거나 지울 수 있습니다.
+      여기에 적은 레시피 하나로 <strong>스티커</strong>와 <strong>원가 계산</strong>도 그대로 이어집니다.
     </p>
 
     <section id="output" aria-live="polite"></section>
@@ -619,7 +812,7 @@
     <p class="foot-note">
       이 파일 하나만 있으면 인터넷 없이도 열립니다. 아이폰은 사파리에서 열고 <strong>홈 화면에 추가</strong>, PC는 즐겨찾기에 두면 편해요.
       레시피와 주문 수량은 이 브라우저에 자동 저장되고, 기기를 바꿀 때는 레시피 관리의 <strong>JSON 내보내기</strong>로 옮길 수 있습니다.<br>
-      주문 계산이 끝나면 <strong>스티커</strong> 탭에서 그 제품의 식품표기 라벨을 바로 뽑을 수 있어요.
+      주문 계산이 끝나면 <strong>스티커</strong> 탭에서 그 제품의 식품표기 라벨을 바로 뽑고, <strong>원가 계산</strong> 탭에서 개당 마진율까지 확인할 수 있어요.
     </p>
   </section>
 
@@ -762,6 +955,75 @@
 
     <p class="foot-note">표시 내용은 실제 사용한 재료와 원산지, 식품등의 표시기준을 확인한 뒤 사용해 주세요. 알레르기 정보는 놓치면 안 되니 스티커를 붙이기 전에 한 번 더 확인해 주세요.</p>
   </section>
+
+  <!-- ===== 원가 계산 ===== -->
+  <section id="view-cost" hidden>
+    <div class="section-head">
+      <div>
+        <p class="kicker">원가 · 마진</p>
+        <h2>레시피 한 번이면 원가까지</h2>
+      </div>
+      <p class="section-sub">레시피 관리에 적어 둔 배합과 기준 수량을 그대로 불러와 재료비·마진율을 계산합니다.</p>
+    </div>
+
+    <div class="privacy-card" role="note">
+      <span class="pc-icon" aria-hidden="true">🔒</span>
+      <div>
+        <strong>안심하세요. 여기 레시피를 적어도 다른 사람에게 공유되지 않아요.</strong>
+        <p>재료 단가와 판매가는 이 기기 브라우저에만 저장되고, 다른 수강생 화면이나 외부 서버로 보내지 않아요.</p>
+      </div>
+    </div>
+
+    <div class="seg cost-subnav" id="costSubNav" role="group" aria-label="원가 계산 화면 전환">
+      <button type="button" data-cost-view="ing" aria-pressed="true">재료 단가</button>
+      <button type="button" data-cost-view="prod" aria-pressed="false">제품 원가</button>
+    </div>
+
+    <div id="costIngView">
+      <div class="card cost-toolbar">
+        <div class="seg" id="costKindFilter" role="group" aria-label="종류 필터"></div>
+        <label class="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+          <input id="costSearch" type="search" placeholder="재료 이름·구매처로 찾기" autocomplete="off" aria-label="재료 단가 검색">
+        </label>
+      </div>
+
+      <div class="strip" id="costStrip"></div>
+
+      <div class="card recipe-ing-box" id="recipeIngBox"></div>
+
+      <div class="cost-grid" id="costIngList"></div>
+
+      <button type="button" class="add-row" id="costAddItemBtn">＋ 재료·포장재 추가하기</button>
+
+      <div class="manage-guide" style="margin-top:14px" role="note">
+        <span class="mg-icon" aria-hidden="true">💡</span>
+        <div>
+          <strong>단가만 정확하면 원가는 절반은 끝난 거예요</strong>
+          <p>구매가 ÷ 구매 용량 = <b>단가</b>예요. 예를 들어 10,000원에 산 1kg 재료는 10,000 ÷ 1,000g = <b>10원/g</b>입니다.
+          실링봉투·스티커·택배박스·완충재도 종류를 <b>포장재·부자재</b>로 골라 넣어 두면 제품 원가에 자동으로 들어갑니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="costProdView" hidden>
+      <div class="chips" id="costProdChips" role="group" aria-label="제품 선택"></div>
+      <div class="cost-prod-grid" id="costProdBody"></div>
+    </div>
+
+    <div class="msum" id="costMsum" hidden>
+      <div class="ms-left"><span class="ms-k">마진율</span><span class="ms-v" id="costMsMargin">—</span></div>
+      <div class="ms-right">
+        <span>총원가 <b id="costMsCost">—</b></span>
+        <span>순이익 <b id="costMsProfit">—</b></span>
+      </div>
+    </div>
+
+    <p class="foot-note">
+      원가는 <strong>내가 넣은 구매가·사용량</strong>으로 계산한 참고값이에요. 실제 단가·완제품 무게·수수료율은 구매처와 정산 내역에서 한 번 더 확인해 주세요.
+      레시피와 단가는 이 브라우저에 자동 저장되고, <strong>JSON 내보내기</strong> 파일에 단가표도 함께 담깁니다.
+    </p>
+  </section>
 </main>
 
 <!-- ===== 제품 편집 모달 ===== -->
@@ -808,6 +1070,18 @@
         <button type="submit" class="btn primary">저장</button>
       </div>
     </form>
+  </div>
+</div>
+
+<!-- ===== 재료 단가 편집 모달 ===== -->
+<div class="modal-wrap" id="costEditor" hidden>
+  <div class="modal-backdrop" data-cost-close="1"></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="costEditorTitle">
+    <div class="modal-head">
+      <h2 id="costEditorTitle">재료 추가</h2>
+      <button type="button" class="icon-btn" data-cost-close="1" aria-label="닫기">✕</button>
+    </div>
+    <div id="costEditorBody"></div>
   </div>
 </div>
 
@@ -957,6 +1231,137 @@
     }).join(', ');
   }
 
+  /* ---------- 원가 계산 (수강생용 · 순서 없는 순수 함수) ----------
+     레시피 관리에 있는 제품의 배합·기준 수량을 그대로 받아서,
+     재료 단가표(구매가 ÷ 구매 용량)로 개당·세트당 원가와 마진율을 계산합니다. */
+  var COST_KINDS = ['재료', '포장재', '부자재'];
+  var COST_UNITS = ['g', 'ml', '개', '매'];
+
+  function costNameKey(name) {
+    return String(name == null ? '' : name).replace(/\s+/g, ' ').trim().toLowerCase();
+  }
+
+  function costUnitPrice(item) {
+    if (!item) return null;
+    var price = Number(item.price) || 0;
+    var qty = Number(item.packQty) || 0;
+    if (!(price > 0) || !(qty > 0)) return null;
+    return price / qty;
+  }
+
+  /* 레시피 재료는 이름과 단위로 단가표와 연결합니다(이름이 같고 단위도 같아야 함). */
+  function findCostItem(items, name, unit) {
+    var key = costNameKey(name);
+    if (!key) return null;
+    var list = items || [];
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i];
+      if (it && costNameKey(it.name) === key && it.unit === unit) return it;
+    }
+    return null;
+  }
+
+  function findCostItemById(items, id) {
+    if (!id) return null;
+    var list = items || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] && list[i].id === id) return list[i];
+    }
+    return null;
+  }
+
+  function calcCost(product, items) {
+    var p = product || {};
+    var cfg = p.cost || {};
+    var base = Number(p.baseYield) > 0 ? Number(p.baseYield) : 1;
+    var units = Math.floor(Number(cfg.unitsPerSale));
+    if (!(units >= 1)) units = 1;
+    var price = Math.max(0, Number(cfg.price) || 0);
+    var shipping = Math.max(0, Number(cfg.shipping) || 0);
+    var feePct = Math.min(100, Math.max(0, Number(cfg.feePct) || 0));
+    var feeFixed = Math.max(0, Number(cfg.feeFixed) || 0);
+
+    var rows = [];
+    var missing = [];
+    var noUnitPrice = [];
+    var noAmount = 0;
+    var matBatch = 0;
+    var seen = Object.create(null);
+
+    (p.ingredients || []).forEach(function (ing) {
+      var name = String(ing && ing.name != null ? ing.name : '').trim();
+      if (!name) return;
+      var unit = ing.unit;
+      var amount = Number(ing.amount) || 0;
+      var item = findCostItem(items, name, unit);
+      var up = costUnitPrice(item);
+      var cost = null;
+      var key = costNameKey(name) + '|' + unit;
+
+      if (!item) {
+        if (!seen[key]) { seen[key] = true; missing.push({ name: name, unit: unit }); }
+      } else if (up === null) {
+        if (!seen[key]) { seen[key] = true; noUnitPrice.push({ name: name, unit: unit }); }
+      } else if (amount > 0) {
+        cost = up * amount;
+        matBatch += cost;
+      } else {
+        noAmount++;
+      }
+
+      rows.push({ name: name, unit: unit, amount: amount, item: item, unitPrice: up, cost: cost });
+    });
+
+    var perItemMat = matBatch / base;
+    var saleMat = perItemMat * units;
+
+    var packRows = [];
+    var packTotal = 0;
+    var missingPack = 0;
+    (cfg.pack || []).forEach(function (r) {
+      if (!r || !r.itemId) return;
+      var item = findCostItemById(items, r.itemId);
+      if (!item) { missingPack++; return; }
+      var up = costUnitPrice(item);
+      var qty = Number(r.qty) || 0;
+      var cost = (up !== null && qty > 0) ? up * qty : null;
+      if (cost !== null) packTotal += cost;
+      packRows.push({ itemId: r.itemId, item: item, qty: qty, unitPrice: up, cost: cost });
+    });
+
+    var fee = price * (feePct / 100) + feeFixed;
+    var total = saleMat + packTotal + shipping + fee;
+    var hasPrice = price > 0;
+    var profit = hasPrice ? price - total : null;
+    var margin = hasPrice ? (profit / price) * 100 : null;
+    var costRate = hasPrice ? (total / price) * 100 : null;
+
+    return {
+      rows: rows,
+      packRows: packRows,
+      missing: missing,
+      noUnitPrice: noUnitPrice,
+      noAmount: noAmount,
+      missingPack: missingPack,
+      matBatch: matBatch,
+      perItemMat: perItemMat,
+      saleMat: saleMat,
+      pack: packTotal,
+      shipping: shipping,
+      fee: fee,
+      total: total,
+      price: price,
+      profit: profit,
+      margin: margin,
+      costRate: costRate,
+      hasPrice: hasPrice,
+      base: base,
+      units: units,
+      perItemTotal: total / units,
+      perItemProfit: hasPrice ? profit / units : null
+    };
+  }
+
   var RecipeMath = {
     round1: round1,
     productionQty: productionQty,
@@ -968,9 +1373,19 @@
     collectAllergens: collectAllergens,
     ingredientLabelText: ingredientLabelText
   };
+  var CostMath = {
+    COST_KINDS: COST_KINDS,
+    COST_UNITS: COST_UNITS,
+    costNameKey: costNameKey,
+    costUnitPrice: costUnitPrice,
+    findCostItem: findCostItem,
+    findCostItemById: findCostItemById,
+    calcCost: calcCost
+  };
   /* ======================= PURE LOGIC END ======================= */
 
   if (typeof window !== 'undefined') window.RecipeMath = RecipeMath;
+  if (typeof window !== 'undefined') window.BakeryCostMath = CostMath;
 
   var STORAGE_KEY = 'bakery_student_calc_v1';
 
@@ -1134,6 +1549,48 @@
     };
   }
 
+  /* 원가: 재료 단가표 한 줄 (재료·포장재·부자재 공통) */
+  function normalizeCostItem(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    var name = String(raw.name == null ? '' : raw.name).trim().slice(0, 40);
+    if (!name) return null;
+    var price = Math.max(0, Number(raw.price) || 0);
+    var packQty = Math.max(0, Number(raw.packQty) || 0);
+    return {
+      id: typeof raw.id === 'string' && raw.id ? raw.id : newId(),
+      name: name,
+      kind: COST_KINDS.indexOf(raw.kind) >= 0 ? raw.kind : '재료',
+      vendor: str(raw.vendor, '', 40),
+      price: price,
+      packQty: packQty,
+      unit: COST_UNITS.indexOf(raw.unit) >= 0 ? raw.unit : 'g',
+      note: str(raw.note, '', 80)
+    };
+  }
+
+  /* 원가: 제품별 판매 조건 (레시피의 기준 수량·배합은 제품 쪽 값을 그대로 씀) */
+  function normalizeCostConfig(raw) {
+    raw = raw && typeof raw === 'object' ? raw : {};
+    var units = Math.floor(Number(raw.unitsPerSale));
+    if (!(units >= 1)) units = 1;
+    var pack = [];
+    if (Array.isArray(raw.pack)) {
+      raw.pack.forEach(function (r) {
+        if (!r || typeof r !== 'object') return;
+        if (typeof r.itemId !== 'string' || !r.itemId) return;
+        pack.push({ itemId: r.itemId, qty: Math.max(0, Number(r.qty) || 0) });
+      });
+    }
+    return {
+      unitsPerSale: units,
+      price: Math.max(0, Number(raw.price) || 0),
+      shipping: Math.max(0, Number(raw.shipping) || 0),
+      feePct: Math.min(100, Math.max(0, Number(raw.feePct) || 0)),
+      feeFixed: Math.max(0, Number(raw.feeFixed) || 0),
+      pack: pack
+    };
+  }
+
   function normalizeProduct(raw) {
     if (!raw || typeof raw !== 'object') return null;
     var name = String(raw.name == null ? '' : raw.name).trim().slice(0, 40);
@@ -1169,7 +1626,8 @@
       safetyStock: safety,
       sample: raw.sample === true,
       ingredients: ingredients,
-      label: normalizeLabel(raw.label)
+      label: normalizeLabel(raw.label),
+      cost: normalizeCostConfig(raw.cost)
     };
   }
 
@@ -1188,10 +1646,26 @@
     });
     var def = raw.settings && Math.floor(Number(raw.settings.defaultSafety));
     if (!isFinite(def) || def < 0) def = 5;
+    var costItems = [];
+    if (Array.isArray(raw.costItems)) {
+      raw.costItems.forEach(function (x) {
+        var it = normalizeCostItem(x);
+        if (it) costItems.push(it);
+      });
+    }
+    /* 단가표에 없는 포장재 줄은 버립니다(지워진 단가를 계속 가리키지 않게). */
+    var itemIds = Object.create(null);
+    costItems.forEach(function (it) { itemIds[it.id] = true; });
+    products.forEach(function (p) {
+      if (p.cost && p.cost.pack) {
+        p.cost.pack = p.cost.pack.filter(function (r) { return r.itemId && itemIds[r.itemId]; });
+      }
+    });
     return {
       products: products,
       orders: orders,
       safetyOn: safetyOn,
+      costItems: costItems,
       settings: {
         defaultSafety: def,
         bakery: normalizeBakery(raw.settings && raw.settings.bakery)
@@ -1205,6 +1679,7 @@
       products: [],
       orders: {},
       safetyOn: {},
+      costItems: [],
       settings: { defaultSafety: 5, bakery: normalizeBakery({}) }
     };
   }
@@ -1231,10 +1706,11 @@
   /* ---------- saving ---------- */
   function save() {
     var payload = {
-      version: 1,
+      version: 2,
       products: state.products,
       orders: state.orders,
       safetyOn: state.safetyOn,
+      costItems: state.costItems,
       settings: state.settings,
       updatedAt: new Date().toISOString()
     };
@@ -1451,14 +1927,16 @@
     renderOutput();
     renderManage();
     renderSticker();
+    renderCostAll();
     var gs = $('#globalSafety');
     if (gs) gs.value = String(state.settings.defaultSafety);
   }
 
   /* ---------- views ---------- */
   function showView(name) {
-    var views = { calc: $('#view-calc'), manage: $('#view-manage'), sticker: $('#view-sticker') };
-    var target = (name === 'manage' || name === 'sticker') ? name : 'calc';
+    var views = { calc: $('#view-calc'), manage: $('#view-manage'), sticker: $('#view-sticker'), cost: $('#view-cost') };
+    var target = (name === 'manage' || name === 'sticker' || name === 'cost') ? name : 'calc';
+    currentView = target;
     Object.keys(views).forEach(function (key) {
       if (views[key]) views[key].hidden = (key !== target);
     });
@@ -1467,6 +1945,8 @@
     });
     if (target === 'manage') renderManage();
     if (target === 'sticker') renderSticker();
+    if (target === 'cost') renderCostAll();
+    updateCostMobileSummary();
     try { window.scrollTo(0, 0); } catch (e) {}
   }
 
@@ -1701,6 +2181,7 @@
           safetyStock: src.safetyStock,
           sample: false,
           label: normalizeLabel(src.label),
+          cost: normalizeCostConfig(src.cost),
           ingredients: (src.ingredients || []).map(function (ing) {
             return { name: ing.name, amount: ing.amount, unit: ing.unit, origin: ing.origin || '', allergen: ing.allergen || '' };
           })
@@ -1759,6 +2240,786 @@
   }
 
   /* ---------- sticker / food label ---------- */
+  /* ===================================================================
+     원가 계산 화면 (재료 단가 · 제품 원가)
+     - 단가표는 state.costItems, 제품별 판매 조건은 product.cost 에 저장합니다.
+     - 배합과 1회 생산 수량은 레시피 관리의 제품 값을 그대로 씁니다(한 번만 입력).
+     =================================================================== */
+  var costView = 'ing';        /* 'ing' = 재료 단가, 'prod' = 제품 원가 */
+  var currentView = 'calc';    /* 지금 보고 있는 큰 탭 */
+  var costProdId = null;
+  var costFilter = '전체';
+  var costQuery = '';
+  var costEditingId = null;
+
+  function costWon(v) {
+    if (v === null || v === undefined || !isFinite(Number(v))) return '—';
+    return Math.round(Number(v)).toLocaleString('ko-KR') + '원';
+  }
+
+  function costFmtQty(qty, unit) {
+    var q = Number(qty) || 0;
+    if (q <= 0) return '미입력';
+    if (unit === 'g' && q >= 1000) return fmtNum(q / 1000) + 'kg';
+    if (unit === 'ml' && q >= 1000) return fmtNum(q / 1000) + 'L';
+    return fmtNum(q) + unit;
+  }
+
+  function costKindClass(k) {
+    if (k === '포장재') return 'k-포장재';
+    if (k === '부자재') return 'k-부자재';
+    return 'k-재료';
+  }
+
+  function costItemById(id) { return findCostItemById(state.costItems, id); }
+
+  function currentCostProduct() {
+    if (!costProdId) return null;
+    return findProduct(costProdId);
+  }
+
+  function costRateText(t) {
+    if (!t || t.margin === null || t.margin === undefined || !isFinite(t.margin)) return '—';
+    return (Math.round(t.margin * 10) / 10).toFixed(1);
+  }
+
+  /* 레시피들에 들어 있는 재료 이름을 모아 단가표와 이어 줍니다. */
+  function recipeIngredientRows() {
+    var map = Object.create(null);
+    var out = [];
+    state.products.forEach(function (p) {
+      (p.ingredients || []).forEach(function (ing) {
+        var name = String(ing && ing.name != null ? ing.name : '').trim();
+        if (!name) return;
+        var key = costNameKey(name) + '|' + ing.unit;
+        if (!map[key]) {
+          map[key] = { name: name, unit: ing.unit, products: [], amount: Number(ing.amount) || 0 };
+          out.push(map[key]);
+        }
+        if (map[key].products.indexOf(p.name) < 0) map[key].products.push(p.name);
+      });
+    });
+    out.forEach(function (r) {
+      r.item = findCostItem(state.costItems, r.name, r.unit);
+      r.key = costNameKey(r.name) + '|' + r.unit;
+    });
+    out.sort(function (a, b) { return a.name.localeCompare(b.name, 'ko'); });
+    return out;
+  }
+
+  /* ---------- 재료 단가 ---------- */
+  function renderCostFilter() {
+    var box = $('#costKindFilter');
+    if (!box) return;
+    var counts = { '전체': state.costItems.length };
+    COST_KINDS.forEach(function (k) { counts[k] = 0; });
+    state.costItems.forEach(function (i) { if (counts[i.kind] != null) counts[i.kind]++; });
+    box.innerHTML = ['전체'].concat(COST_KINDS).map(function (k) {
+      return '<button type="button" data-cost-kind="' + esc(k) + '" aria-pressed="' + (costFilter === k ? 'true' : 'false') + '">' +
+        esc(k) + '<span class="c">' + counts[k] + '</span></button>';
+    }).join('');
+  }
+
+  function renderCostStrip() {
+    var box = $('#costStrip');
+    if (!box) return;
+    var priced = 0;
+    state.costItems.forEach(function (i) { if (costUnitPrice(i) !== null) priced++; });
+    var rows = recipeIngredientRows();
+    var missing = 0;
+    rows.forEach(function (r) { if (!r.item) missing++; });
+    box.innerHTML =
+      '<div><span class="k">등록 단가</span><span class="v">' + state.costItems.length + '<small>종</small></span></div>' +
+      '<div><span class="k">단가 확인</span><span class="v">' + priced + '/' + state.costItems.length + '<small>종</small></span></div>' +
+      '<div><span class="k">단가 없는 재료</span><span class="v">' + missing + '<small>가지</small></span></div>';
+  }
+
+  function renderRecipeIngBox() {
+    var box = $('#recipeIngBox');
+    if (!box) return;
+    var rows = recipeIngredientRows();
+    if (!rows.length) {
+      box.innerHTML =
+        '<h3 class="rib-title">레시피 재료가 아직 없어요</h3>' +
+        '<p class="rib-sub">레시피 관리에 제품과 배합을 먼저 넣으면, 그 재료 이름이 여기에 자동으로 나타나요. 여기서는 구매가만 넣으면 됩니다.</p>' +
+        '<button type="button" class="btn small" data-go-manage="1" style="margin-top:11px">레시피 관리로 가기</button>';
+      return;
+    }
+    var missing = [];
+    rows.forEach(function (r) { if (!r.item) missing.push(r); });
+    var html = '<div class="rib-head"><div>' +
+      '<h3 class="rib-title">레시피에 있는 재료 ' + rows.length + '가지</h3>' +
+      '<p class="rib-sub">' + (missing.length
+        ? '단가가 등록된 재료 ' + (rows.length - missing.length) + '가지 · 아직 ' + missing.length + '가지는 구매가만 넣으면 돼요'
+        : '레시피 재료 단가가 모두 등록됐어요') + '</p></div>' +
+      (missing.length ? '<button type="button" class="btn small primary" data-add-recipe-ings-all="1">비어 있는 ' + missing.length + '가지 한꺼번에 넣기</button>' : '') +
+      '</div>';
+    html += '<div class="ing-chips">' + rows.map(function (r) {
+      return '<span class="ing-chip' + (r.item ? ' done' : '') + '">' + esc(r.name) +
+        '<span class="u">' + esc(r.unit) + '</span>' +
+        (r.item
+          ? '<span class="u">✓</span>'
+          : '<button type="button" data-add-recipe-ing="' + esc(r.name + '|' + r.unit) + '" aria-label="' + esc(r.name) + ' 단가 넣기">＋ 단가</button>') +
+        '</span>';
+    }).join('') + '</div>';
+    box.innerHTML = html;
+  }
+
+  function costItemMatches(ing) {
+    if (costFilter !== '전체' && ing.kind !== costFilter) return false;
+    var q = costQuery.trim().toLowerCase();
+    if (!q) return true;
+    return (ing.name + ' ' + ing.vendor + ' ' + ing.note).toLowerCase().indexOf(q) >= 0;
+  }
+
+  function renderCostIngList() {
+    var box = $('#costIngList');
+    if (!box) return;
+
+    if (!state.costItems.length) {
+      box.innerHTML =
+        '<div class="card empty-state" style="grid-column:1/-1">' +
+          '<span class="emoji">🧾</span>' +
+          '<strong>아직 등록한 단가가 없어요</strong><br>' +
+          '사용하는 재료와 포장재의 구매가·용량을 넣으면 단가가 자동으로 계산됩니다.' +
+          '<br><button type="button" class="btn primary" data-add-cost-item="1">＋ 첫 단가 추가</button></div>';
+      return;
+    }
+
+    var list = state.costItems.filter(costItemMatches).slice().sort(function (a, b) {
+      return a.name.localeCompare(b.name, 'ko');
+    });
+
+    if (!list.length) {
+      box.innerHTML = '<div class="card empty-inline" style="grid-column:1/-1">조건에 맞는 단가가 없어요.<br>검색어를 지우거나 종류를 <strong>전체</strong>로 바꿔 보세요.</div>';
+      return;
+    }
+
+    var usage = Object.create(null);
+    recipeIngredientRows().forEach(function (r) { usage[r.key] = r.products.length; });
+
+    box.innerHTML = list.map(function (ing) {
+      var up = costUnitPrice(ing);
+      var used = usage[costNameKey(ing.name) + '|' + ing.unit] || 0;
+      return '' +
+        '<article class="card cost-card" data-cost-card="' + esc(ing.id) + '">' +
+          '<div class="cc-head">' +
+            '<span class="kind-chip ' + costKindClass(ing.kind) + '">' + esc(ing.kind) + '</span>' +
+            '<h3>' + esc(ing.name) + '</h3>' +
+            '<button type="button" class="icon-mini" data-edit-cost-item="' + esc(ing.id) + '" aria-label="' + esc(ing.name) + ' 수정">✎</button>' +
+            '<button type="button" class="icon-mini del" data-del-cost-item="' + esc(ing.id) + '" aria-label="' + esc(ing.name) + ' 삭제">✕</button>' +
+          '</div>' +
+          '<p class="cc-sub">' + esc(ing.vendor || '구매처 미입력') + (ing.note ? ' · ' + esc(ing.note) : '') + '</p>' +
+          '<div class="cc-nums">' +
+            '<div class="cell"><span class="k">구매가</span><span class="v">' + (Number(ing.price) > 0 ? costWon(ing.price) : '미입력') + '</span></div>' +
+            '<div class="cell"><span class="k">용량</span><span class="v">' + costFmtQty(ing.packQty, ing.unit) + '</span></div>' +
+            '<div class="cell up"><span class="k">단가' + (used ? ' · 레시피 ' + used + '곳' : '') + '</span>' +
+              (up !== null
+                ? '<span class="v">' + fmtNum(up) + '<small>원/' + esc(ing.unit) + '</small></span>'
+                : '<span class="v none">단가 미입력</span>') +
+            '</div>' +
+          '</div>' +
+        '</article>';
+    }).join('');
+  }
+
+  /* ---------- 제품 원가 ---------- */
+  function renderCostChips() {
+    var box = $('#costProdChips');
+    if (!box) return;
+    box.innerHTML = state.products.map(function (p) {
+      var t = calcCost(p, state.costItems);
+      var tag = t.hasPrice ? '마진 ' + costRateText(t) + '%' : '판매가 미입력';
+      return '<button type="button" data-cost-prod="' + esc(p.id) + '" aria-pressed="' + (costProdId === p.id ? 'true' : 'false') + '">' +
+        esc(p.name) + '<span class="m">' + esc(tag) + '</span></button>';
+    }).join('');
+  }
+
+  function packItemOptions(selected) {
+    var list = state.costItems.filter(function (i) { return i.kind === '포장재' || i.kind === '부자재'; })
+      .sort(function (a, b) { return a.name.localeCompare(b.name, 'ko'); });
+    if (!list.length) return '<option value="">— 먼저 포장재 단가를 넣으세요 —</option>';
+    var out = '<option value="">— 선택 —</option>';
+    ['포장재', '부자재'].forEach(function (k) {
+      var group = list.filter(function (i) { return i.kind === k; });
+      if (!group.length) return;
+      out += '<optgroup label="' + esc(k) + '">';
+      group.forEach(function (i) {
+        out += '<option value="' + esc(i.id) + '"' + (i.id === selected ? ' selected' : '') + '>' + esc(i.name) + '</option>';
+      });
+      out += '</optgroup>';
+    });
+    return out;
+  }
+
+  function costTotalsHtml(p, t) {
+    var rateCls = (t.margin === null) ? ' none' : (t.margin < 0 ? ' minus' : '');
+    var cap = t.hasPrice
+      ? '판매가 <b>' + costWon(t.price) + '</b> · 총원가 <b>' + costWon(t.total) + '</b>' +
+        (t.costRate !== null ? ' · 원가율 ' + (Math.round(t.costRate * 10) / 10) + '%' : '')
+      : '판매가를 넣으면 순이익·마진율이 나와요';
+
+    var segs = [
+      { cls: 'g-mat', v: t.saleMat },
+      { cls: 'g-pack', v: t.pack },
+      { cls: 'g-ship', v: t.shipping },
+      { cls: 'g-fee', v: t.fee }
+    ];
+    var gauge = '';
+    var legend = '';
+    if (t.total > 0) {
+      gauge = '<div class="gauge" aria-hidden="true">' + segs.map(function (s) {
+        var w = Math.max(0, Math.min(100, (s.v / t.total) * 100));
+        return w > 0 ? '<i class="' + s.cls + '" style="width:' + w + '%"></i>' : '';
+      }).join('') + '</div>';
+      legend = '<div class="legend" aria-hidden="true">' +
+        '<span><i style="background:var(--caramel)"></i>재료</span>' +
+        '<span><i style="background:#9DB3C0"></i>포장</span>' +
+        '<span><i style="background:#A8B99A"></i>택배</span>' +
+        '<span><i style="background:#D6BF9E"></i>수수료</span>' +
+      '</div>';
+    }
+
+    var warn = '';
+    if (t.missing.length) {
+      warn += '<li>단가가 없는 재료 ' + t.missing.length + '가지 — ' +
+        esc(t.missing.slice(0, 3).map(function (x) { return x.name; }).join(', ')) +
+        (t.missing.length > 3 ? ' 외' : '') + ' (원가에서 빠져 있어요)</li>';
+    }
+    if (t.noUnitPrice.length) {
+      warn += '<li>구매가·용량이 비어 단가를 못 낸 재료 ' + t.noUnitPrice.length + '가지 — ' +
+        esc(t.noUnitPrice.slice(0, 3).map(function (x) { return x.name; }).join(', ')) + '</li>';
+    }
+    if (t.noAmount) warn += '<li>사용량이 0인 재료 ' + t.noAmount + '줄</li>';
+    if (t.missingPack) warn += '<li>단가표에서 지워진 포장재 ' + t.missingPack + '줄</li>';
+    if (!t.hasPrice) warn += '<li>판매가를 넣으면 순이익·마진율이 계산돼요</li>';
+    if (t.hasPrice && !(t.shipping > 0)) warn += '<li>택배비가 0원이에요 — 무료배송이면 그대로 두세요</li>';
+    if (t.hasPrice && !(Number(p.cost && p.cost.feePct) > 0) && !(Number(p.cost && p.cost.feeFixed) > 0)) {
+      warn += '<li>수수료가 0이에요 — 스마트스토어·카드 수수료를 넣으면 실제 마진이 보여요</li>';
+    }
+
+    var perItem = '';
+    if (t.units > 1) {
+      perItem = '<div class="per-item">판매 단위 <b>' + fmtNum(t.units) + '개</b> 기준이에요. 개당 총원가 <b>' + costWon(t.perItemTotal) + '</b>' +
+        (t.perItemProfit !== null ? ' · 개당 순이익 <b>' + costWon(t.perItemProfit) + '</b>' : '') + '</div>';
+    } else if (t.matBatch > 0) {
+      perItem = '<div class="per-item">1회분(' + fmtNum(t.base) + '개) 재료비 <b>' + costWon(t.matBatch) + '</b> → 개당 <b>' + costWon(t.perItemMat) + '</b></div>';
+    }
+
+    return '' +
+      '<div class="totals-head">' +
+        '<h3>마진율</h3>' +
+        '<span class="unit-tag">' + (t.units > 1 ? '세트 ' + fmtNum(t.units) + '개' : '1개') + ' 기준</span>' +
+      '</div>' +
+      '<div class="rate"><span class="num' + rateCls + '">' + costRateText(t) + '</span>' +
+        (t.margin === null ? '' : '<span class="unit">%</span>') +
+      '</div>' +
+      '<p class="rate-cap">' + cap + '</p>' +
+      '<div class="bars">' +
+        '<div class="bar"><span class="k">재료비</span><span class="v' + (t.saleMat > 0 ? ' big' : '') + '">' + (t.saleMat > 0 ? costWon(t.saleMat) : '—') + '</span></div>' +
+        '<div class="bar"><span class="k">포장비</span><span class="v">' + (t.pack > 0 ? costWon(t.pack) : '—') + '</span></div>' +
+        '<div class="bar"><span class="k">택배비</span><span class="v">' + (t.shipping > 0 ? costWon(t.shipping) : '—') + '</span></div>' +
+        '<div class="bar"><span class="k">수수료</span><span class="v">' + (t.fee > 0 ? costWon(t.fee) : '—') + '</span></div>' +
+        '<div class="bar line"><span class="k">총원가</span><span class="v big">' + (t.total > 0 ? costWon(t.total) : '—') + '</span></div>' +
+        '<div class="bar"><span class="k">판매가</span><span class="v">' + (t.hasPrice ? costWon(t.price) : '—') + '</span></div>' +
+        '<div class="bar"><span class="k">순이익</span><span class="v big ' + (t.profit === null ? '' : (t.profit >= 0 ? 'sage' : 'berry')) + '">' +
+          (t.profit === null ? '—' : costWon(t.profit)) + '</span></div>' +
+      '</div>' +
+      gauge + legend + perItem +
+      (warn ? '<ul class="warn-list">' + warn + '</ul>' : '');
+  }
+
+  function renderCostProduct() {
+    var box = $('#costProdBody');
+    if (!box) return;
+
+    if (!state.products.length) {
+      box.innerHTML = '' +
+        '<div class="card empty-state" style="grid-column:1/-1">' +
+          '<span class="emoji">🥐</span>' +
+          '<strong>아직 계산할 제품이 없어요</strong><br>' +
+          '레시피 관리에서 제품과 배합을 넣으면, 그 레시피로 개당 원가와 마진율이 바로 나옵니다.' +
+          '<br><button type="button" class="btn primary" data-go-manage="1">레시피 관리로 가기</button>' +
+        '</div>';
+      updateCostMobileSummary();
+      return;
+    }
+
+    if (!costProdId || !findProduct(costProdId)) costProdId = state.products[0].id;
+    var p = findProduct(costProdId);
+    if (!p) return;
+    if (!p.cost) p.cost = normalizeCostConfig(p.cost);
+    var cfg = p.cost;
+    var t = calcCost(p, state.costItems);
+    var hasPackItem = state.costItems.some(function (i) { return i.kind === '포장재' || i.kind === '부자재'; });
+
+    var recipeRows = t.rows.map(function (r) {
+      var upText = r.unitPrice === null
+        ? '<span class="warn">단가 없음</span>'
+        : (fmtNum(r.unitPrice) + '원/' + esc(r.unit));
+      return '<tr>' +
+        '<td class="name">' + esc(r.name) + '</td>' +
+        '<td>' + fmtNum(r.amount) + ' ' + esc(r.unit) + '</td>' +
+        '<td>' + upText + '</td>' +
+        '<td>' + (r.cost === null ? '<span class="muted">—</span>' : costWon(r.cost)) + '</td>' +
+      '</tr>';
+    }).join('');
+
+    var packRows = (cfg.pack || []).map(function (r, idx) {
+      var item = costItemById(r.itemId);
+      var up = costUnitPrice(item);
+      var qty = Number(r.qty) || 0;
+      var cost = (up !== null && qty > 0) ? up * qty : null;
+      return '' +
+        '<div class="crow" data-pack-idx="' + idx + '">' +
+          '<select class="c-sel" data-pack-item="' + idx + '" aria-label="포장재 선택">' + packItemOptions(r.itemId) + '</select>' +
+          '<div class="c-qty"><input type="number" min="0" step="1" inputmode="decimal" data-pack-qty="' + idx + '" value="' + (qty > 0 ? qty : '') + '" placeholder="0" aria-label="판매 1건당 사용 개수"><span class="u">' + (item ? esc(item.unit) : '') + '</span></div>' +
+          '<span class="u" data-pack-cost="' + idx + '">' + (cost !== null ? costWon(cost) : (item ? '—' : '')) + '</span>' +
+          '<button type="button" class="icon-mini del c-del" data-rm-pack="' + idx + '" aria-label="이 포장재 빼기">✕</button>' +
+        '</div>';
+    }).join('');
+
+    box.innerHTML = '' +
+      '<div>' +
+        '<div class="card cost-fields">' +
+          '<h3 class="panel-title">판매 조건 <span class="panel-sub">판매 1건 기준으로 계산해요</span></h3>' +
+          '<label class="field"><span>제품 이름</span>' +
+            '<input id="cName" type="text" maxlength="40" autocomplete="off" value="' + esc(p.name) + '" placeholder="예: 초코칩 쿠키"></label>' +
+          '<div class="field-row" style="margin-top:10px">' +
+            '<label class="field"><span>1회 생산 수량</span><span class="inline"><input id="cYield" type="number" min="1" step="1" inputmode="numeric" value="' + p.baseYield + '"><span class="suffix">개</span></span></label>' +
+            '<label class="field"><span>판매 단위당 개수</span><span class="inline"><input id="cUnits" type="number" min="1" step="1" inputmode="numeric" value="' + cfg.unitsPerSale + '"><span class="suffix">개</span></span></label>' +
+          '</div>' +
+          '<p class="panel-help">1회 생산 수량은 레시피 관리의 <strong>기준 수량</strong>과 같은 값이에요. 바꾸면 주문 계산에도 함께 반영됩니다. 6개 세트로 팔면 판매 단위당 개수에 6을 넣어 주세요.</p>' +
+          '<div class="field-row" style="margin-top:10px">' +
+            '<label class="field"><span>판매가</span><span class="inline"><input id="cPrice" type="number" min="0" step="100" inputmode="numeric" value="' + (cfg.price > 0 ? cfg.price : '') + '" placeholder="0"><span class="suffix">원</span></span></label>' +
+            '<label class="field"><span>택배비</span><span class="inline"><input id="cShip" type="number" min="0" step="100" inputmode="numeric" value="' + (cfg.shipping > 0 ? cfg.shipping : '') + '" placeholder="0"><span class="suffix">원</span></span></label>' +
+          '</div>' +
+          '<div class="field-row" style="margin-top:10px">' +
+            '<label class="field"><span>수수료율</span><span class="inline"><input id="cFeePct" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="' + (cfg.feePct > 0 ? cfg.feePct : '') + '" placeholder="0"><span class="suffix">%</span></span></label>' +
+            '<label class="field"><span>고정 수수료</span><span class="inline"><input id="cFeeFix" type="number" min="0" step="10" inputmode="numeric" value="' + (cfg.feeFixed > 0 ? cfg.feeFixed : '') + '" placeholder="0"><span class="suffix">원</span></span></label>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="card panel" style="margin-top:14px">' +
+          '<h3 class="panel-title">배합과 재료비 <span class="panel-sub">레시피 1회분(' + fmtNum(p.baseYield) + '개) 기준</span></h3>' +
+          (recipeRows
+            ? '<table class="cost-table"><thead><tr><th>재료</th><th class="num">사용량</th><th class="num">단가</th><th class="num">재료비</th></tr></thead><tbody>' + recipeRows + '</tbody></table>'
+            : '<p class="empty-inline">등록된 배합이 없어요. 레시피 관리에서 재료를 먼저 넣어 주세요.</p>') +
+          '<p class="panel-help">배합은 <strong>레시피 관리</strong>에서 고칩니다. 재료 이름과 단위가 단가표와 같아야 자동으로 계산돼요.</p>' +
+          '<button type="button" class="btn small" data-go-manage="1" style="margin-top:9px">레시피 관리에서 배합 고치기</button>' +
+        '</div>' +
+
+        '<div class="card panel" style="margin-top:14px">' +
+          '<h3 class="panel-title">포장재 <span class="panel-sub">판매 1건당 사용 개수</span></h3>' +
+          '<div class="crow-list">' + (packRows || '<p class="empty-inline">포장재를 넣으면 봉투·스티커·박스 값까지 원가에 들어갑니다.</p>') + '</div>' +
+          '<button type="button" class="add-row small" data-add-pack="1">＋ 포장재 넣기</button>' +
+          (hasPackItem ? '' : '<p class="panel-help">아직 포장재 단가가 없어요. <button type="button" class="mini-link" data-new-pack-item="1">포장재 단가 먼저 넣기</button></p>') +
+        '</div>' +
+
+        '<div class="card panel" style="margin-top:14px">' +
+          '<h3 class="panel-title">계산식</h3>' +
+          '<ul class="help-list">' +
+            '<li>재료비 = (단가 × 1회분 사용량 합계) ÷ 1회 생산 수량 × 판매 단위당 개수</li>' +
+            '<li>포장비 = 포장재 단가 × 판매 1건당 사용 개수</li>' +
+            '<li>수수료 = 판매가 × 수수료율 + 고정 수수료</li>' +
+            '<li>총원가 = 재료비 + 포장비 + 택배비 + 수수료</li>' +
+            '<li>순이익 = 판매가 − 총원가 · 마진율 = 순이익 ÷ 판매가 × 100</li>' +
+          '</ul>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="totals-col"><aside class="card totals" id="costTotalsBox">' + costTotalsHtml(p, t) + '</aside></div>';
+
+    updateCostMobileSummary();
+  }
+
+  function refreshCostTotals() {
+    var p = currentCostProduct();
+    var box = $('#costTotalsBox');
+    if (!p || !box) return;
+    var t = calcCost(p, state.costItems);
+    box.innerHTML = costTotalsHtml(p, t);
+    renderCostChips();
+    updateCostMobileSummary();
+  }
+
+  function updateCostMobileSummary() {
+    var bar = $('#costMsum');
+    if (!bar) return;
+    var p = currentCostProduct();
+    var show = !!(p && costView === 'prod' && currentView === 'cost');
+    if (show) {
+      var t = calcCost(p, state.costItems);
+      var m = $('#costMsMargin');
+      if (m) {
+        m.textContent = (t.margin === null) ? '—' : costRateText(t) + '%';
+        m.className = 'ms-v' + (t.margin === null ? ' none' : (t.margin < 0 ? ' minus' : ''));
+      }
+      var c = $('#costMsCost');
+      if (c) c.textContent = t.total > 0 ? costWon(t.total) : '—';
+      var pr = $('#costMsProfit');
+      if (pr) pr.textContent = (t.profit === null) ? '—' : costWon(t.profit);
+    }
+    bar.hidden = !show;
+    try { document.body.classList.toggle('cost-msum-open', show); } catch (e) {}
+  }
+
+  function renderCostAll() {
+    if (!costProdId && state.products.length) costProdId = state.products[0].id;
+    renderCostFilter();
+    renderCostStrip();
+    renderRecipeIngBox();
+    renderCostIngList();
+    renderCostChips();
+    renderCostProduct();
+    updateCostMobileSummary();
+  }
+
+  function showCostView(name) {
+    costView = name === 'prod' ? 'prod' : 'ing';
+    var ingView = $('#costIngView');
+    var prodView = $('#costProdView');
+    if (ingView) ingView.hidden = costView !== 'ing';
+    if (prodView) prodView.hidden = costView !== 'prod';
+    $all('#costSubNav [data-cost-view]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-cost-view') === costView ? 'true' : 'false');
+    });
+    if (costView === 'ing') {
+      renderCostStrip();
+      renderRecipeIngBox();
+      renderCostIngList();
+    } else {
+      renderCostChips();
+      renderCostProduct();
+    }
+    updateCostMobileSummary();
+  }
+
+  /* 레시피에만 있고 단가가 없는 재료를 단가표에 한꺼번에 넣습니다(가격은 비워 둠). */
+  function addMissingRecipeIngs() {
+    var rows = recipeIngredientRows().filter(function (r) { return !r.item; });
+    if (!rows.length) { toast('레시피 재료 단가가 모두 등록돼 있어요'); return; }
+    rows.forEach(function (r) {
+      var item = normalizeCostItem({ name: r.name, kind: '재료', unit: r.unit, price: 0, packQty: 0 });
+      if (item) state.costItems.push(item);
+    });
+    renderCostAll();
+    save();
+    toast(rows.length + '가지 재료를 단가표에 넣었어요. 구매가와 용량만 채워 주세요');
+  }
+
+  function deleteCostItem(id) {
+    var item = costItemById(id);
+    if (!item) return;
+    var usedBy = [];
+    state.products.forEach(function (p) {
+      var pack = (p.cost && p.cost.pack) || [];
+      pack.forEach(function (r) {
+        if (r.itemId === id && usedBy.indexOf(p.name) < 0) usedBy.push(p.name);
+      });
+    });
+    var inRecipe = recipeIngredientRows().filter(function (r) { return r.item && r.item.id === id; }).length > 0;
+    var msg = '「' + item.name + '」 단가를 지울까요?';
+    if (usedBy.length) msg += '\n이 포장재를 쓰는 제품의 포장 목록에서도 빠집니다: ' + usedBy.join(', ');
+    if (inRecipe) msg += '\n레시피 재료로 쓰이는 이름이라, 이 재료는 원가에서 빠집니다.';
+    if (!window.confirm(msg)) return;
+    state.costItems = state.costItems.filter(function (i) { return i.id !== id; });
+    state.products.forEach(function (p) {
+      if (p.cost && p.cost.pack) p.cost.pack = p.cost.pack.filter(function (r) { return r.itemId !== id; });
+    });
+    renderCostAll();
+    save();
+    toast('단가를 지웠어요');
+  }
+
+  /* ---------- 재료 단가 편집 모달 ---------- */
+  function openCostItemEditor(item, preset) {
+    var wrap = $('#costEditor');
+    var body = $('#costEditorBody');
+    if (!wrap || !body) return;
+
+    var v = item || {
+      name: (preset && preset.name) || '',
+      kind: (preset && preset.kind) || '재료',
+      vendor: '',
+      price: 0,
+      packQty: 0,
+      unit: (preset && preset.unit) || 'g',
+      note: ''
+    };
+    costEditingId = item ? item.id : null;
+
+    var kindOpts = COST_KINDS.map(function (k) {
+      return '<option value="' + esc(k) + '"' + (k === v.kind ? ' selected' : '') + '>' + esc(k) + '</option>';
+    }).join('');
+    var unitOpts = COST_UNITS.map(function (u) {
+      return '<option value="' + esc(u) + '"' + (u === v.unit ? ' selected' : '') + '>' + esc(u) + '</option>';
+    }).join('');
+
+    $('#costEditorTitle').textContent = item ? '단가 수정' : '단가 추가';
+    body.innerHTML = '' +
+      '<p class="panel-help" style="margin:-4px 0 13px">구매가와 구매 용량을 넣으면 단가(원/g·원/ml·원/개·원/매)가 자동으로 계산돼요.</p>' +
+      '<label class="field"><span>이름</span>' +
+        '<input id="cItemName" type="text" maxlength="40" autocomplete="off" value="' + esc(v.name) + '" placeholder="예: 박력분"></label>' +
+      '<div class="field-row">' +
+        '<label class="field"><span>종류</span><select id="cItemKind">' + kindOpts + '</select></label>' +
+        '<label class="field"><span>단위</span><select id="cItemUnit">' + unitOpts + '</select></label>' +
+      '</div>' +
+      '<label class="field"><span>구매처 (선택)</span>' +
+        '<input id="cItemVendor" type="text" maxlength="40" autocomplete="off" value="' + esc(v.vendor) + '" placeholder="예: 온라인몰, 도매상, 마트"></label>' +
+      '<div class="field-row">' +
+        '<label class="field"><span>구매가</span><span class="inline"><input id="cItemPrice" type="number" min="0" step="10" inputmode="numeric" value="' + (Number(v.price) > 0 ? v.price : '') + '" placeholder="0"><span class="suffix">원</span></span></label>' +
+        '<label class="field"><span>구매 용량</span><input id="cItemQty" type="number" min="0" step="1" inputmode="decimal" value="' + (Number(v.packQty) > 0 ? v.packQty : '') + '" placeholder="예: 10000"></label>' +
+      '</div>' +
+      '<label class="field"><span>메모 (선택)</span>' +
+        '<input id="cItemNote" type="text" maxlength="80" autocomplete="off" value="' + esc(v.note) + '" placeholder="예: 10kg 한 포대 기준"></label>' +
+      '<p class="form-error" id="cItemError" hidden></p>' +
+      '<div class="modal-actions">' +
+        '<button type="button" class="btn ghost" data-cost-close="1">취소</button>' +
+        '<button type="button" class="btn primary" data-cost-save="1">저장</button>' +
+      '</div>';
+
+    wrap.hidden = false;
+    try { document.body.style.overflow = 'hidden'; } catch (e) {}
+    var nameInput = $('#cItemName');
+    if (nameInput) setTimeout(function () { try { nameInput.focus(); } catch (e) {} }, 40);
+  }
+
+  function closeCostEditor() {
+    var wrap = $('#costEditor');
+    if (!wrap) return;
+    wrap.hidden = true;
+    costEditingId = null;
+    try { document.body.style.overflow = ''; } catch (e) {}
+  }
+
+  function saveCostItem() {
+    var nameEl = $('#cItemName');
+    var err = $('#cItemError');
+    var name = String(nameEl ? nameEl.value : '').trim().slice(0, 40);
+    if (!name) {
+      if (err) { err.textContent = '이름을 넣어 주세요.'; err.hidden = false; }
+      if (nameEl) { try { nameEl.focus(); } catch (e) {} }
+      return;
+    }
+    var kindEl = $('#cItemKind'), unitEl = $('#cItemUnit'), priceEl = $('#cItemPrice'), qtyEl = $('#cItemQty');
+    var vendorEl = $('#cItemVendor'), noteEl = $('#cItemNote');
+    var kind = kindEl ? kindEl.value : '재료';
+    var unit = unitEl ? unitEl.value : 'g';
+    var price = Math.max(0, Number(priceEl && priceEl.value) || 0);
+    var qty = Math.max(0, Number(qtyEl && qtyEl.value) || 0);
+    var vendor = String(vendorEl ? vendorEl.value : '').trim().slice(0, 40);
+    var note = String(noteEl ? noteEl.value : '').trim().slice(0, 80);
+
+    var target = costEditingId ? costItemById(costEditingId) : null;
+    if (!target) {
+      /* 이름과 단위가 같은 줄이 이미 있으면 새로 만들지 않고 그 줄을 고칩니다. */
+      target = findCostItem(state.costItems, name, unit);
+    }
+    if (!target) {
+      target = normalizeCostItem({ name: name, kind: kind, unit: unit, price: price, packQty: qty, vendor: vendor, note: note });
+      if (target) state.costItems.push(target);
+    }
+    if (!target) {
+      if (err) { err.textContent = '저장하지 못했어요. 이름을 확인해 주세요.'; err.hidden = false; }
+      return;
+    }
+
+    target.name = name;
+    target.kind = COST_KINDS.indexOf(kind) >= 0 ? kind : '재료';
+    target.unit = COST_UNITS.indexOf(unit) >= 0 ? unit : 'g';
+    target.price = price;
+    target.packQty = qty;
+    target.vendor = vendor;
+    target.note = note;
+
+    closeCostEditor();
+    renderCostAll();
+    save();
+    var up = costUnitPrice(target);
+    toast(up !== null
+      ? '단가 ' + fmtNum(up) + '원/' + target.unit + '으로 저장했어요'
+      : '저장했어요. 구매가와 용량을 넣으면 단가가 계산됩니다');
+  }
+
+  var costSection = $('#view-cost');
+  if (costSection) {
+    costSection.addEventListener('click', function (e) {
+      var t = e.target;
+
+      var sub = t.closest ? t.closest('[data-cost-view]') : null;
+      if (sub) { showCostView(sub.getAttribute('data-cost-view')); return; }
+
+      if (t.closest && t.closest('[data-go-manage]')) { showView('manage'); return; }
+      if (t.closest && t.closest('[data-add-recipe-ings-all]')) { addMissingRecipeIngs(); return; }
+
+      var one = t.closest ? t.closest('[data-add-recipe-ing]') : null;
+      if (one) {
+        var parts = String(one.getAttribute('data-add-recipe-ing')).split('|');
+        openCostItemEditor(null, { name: parts[0], unit: parts[1], kind: '재료' });
+        return;
+      }
+
+      var editBtn = t.closest ? t.closest('[data-edit-cost-item]') : null;
+      if (editBtn) {
+        var it = costItemById(editBtn.getAttribute('data-edit-cost-item'));
+        if (it) openCostItemEditor(it);
+        return;
+      }
+
+      var delBtn = t.closest ? t.closest('[data-del-cost-item]') : null;
+      if (delBtn) { deleteCostItem(delBtn.getAttribute('data-del-cost-item')); return; }
+
+      if (t.closest && t.closest('[data-add-cost-item]')) { openCostItemEditor(null); return; }
+
+      var kindBtn = t.closest ? t.closest('[data-cost-kind]') : null;
+      if (kindBtn) {
+        costFilter = kindBtn.getAttribute('data-cost-kind');
+        renderCostFilter();
+        renderCostIngList();
+        return;
+      }
+
+      var chip = t.closest ? t.closest('button[data-cost-prod]') : null;
+      if (chip) {
+        costProdId = chip.getAttribute('data-cost-prod');
+        renderCostChips();
+        renderCostProduct();
+        save();
+        return;
+      }
+
+      if (t.closest && t.closest('[data-add-pack]')) {
+        var addP = currentCostProduct();
+        if (!addP) return;
+        if (!addP.cost) addP.cost = normalizeCostConfig(addP.cost);
+        addP.cost.pack = addP.cost.pack || [];
+        addP.cost.pack.push({ itemId: '', qty: 1 });
+        renderCostProduct();
+        scheduleSave();
+        return;
+      }
+
+      if (t.closest && t.closest('[data-new-pack-item]')) {
+        openCostItemEditor(null, { kind: '포장재', unit: '개' });
+        return;
+      }
+
+      var rm = t.closest ? t.closest('[data-rm-pack]') : null;
+      if (rm) {
+        var rmP = currentCostProduct();
+        if (!rmP) return;
+        var rmIdx = Number(rm.getAttribute('data-rm-pack'));
+        if (rmP.cost.pack && rmP.cost.pack[rmIdx]) {
+          rmP.cost.pack.splice(rmIdx, 1);
+          renderCostProduct();
+          save();
+        }
+      }
+    });
+
+    costSection.addEventListener('input', function (e) {
+      var t = e.target;
+
+      if (t.id === 'costSearch') {
+        costQuery = t.value;
+        clearTimeout(costSection._searchTimer);
+        costSection._searchTimer = setTimeout(renderCostIngList, 90);
+        return;
+      }
+
+      var p = currentCostProduct();
+      if (!p) return;
+      if (!p.cost) p.cost = normalizeCostConfig(p.cost);
+      var cfg = p.cost;
+
+      if (t.id === 'cName') {
+        p.name = String(t.value || '').slice(0, 40).trim() || '이름 없는 제품';
+        renderCostChips();
+        renderOrderList();
+        scheduleSave();
+        return;
+      }
+      if (t.id === 'cYield') {
+        var y = Math.floor(Number(t.value));
+        if (!isFinite(y) || y < 1) return;   /* 빈칸·0은 저장하지 않고 그대로 둠 */
+        p.baseYield = y;
+        renderOrderList();
+        refreshCostTotals();
+        scheduleSave();
+        return;
+      }
+      if (t.id === 'cUnits') { cfg.unitsPerSale = Math.max(1, Math.floor(Number(t.value) || 1)); refreshCostTotals(); scheduleSave(); return; }
+      if (t.id === 'cPrice') { cfg.price = Math.max(0, Number(t.value) || 0); refreshCostTotals(); scheduleSave(); return; }
+      if (t.id === 'cShip') { cfg.shipping = Math.max(0, Number(t.value) || 0); refreshCostTotals(); scheduleSave(); return; }
+      if (t.id === 'cFeePct') { cfg.feePct = Math.min(100, Math.max(0, Number(t.value) || 0)); refreshCostTotals(); scheduleSave(); return; }
+      if (t.id === 'cFeeFix') { cfg.feeFixed = Math.max(0, Number(t.value) || 0); refreshCostTotals(); scheduleSave(); return; }
+
+      var qIdx = t.getAttribute ? t.getAttribute('data-pack-qty') : null;
+      if (qIdx !== null && qIdx !== undefined) {
+        var idx = Number(qIdx);
+        if (cfg.pack && cfg.pack[idx]) {
+          cfg.pack[idx].qty = Math.max(0, Number(t.value) || 0);
+          var item = costItemById(cfg.pack[idx].itemId);
+          var up = costUnitPrice(item);
+          var cell = $('[data-pack-cost="' + idx + '"]');
+          if (cell) cell.textContent = (up !== null && cfg.pack[idx].qty > 0) ? costWon(up * cfg.pack[idx].qty) : (item ? '—' : '');
+          refreshCostTotals();
+          scheduleSave();
+        }
+      }
+    });
+
+    costSection.addEventListener('change', function (e) {
+      var t = e.target;
+      var p = currentCostProduct();
+      if (!p) return;
+      if (!p.cost) p.cost = normalizeCostConfig(p.cost);
+
+      if (t.id === 'cYield') {
+        p.baseYield = Math.max(1, Math.floor(Number(t.value) || 1));
+        t.value = String(p.baseYield);
+        renderOrderList();
+        refreshCostTotals();
+        save();
+        return;
+      }
+      if (t.id === 'cUnits') {
+        p.cost.unitsPerSale = Math.max(1, Math.floor(Number(t.value) || 1));
+        t.value = String(p.cost.unitsPerSale);
+        refreshCostTotals();
+        save();
+        return;
+      }
+
+      var selIdx = t.getAttribute ? t.getAttribute('data-pack-item') : null;
+      if (selIdx !== null && selIdx !== undefined) {
+        var idx = Number(selIdx);
+        if (p.cost.pack && p.cost.pack[idx]) {
+          p.cost.pack[idx].itemId = t.value;
+          if (!(Number(p.cost.pack[idx].qty) > 0)) p.cost.pack[idx].qty = 1;
+          renderCostProduct();
+          save();
+        }
+      }
+    });
+  }
+
+  var costAddItemBtn = $('#costAddItemBtn');
+  if (costAddItemBtn) costAddItemBtn.addEventListener('click', function () { openCostItemEditor(null); });
+
+  var costEditorWrap = $('#costEditor');
+  if (costEditorWrap) {
+    costEditorWrap.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('[data-cost-close]')) { closeCostEditor(); return; }
+      if (e.target.closest && e.target.closest('[data-cost-save]')) { saveCostItem(); }
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && costEditorWrap && !costEditorWrap.hidden) closeCostEditor();
+  });
+
   var stickerProductId = null;
 
   /* 인쇄 설정(용지·매수)은 기기에만 저장해 둡니다. */
@@ -2295,7 +3556,8 @@
           safetyStock: safety,
           sample: false,
           ingredients: ingredients,
-          label: normalizeLabel({})
+          label: normalizeLabel({}),
+          cost: normalizeCostConfig(null)
         };
         state.products.push(created);
         state.orders[created.id] = 0;
@@ -2314,12 +3576,13 @@
   function exportJson() {
     var data = {
       app: 'bakery-recipe-calculator',
-      version: 1,
+      version: 2,
       exportedAt: new Date().toISOString(),
       settings: state.settings,
       products: state.products,
       orders: state.orders,
-      safetyOn: state.safetyOn
+      safetyOn: state.safetyOn,
+      costItems: state.costItems
     };
     var text = JSON.stringify(data, null, 2);
     var filename = '내-레시피-' + todayStamp() + '.json';
@@ -2338,7 +3601,7 @@
         document.body.removeChild(a);
         setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
       }
-      toast('레시피 파일을 내보냈어요');
+      toast('레시피와 단가표를 파일로 내보냈어요');
     } catch (err) {
       /* very old browser fallback: open as data link */
       try {
@@ -2390,6 +3653,23 @@
           products.forEach(function (p) {
             state.orders[p.id] = 0;
             state.safetyOn[p.id] = true;
+          });
+
+          /* 단가표도 함께 가져옵니다. 단가표가 없는 예전 파일이면 지금 쓰는 단가표를 그대로 둡니다. */
+          if (Array.isArray(src.costItems)) {
+            var nextItems = [];
+            src.costItems.forEach(function (x) {
+              var it = normalizeCostItem(x);
+              if (it) nextItems.push(it);
+            });
+            state.costItems = nextItems;
+          }
+          var itemIds = Object.create(null);
+          state.costItems.forEach(function (it) { itemIds[it.id] = true; });
+          state.products.forEach(function (p) {
+            if (p.cost && p.cost.pack) {
+              p.cost.pack = p.cost.pack.filter(function (r) { return r.itemId && itemIds[r.itemId]; });
+            }
           });
           var def = src.settings && Math.floor(Number(src.settings.defaultSafety));
           if (isFinite(def) && def >= 0) state.settings.defaultSafety = def;
