@@ -1672,20 +1672,39 @@ svg{display:block}
     setTimeout(function(){ URL.revokeObjectURL(url); if(a.parentNode) a.parentNode.removeChild(a); }, 4000);
   }
 
-  /* 이미지 공유하기 : 결과 카드 PNG(1080×1350)를 바로 네이티브 공유 시트로 보낸다.
+  function shareUrl(){
+    return /^https?:/i.test(location.href)
+      ? location.href
+      : "https://rawcdn.githack.com/fc4gptm8j8-ux/bbangine-calculator/main/packing-practice.html";
+  }
+
+  function buildSharePayload(file){
+    var url = shareUrl();
+    var candidates = [
+      { files: [file], title: SHARE_TITLE, url: url },
+      { files: [file], text: SHARE_TITLE + "\n" + url },
+      { files: [file], title: SHARE_TITLE }
+    ];
+    if(typeof navigator.canShare !== "function") return candidates[0];
+    for(var i = 0; i < candidates.length; i++){
+      try{
+        if(navigator.canShare(candidates[i])) return candidates[i];
+      }catch(err){}
+    }
+    return null;
+  }
+
+  /* 이미지 공유하기 : 결과 카드 PNG(1080×1350) + 페이지 링크를 네이티브 공유 시트로 보낸다.
      iOS Safari에서 클릭 제스처가 풀리지 않도록 캐시된 파일이 있으면 await 없이 즉시 호출 */
   function shareImage(){
     if(!canShareNow()){ toast("포장을 마치면 공유할 수 있어요"); return; }
     SFX.tap();
     var key = cardKey();
     if(cardCache && cardCache.key === key && cardCache.file && typeof navigator.share === "function"){
-      var fits = true;
-      if(typeof navigator.canShare === "function"){
-        try{ fits = navigator.canShare({ files: [cardCache.file] }); }catch(err){ fits = false; }
-      }
-      if(fits){
+      var payload = buildSharePayload(cardCache.file);
+      if(payload){
         try{
-          var p = navigator.share({ files: [cardCache.file], title: SHARE_TITLE });
+          var p = navigator.share(payload);
           if(p && p.catch){
             p.catch(function(err){
               if(err && err.name === "AbortError") return;
@@ -1702,12 +1721,9 @@ svg{display:block}
 
     cardFile().then(function(pack){
       if(pack && pack.file && typeof navigator.share === "function"){
-        var fits2 = true;
-        if(typeof navigator.canShare === "function"){
-          try{ fits2 = navigator.canShare({ files: [pack.file] }); }catch(err){ fits2 = false; }
-        }
-        if(fits2){
-          return navigator.share({ files: [pack.file], title: SHARE_TITLE }).catch(function(err){
+        var payload2 = buildSharePayload(pack.file);
+        if(payload2){
+          return navigator.share(payload2).catch(function(err){
             if(err && err.name === "AbortError") return;
             downloadImage(pack.blob);
             toast("결과 이미지를 저장했어요 · cookie-packing.png");
