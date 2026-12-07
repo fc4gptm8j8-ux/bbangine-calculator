@@ -1648,34 +1648,56 @@ svg{display:block}
   }
 
   /* 이미지 공유하기 : 결과 카드 PNG(1080×1350)를 바로 네이티브 공유 시트로 보낸다.
-     파일 공유를 지원하지 않는 브라우저면 PNG를 내려받고 안내 토스트 */
-  async function shareImage(){
+     iOS Safari에서 클릭 제스처가 풀리지 않도록 캐시된 파일이 있으면 await 없이 즉시 호출 */
+  function shareImage(){
     if(!canShareNow()){ toast("포장을 마치면 공유할 수 있어요"); return; }
     SFX.tap();
-    var pack = null;
-    try{ pack = await cardFile(); }catch(err){ pack = null; }
-
-    if(pack && pack.file && typeof navigator.share === "function"){
+    var key = cardKey();
+    if(cardCache && cardCache.key === key && cardCache.file && typeof navigator.share === "function"){
       var fits = true;
       if(typeof navigator.canShare === "function"){
-        try{ fits = navigator.canShare({ files: [pack.file] }); }catch(err){ fits = false; }
+        try{ fits = navigator.canShare({ files: [cardCache.file] }); }catch(err){ fits = false; }
       }
       if(fits){
         try{
-          await navigator.share({ files: [pack.file], title: SHARE_TITLE });
+          var p = navigator.share({ files: [cardCache.file], title: SHARE_TITLE });
+          if(p && p.catch){
+            p.catch(function(err){
+              if(err && err.name === "AbortError") return;
+              downloadImage(cardCache.blob);
+              toast("결과 이미지를 저장했어요 · cookie-packing.png");
+            });
+          }
           return;
         }catch(err){
-          if(err && err.name === "AbortError") return;  /* 사용자가 공유를 그냥 닫음 */
+          if(err && err.name === "AbortError") return;
         }
       }
     }
 
-    if(pack && pack.blob){
-      downloadImage(pack.blob);
-      toast("결과 이미지를 저장했어요 · cookie-packing.png");
-    } else {
+    cardFile().then(function(pack){
+      if(pack && pack.file && typeof navigator.share === "function"){
+        var fits2 = true;
+        if(typeof navigator.canShare === "function"){
+          try{ fits2 = navigator.canShare({ files: [pack.file] }); }catch(err){ fits2 = false; }
+        }
+        if(fits2){
+          return navigator.share({ files: [pack.file], title: SHARE_TITLE }).catch(function(err){
+            if(err && err.name === "AbortError") return;
+            downloadImage(pack.blob);
+            toast("결과 이미지를 저장했어요 · cookie-packing.png");
+          });
+        }
+      }
+      if(pack && pack.blob){
+        downloadImage(pack.blob);
+        toast("결과 이미지를 저장했어요 · cookie-packing.png");
+      } else {
+        toast("결과 이미지를 만들지 못했어요. 잠시 뒤 다시 시도해 주세요");
+      }
+    }).catch(function(){
       toast("결과 이미지를 만들지 못했어요. 잠시 뒤 다시 시도해 주세요");
-    }
+    });
   }
 
   shareBtn.addEventListener("click", shareImage);
