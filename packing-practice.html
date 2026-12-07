@@ -356,6 +356,15 @@ svg{display:block}
   text-shadow:0 1px 0 rgba(255,250,238,.9),0 0 8px rgba(255,250,238,.8);
 }
 .btn-share svg{width:15px;height:15px}
+.ig-link{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  margin-top:8px;padding:9px 14px;border-radius:13px;
+  font-size:12px;font-weight:800;letter-spacing:-.01em;text-decoration:none;
+  color:#6A4220;background:rgba(255,248,236,.82);
+  border:1px solid rgba(169,116,60,.34);
+  transition:transform .14s ease,background .14s ease;
+}
+.ig-link:active{transform:scale(.98);background:rgba(255,243,222,.96)}
 
 /* 토스트 */
 .toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));z-index:30;
@@ -1051,6 +1060,7 @@ svg{display:block}
       h += '</div>';
     }
     if(cfg.note) h += '<p class="c-note">' + cfg.note + '</p>';
+    if(cfg.insta) h += '<a class="ig-link" href="https://www.instagram.com/bbang__trend/" target="_blank" rel="noopener">더 많은 택배 정보 · 인스타 구경 가기 ↗</a>';
     cardEl.className = "card" + (cfg.cls ? " " + cfg.cls : "");
     cardEl.innerHTML = h;
     void cardEl.offsetWidth;
@@ -1230,6 +1240,7 @@ svg{display:block}
       primary: "고객이 직접 열어볼게요",
       ic: "arrow",
       share: true,
+      insta: true,
       secondary: "다시 포장해보기"
     });
   }
@@ -1316,6 +1327,7 @@ svg{display:block}
       chips: packSummary(),
       primary: "다시 포장해보기",
       share: true,
+      insta: true,
       note: "정답은 없어요. 내 방식대로 포장하면 됩니다."
     });
   }
@@ -1672,6 +1684,8 @@ svg{display:block}
     setTimeout(function(){ URL.revokeObjectURL(url); if(a.parentNode) a.parentNode.removeChild(a); }, 4000);
   }
 
+  var INSTA_URL = "https://www.instagram.com/bbang__trend/";
+
   function shareUrl(){
     return /^https?:/i.test(location.href)
       ? location.href
@@ -1680,9 +1694,11 @@ svg{display:block}
 
   function buildSharePayload(file){
     var url = shareUrl();
+    var text = SHARE_TITLE + "\n" + url + "\n\n더 많은 택배 정보 · 인스타 구경 가기\n" + INSTA_URL;
     var candidates = [
+      { files: [file], title: SHARE_TITLE, text: text, url: url },
+      { files: [file], text: text },
       { files: [file], title: SHARE_TITLE, url: url },
-      { files: [file], text: SHARE_TITLE + "\n" + url },
       { files: [file], title: SHARE_TITLE }
     ];
     if(typeof navigator.canShare !== "function") return candidates[0];
