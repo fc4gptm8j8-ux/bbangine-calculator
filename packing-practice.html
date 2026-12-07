@@ -1508,8 +1508,8 @@ svg{display:block}
     g.fillStyle = "#3F5C33"; g.textAlign = "left";
     g.fillText(btxt, bx + 84, by + 53);
 
-    // 일러스트 카드 (닫힌 박스 + 테이프)
-    var cx = 150, cy = 400, cw = 780, ch = 380;
+    // 일러스트 카드 (박스 오픈 + 고객이 최종으로 열어본 쿠키 6개)
+    var cx = 150, cy = 400, cw = 780, ch = 430;
     g.save();
     g.shadowColor = "rgba(90,60,30,.16)";
     g.shadowBlur = 44; g.shadowOffsetY = 16;
@@ -1520,68 +1520,93 @@ svg{display:block}
     rr(g, cx, cy, cw, ch, 44); g.stroke();
 
     var ice = ST.box === "ice";
-    var bw2 = 540, bh2 = 312;
+    var bw2 = 460, bh2 = 286;
     var bx0 = cx + (cw - bw2) / 2, by0 = cy + (ch - bh2) / 2;
-    g.save();
-    g.shadowColor = "rgba(90,60,30,.3)";
-    g.shadowBlur = 28; g.shadowOffsetY = 16;
-    g.fillStyle = ice ? "#F6FBFE" : "#E4B884";
-    rr(g, bx0, by0, bw2, bh2, 26); g.fill();
-    g.restore();
-    g.strokeStyle = ice ? "#B7CCDB" : "#A9743C"; g.lineWidth = 3;
-    rr(g, bx0, by0, bw2, bh2, 26); g.stroke();
 
     if(ice){
-      // 스티로폼 뚜껑 윗면
-      g.fillStyle = "#EAF3F9";
-      rr(g, bx0 + 34, by0 + 34, bw2 - 68, bh2 - 68, 16); g.fill();
-      g.strokeStyle = "rgba(159,187,206,.6)"; g.lineWidth = 2;
-      rr(g, bx0 + 34, by0 + 34, bw2 - 68, bh2 - 68, 16); g.stroke();
-      g.fillStyle = "rgba(183,207,223,.6)";
-      for(var i = 0; i < 12; i++){
-        for(var j = 0; j < 6; j++){
-          g.beginPath();
-          g.arc(bx0 + 60 + i * 38, by0 + 60 + j * 36, 3.1, 0, Math.PI * 2);
-          g.fill();
-        }
-      }
-    } else {
-      g.strokeStyle = "rgba(149,102,47,.3)"; g.lineWidth = 5; g.setLineDash([3, 10]);
+      // 열린 스티로폼 아이스박스 본체
+      g.save();
+      g.shadowColor = "rgba(90,60,30,.24)";
+      g.shadowBlur = 24; g.shadowOffsetY = 12;
+      g.fillStyle = "#F7FBFE";
+      rr(g, bx0, by0, bw2, bh2, 24); g.fill();
+      g.restore();
+      g.strokeStyle = "#B6CBD9"; g.lineWidth = 3;
+      rr(g, bx0, by0, bw2, bh2, 24); g.stroke();
+
+      // 안쪽 홈
+      g.fillStyle = "#E7F1F8";
+      rr(g, bx0 + 26, by0 + 24, bw2 - 52, bh2 - 48, 16); g.fill();
+      g.strokeStyle = "#C3D6E4"; g.lineWidth = 2;
       rr(g, bx0 + 26, by0 + 24, bw2 - 52, bh2 - 48, 16); g.stroke();
-      g.setLineDash([]);
-      g.strokeStyle = "rgba(143,95,40,.22)"; g.lineWidth = 2;
-      g.beginPath(); g.moveTo(bx0 + 26, by0 + bh2 / 2 - 46); g.lineTo(bx0 + bw2 - 26, by0 + bh2 / 2 - 46); g.stroke();
+    } else {
+      // 사방 날개가 활짝 열린 종이박스
+      g.save();
+      g.fillStyle = "#E0B37F";
+      g.strokeStyle = "#A9743C";
+      g.lineWidth = 2.5;
+      // 위·아래 날개
+      rr(g, bx0 + 26, by0 - 44, bw2 - 52, 48, 10); g.fill(); g.stroke();
+      rr(g, bx0 + 26, by0 + bh2 - 4, bw2 - 52, 48, 10); g.fill(); g.stroke();
+      // 좌·우 날개
+      rr(g, bx0 - 50, by0 + 22, 54, bh2 - 44, 10); g.fill(); g.stroke();
+      rr(g, bx0 + bw2 - 4, by0 + 22, 54, bh2 - 44, 10); g.fill(); g.stroke();
+      g.restore();
+
+      // 박스 본체
+      g.save();
+      g.shadowColor = "rgba(90,60,30,.24)";
+      g.shadowBlur = 24; g.shadowOffsetY = 12;
+      g.fillStyle = "#D4A36C";
+      rr(g, bx0, by0, bw2, bh2, 18); g.fill();
+      g.restore();
+      g.strokeStyle = "#9C6730"; g.lineWidth = 3;
+      rr(g, bx0, by0, bw2, bh2, 18); g.stroke();
+
+      // 박스 안쪽 바닥
+      g.fillStyle = "#B68049";
+      rr(g, bx0 + 20, by0 + 18, bw2 - 40, bh2 - 36, 12); g.fill();
     }
 
-    // 테이프 (박스 위에 붙은 빨간 테이프)
-    var midY = by0 + bh2 / 2;
-    g.save();
-    g.globalAlpha = .92;
-    g.fillStyle = "#D63526";
-    g.strokeStyle = "#D63526";
-    if(ice){
-      g.lineWidth = 15;
-      rr(g, bx0 + 14, by0 + 13, bw2 - 28, bh2 - 26, 20); g.stroke();
-      if(ST.tape === "ringMid"){
-        rr(g, bx0 - 12, midY - 14, bw2 + 24, 28, 7); g.fill();
+    // 바닥 완충재 선택 시 벌집 크라프트 느낌
+    if(ST.pad === "paper"){
+      g.save();
+      g.fillStyle = "#CFA06B";
+      rr(g, bx0 + 28, by0 + 24, bw2 - 56, bh2 - 48, 12); g.fill();
+      g.strokeStyle = "rgba(122,78,34,.28)";
+      g.lineWidth = 1.6;
+      for(var px = bx0 + 40; px < bx0 + bw2 - 34; px += 24){
+        g.beginPath();
+        g.moveTo(px, by0 + 28);
+        g.lineTo(px - 10, by0 + bh2 - 28);
+        g.stroke();
       }
-    } else {
-      rr(g, bx0 - 12, midY - 15, bw2 + 24, 30, 7); g.fill();
-      if(ST.tape === "cross"){
-        rr(g, bx0 + bw2 / 2 - 15, by0 - 12, 30, bh2 + 24, 7); g.fill();
+      g.restore();
+    }
+
+    // 쿠키 트레이
+    var tx = bx0 + 44, ty = by0 + 36, tw = bw2 - 88, th = bh2 - 72;
+    g.save();
+    g.shadowColor = "rgba(70,45,20,.16)";
+    g.shadowBlur = 14; g.shadowOffsetY = 6;
+    g.fillStyle = "#FFFDF9";
+    rr(g, tx, ty, tw, th, 20); g.fill();
+    g.restore();
+    g.strokeStyle = ice ? "#D0E0EB" : "#DFC5A4"; g.lineWidth = 2;
+    rr(g, tx, ty, tw, th, 20); g.stroke();
+
+    // 온전한 쿠키 6개 (3x2)
+    var cols = 3, rowsC = 2;
+    var rC = 44;
+    var gapX = (tw - cols * rC * 2) / (cols + 1);
+    var gapY = (th - rowsC * rC * 2) / (rowsC + 1);
+    for(var rIdx = 0; rIdx < rowsC; rIdx++){
+      for(var cIdx = 0; cIdx < cols; cIdx++){
+        var kcx = tx + gapX + rC + cIdx * (rC * 2 + gapX);
+        var kcy = ty + gapY + rC + rIdx * (rC * 2 + gapY);
+        drawCookie(g, kcx, kcy, rC);
       }
     }
-    g.restore();
-    // 테이프 광
-    g.save();
-    g.globalAlpha = .5;
-    g.strokeStyle = "#FFE1DA"; g.lineWidth = 3; g.lineCap = "round";
-    if(ice){
-      g.beginPath(); g.moveTo(bx0 + 30, by0 + 9); g.lineTo(bx0 + bw2 - 30, by0 + 9); g.stroke();
-    }
-    g.strokeStyle = "#FFE1DA"; g.lineWidth = 2.5;
-    g.beginPath(); g.moveTo(bx0 - 2, midY - 8); g.lineTo(bx0 + bw2 + 2, midY - 8); g.stroke();
-    g.restore();
 
     // 요약
     var rows = packSummary();
