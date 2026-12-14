@@ -359,6 +359,8 @@
     .select-wrap{width:100%}
     .select-wrap select{flex:1;max-width:none}
     .sticker-toolbar .btn{flex:1}
+    .sticker-search{flex:1 1 100%}
+    .wpick button{font-size:11px;min-width:48px}
     .preview-actions .btn{flex:1}
   }
 
@@ -367,6 +369,46 @@
     display:flex;align-items:center;gap:10px;flex-wrap:wrap;
     padding:13px 15px;margin-bottom:14px;
   }
+  /* 제품이 많을 때 이름(초성)으로 바로 찾기 */
+  .sticker-search{
+    display:flex;align-items:center;gap:7px;flex:1 1 200px;min-width:0;
+    border:1.5px solid var(--line);background:#FFFBF4;border-radius:11px;
+    padding:8px 5px 8px 11px;
+  }
+  .sticker-search svg{flex:0 0 auto;opacity:.45}
+  .sticker-search input{
+    border:0;background:transparent;font:inherit;color:var(--ink);
+    width:100%;min-width:0;outline:none;font-size:15px;font-weight:600;
+  }
+  .sticker-search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+  .sticker-search:focus-within{border-color:var(--caramel);box-shadow:0 0 0 3px rgba(198,124,62,.12);background:#fff}
+  .sticker-search .clr{
+    flex:0 0 auto;width:22px;height:22px;padding:0;border:0;border-radius:50%;
+    background:#EDDFC9;color:#7A5B45;font-size:11px;font-weight:800;line-height:1;cursor:pointer;display:none;
+  }
+  .sticker-search.has-text .clr{display:block}
+  .sticker-search .clr:hover{background:#E5D2B6}
+  .list-count{font-size:10.5px;font-weight:700;color:var(--muted);margin-left:4px;white-space:nowrap}
+  /* 주문·레시피 목록 위의 찾기 줄 */
+  .list-filter{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 13px;margin:0 0 14px}
+  .list-filter .sticker-search{flex:1 1 240px;background:#fff}
+  /* 글씨 굵기 — 미리보기 바로 아래에서 얇게~굵게 */
+  .sticker-style{
+    display:flex;flex-direction:column;gap:7px;padding:10px 11px;
+    border:1.5px solid var(--line);border-radius:12px;background:#FFFBF4;
+  }
+  .sticker-style .sg-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .sticker-style .sg-head b{font-size:12px;font-weight:800;color:#7B6553}
+  .sticker-style .sg-head span{font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+  .wpick{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .wpick::-webkit-scrollbar{display:none}
+  .wpick button{
+    flex:1 1 0;min-width:52px;border:1.5px solid var(--line);background:#fff;color:#7A5B45;
+    font:inherit;font-size:11.5px;font-weight:700;border-radius:9px;padding:7px 6px;
+    cursor:pointer;white-space:nowrap;line-height:1.2;letter-spacing:-.02em;
+  }
+  .wpick button[aria-pressed="true"]{background:var(--brown-2);color:#FFF7EC;border-color:var(--brown-2)}
+  .sticker-textarea{min-height:56px;resize:vertical;line-height:1.55;font-family:inherit}
   .select-wrap{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:#7B6553}
   .select-wrap select{
     padding:9px 12px;border:1.5px solid var(--line);border-radius:11px;background:#fff;
@@ -448,28 +490,33 @@
     font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
     letter-spacing:-.012em;
     /* 열전사 라벨기는 회색을 흑백으로 끊어 찍어서, 회색·얇은 획은 연하게 날아갑니다.
-       스티커 안은 전부 순수 검정(#000) + 굵은 획으로만 찍습니다. */
-    font-weight:700;
+       스티커 안은 전부 순수 검정(#000)으로, 굵기는 화면 오른쪽 '글씨 굵기'에서 고른 값(--w-*)을 따릅니다. */
+    font-weight:var(--w-body,700);
     -webkit-font-smoothing:auto;
     -webkit-print-color-adjust:exact;print-color-adjust:exact;
   }
   /* flex 안에서 줄이 눌려 찌그러지지 않도록 (넘침은 스크립트가 글자 크기로 맞춤) */
   .label-box > *{flex:0 0 auto}
   .label-title{
-    font-size:calc(10.6pt * var(--s));font-weight:900;line-height:1.12;
+    font-size:calc(10.6pt * var(--s));font-weight:var(--w-title,900);line-height:1.12;
     text-align:center;color:#000;margin:0 0 .6mm;padding:0 0 .6mm;
     border-bottom:2px solid #000;   /* 1.5px는 브라우저가 1px로 반올림해 얇아져서 2px(≈0.53mm) */
     word-break:keep-all;overflow-wrap:anywhere;
   }
   .label-lines{
-    font-size:calc(5.5pt * var(--s));line-height:1.24;color:#000;font-weight:700;
+    font-size:calc(5.5pt * var(--s));line-height:1.24;color:#000;font-weight:var(--w-body,700);
     word-break:keep-all;overflow-wrap:anywhere;
   }
   .label-lines .lrow{margin:0 0 .2mm}
-  .label-lines .lk{font-weight:800}
+  .label-lines .lk{font-weight:var(--w-key,800)}
   .label-warn{
-    margin:.4mm 0 0;font-size:calc(5.5pt * var(--s));line-height:1.24;color:#000;font-weight:700;
+    margin:.4mm 0 0;font-size:calc(5.5pt * var(--s));line-height:1.24;color:#000;font-weight:var(--w-body,700);
     word-break:keep-all;overflow-wrap:anywhere;
+  }
+  /* 사용자가 직접 넣은 문구(제목 아래 또는 맨 아래) */
+  .label-extra{
+    font-size:calc(5.5pt * var(--s));line-height:1.24;color:#000;font-weight:var(--w-body,700);
+    text-align:center;word-break:keep-all;overflow-wrap:anywhere;
   }
   /* 인쇄용: 화면 밖에 두고 레이아웃만 계산해 두었다가(글자 크기 자동 맞춤) 인쇄할 때 꺼내 씁니다. */
   #stickerPrintRoot{position:absolute;left:-1200mm;top:0;width:50mm;visibility:hidden}
@@ -569,6 +616,15 @@
       <p class="section-sub">수량을 넣으면 안전재고까지 더해 재료량이 바로 계산됩니다.</p>
     </div>
 
+    <div class="card list-filter no-print">
+      <div class="sticker-search" id="orderSearchWrap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+        <input id="orderSearch" type="search" placeholder="디저트 이름 검색 (초성 가능)" autocomplete="off" aria-label="주문할 제품 검색">
+        <button type="button" class="clr" id="orderSearchClear" aria-label="검색어 지우기">✕</button>
+      </div>
+      <span class="list-count" id="orderSearchCount"></span>
+    </div>
+
     <div class="card settings-card">
       <div class="set-row">
         <span class="label">기본 안전재고</span>
@@ -623,6 +679,14 @@
         <p>이 계산기는 서버가 아니라 현재 브라우저 안에만 저장됩니다. 다른 기기에서도 같은 레시피를 쓰시려면 ① <b>JSON 내보내기</b>로 파일을 저장한 뒤 ② 카카오톡·메일 등으로 옮겨 ③ 새 기기에서 <b>JSON 가져오기</b>를 눌러 불러와 주세요.</p>
       </div>
     </div>
+    <div class="card list-filter no-print">
+      <div class="sticker-search" id="manageSearchWrap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+        <input id="manageSearch" type="search" placeholder="레시피 이름 검색 (초성 가능)" autocomplete="off" aria-label="레시피 검색">
+        <button type="button" class="clr" id="manageSearchClear" aria-label="검색어 지우기">✕</button>
+      </div>
+      <span class="list-count" id="manageSearchCount"></span>
+    </div>
     <div id="manageList" class="manage-list"></div>
   </section>
 
@@ -637,8 +701,14 @@
     </div>
 
     <div class="card sticker-toolbar">
+      <div class="sticker-search" id="stickerSearchWrap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+        <input id="stickerSearch" type="search" placeholder="디저트 이름 검색 (초성 가능)" autocomplete="off" aria-label="스티커 제품 검색">
+        <button type="button" class="clr" id="stickerSearchClear" aria-label="검색어 지우기">✕</button>
+      </div>
       <label class="select-wrap" for="stickerProductSelect">제품
         <select id="stickerProductSelect" aria-label="스티커를 만들 제품"></select>
+        <span class="list-count" id="stickerProductCount"></span>
       </label>
       <label class="select-wrap" for="stickerPaperSelect">용지
         <select id="stickerPaperSelect" aria-label="인쇄 용지">
@@ -690,6 +760,25 @@
         </div>
 
         <div class="card panel">
+          <h3 class="panel-title">스티커 문구 <span class="panel-sub">제목과 추가 문구를 직접 정할 수 있어요</span></h3>
+          <div class="field-grid">
+            <label class="field wide"><span>스티커 표시 제목</span>
+              <input type="text" data-label="customTitle" maxlength="40" autocomplete="off" placeholder="비우면 제품명 그대로">
+            </label>
+            <label class="field wide"><span>추가 텍스트</span>
+              <textarea class="facility-input sticker-textarea" data-label="customText" rows="2" maxlength="120" autocomplete="off" placeholder="예: 12월 한정 · 맛있게 드세요 :)" aria-label="스티커 추가 텍스트"></textarea>
+            </label>
+            <label class="field"><span>추가 텍스트 위치</span>
+              <select data-label="customTextPos" aria-label="추가 텍스트 위치">
+                <option value="top">제목 바로 아래</option>
+                <option value="bottom">맨 아래</option>
+              </select>
+            </label>
+          </div>
+          <p class="panel-help">제목을 비우면 제품명이 그대로 찍힙니다. 추가 텍스트는 줄바꿈으로 여러 줄도 되고, 50×40mm 안에 들어가도록 글자 크기가 자동으로 맞춰져요.</p>
+        </div>
+
+        <div class="card panel">
           <h3 class="panel-title">원재료명 문구 <span class="panel-sub">비우면 배합량 순서로 자동</span></h3>
           <textarea class="label-textarea" data-label="ingredientText" rows="3" maxlength="600" autocomplete="off" placeholder="예: 쌀가루(국산), 비건버터(덴마크), 아몬드가루(미국), 비정제원당, 소금" aria-label="원재료명 직접 입력"></textarea>
           <div class="field-grid" style="margin-top:8px">
@@ -732,6 +821,16 @@
       <div class="sticker-preview-col">
         <div class="preview-head"><h3>미리보기</h3><span class="panel-sub">실제 50×40mm 크기</span></div>
         <div class="sticker-paper" id="stickerPreview"></div>
+        <div class="sticker-style">
+          <div class="sg-head"><b>글씨 굵기</b><span id="stickerWeightName">굵게 · 기본</span></div>
+          <div class="wpick" id="stickerWeightRow" role="group" aria-label="스티커 글씨 굵기">
+            <button type="button" data-sticker-weight="thin" aria-pressed="false" style="font-weight:400">아주 얇게</button>
+            <button type="button" data-sticker-weight="light" aria-pressed="false" style="font-weight:500">얇게</button>
+            <button type="button" data-sticker-weight="normal" aria-pressed="false" style="font-weight:600">보통</button>
+            <button type="button" data-sticker-weight="bold" aria-pressed="true" style="font-weight:700">굵게</button>
+            <button type="button" data-sticker-weight="heavy" aria-pressed="false" style="font-weight:800">아주 굵게</button>
+          </div>
+        </div>
         <div class="preview-actions">
           <button type="button" class="btn primary" data-sticker-act="copy">📋 복사하기</button>
           <button type="button" class="btn" data-sticker-act="print">🖨 인쇄하기</button>
@@ -2333,7 +2432,11 @@
       facilityWarning: raw.facilityWarning !== false,
       facilityText: str(raw.facilityText, DEFAULT_FACILITY_TEXT, 140),
       ingredientText: str(raw.ingredientText, '', 600),
-      allergenText: str(raw.allergenText, '', 120)
+      allergenText: str(raw.allergenText, '', 120),
+      /* 스티커 문구 — 비우면 제품명·표기 내용 그대로 찍힙니다. 예전 저장 파일에는 없으므로 기본값으로 채움 */
+      customTitle: str(raw.customTitle, '', 40),
+      customText: str(raw.customText, '', 120),
+      customTextPos: raw.customTextPos === 'bottom' ? 'bottom' : 'top'
     };
   }
 
@@ -2507,6 +2610,8 @@
     if (!list) return;
 
     if (!state.products.length) {
+      var zCount = $('#orderSearchCount');
+      if (zCount) zCount.textContent = '0종';
       list.innerHTML =
         '<div class="card empty-state" style="grid-column:1/-1">' +
         '<span class="emoji">🧁</span>' +
@@ -2517,7 +2622,23 @@
       return;
     }
 
-    list.innerHTML = state.products.map(function (p) {
+    var visible = filterByName(state.products, orderQuery);
+    var oCount = $('#orderSearchCount');
+    if (oCount) oCount.textContent = countText(visible.length, state.products.length, orderQuery);
+    syncSearchClear('orderSearchWrap', 'orderSearch');
+
+    if (!visible.length) {
+      list.innerHTML =
+        '<div class="card empty-state" style="grid-column:1/-1">' +
+        '<span class="emoji">🔍</span>' +
+        '<strong>‘' + esc(orderQuery) + '’에 맞는 제품이 없어요</strong><br>' +
+        '초성(예: ㄷㅂㅇ)이나 이름 일부로 다시 찾아보세요.' +
+        '<br><button type="button" class="btn" data-clear-order-search="1">검색어 지우기</button>' +
+        '</div>';
+      return;
+    }
+
+    list.innerHTML = visible.map(function (p) {
       var order = state.orders[p.id] || 0;
       var on = safetyOnFor(p.id);
       var safety = Math.max(0, Math.floor(Number(p.safetyStock) || 0));
@@ -2641,6 +2762,8 @@
     if (!list) return;
 
     if (!state.products.length) {
+      var zCount2 = $('#manageSearchCount');
+      if (zCount2) zCount2.textContent = '0종';
       list.innerHTML = '' +
         '<div class="card empty-state" style="grid-column:1/-1">' +
           '<span class="emoji">📖</span>' +
@@ -2650,7 +2773,23 @@
       return;
     }
 
-    list.innerHTML = state.products.map(function (p) {
+    var visible = filterByName(state.products, manageQuery);
+    var mCount = $('#manageSearchCount');
+    if (mCount) mCount.textContent = countText(visible.length, state.products.length, manageQuery);
+    syncSearchClear('manageSearchWrap', 'manageSearch');
+
+    if (!visible.length) {
+      list.innerHTML = '' +
+        '<div class="card empty-state" style="grid-column:1/-1">' +
+          '<span class="emoji">🔍</span>' +
+          '<strong>‘' + esc(manageQuery) + '’에 맞는 레시피가 없어요</strong><br>' +
+          '초성(예: ㄷㅂㅇ)이나 이름 일부로 다시 찾아보세요.' +
+          '<br><button type="button" class="btn" data-clear-manage-search="1">검색어 지우기</button>' +
+        '</div>';
+      return;
+    }
+
+    list.innerHTML = visible.map(function (p) {
       var ings = (p.ingredients || []);
       return '' +
         '<article class="card manage-card" data-mcard="' + esc(p.id) + '">' +
@@ -2758,6 +2897,13 @@
       var go = e.target.closest ? e.target.closest('[data-go-manage]') : null;
       if (go) { showView('manage'); return; }
 
+      if (e.target.closest && e.target.closest('[data-clear-order-search]')) {
+        clearSearchInput('orderSearchWrap', 'orderSearch');
+        orderQuery = '';
+        renderOrderList();
+        return;
+      }
+
       var btn = e.target.closest ? e.target.closest('[data-act]') : null;
       if (!btn) return;
       var act = btn.getAttribute('data-act');
@@ -2766,6 +2912,40 @@
       var current = state.orders[id] || 0;
       var next = act === 'inc' ? current + 1 : Math.max(0, current - 1);
       setOrder(id, next);
+    });
+  }
+
+  /* 주문 계산·레시피 관리의 찾기 줄 */
+  var orderSearchInput = $('#orderSearch');
+  if (orderSearchInput) {
+    orderSearchInput.addEventListener('input', function () {
+      orderQuery = orderSearchInput.value;
+      syncSearchClear('orderSearchWrap', 'orderSearch');
+      renderOrderList();
+    });
+  }
+  var orderSearchClear = $('#orderSearchClear');
+  if (orderSearchClear) {
+    orderSearchClear.addEventListener('click', function () {
+      clearSearchInput('orderSearchWrap', 'orderSearch');
+      orderQuery = '';
+      renderOrderList();
+    });
+  }
+  var manageSearchInput = $('#manageSearch');
+  if (manageSearchInput) {
+    manageSearchInput.addEventListener('input', function () {
+      manageQuery = manageSearchInput.value;
+      syncSearchClear('manageSearchWrap', 'manageSearch');
+      renderManage();
+    });
+  }
+  var manageSearchClear = $('#manageSearchClear');
+  if (manageSearchClear) {
+    manageSearchClear.addEventListener('click', function () {
+      clearSearchInput('manageSearchWrap', 'manageSearch');
+      manageQuery = '';
+      renderManage();
     });
   }
 
@@ -2907,6 +3087,12 @@
   if (manageList) {
     manageList.addEventListener('click', function (e) {
       var t = e.target;
+      if (t.closest && t.closest('[data-clear-manage-search]')) {
+        clearSearchInput('manageSearchWrap', 'manageSearch');
+        manageQuery = '';
+        renderManage();
+        return;
+      }
       var editBtn = t.closest ? t.closest('[data-edit]') : null;
       if (editBtn) { openEditor(editBtn.getAttribute('data-edit')); return; }
 
@@ -3047,17 +3233,44 @@
   /* ---------- sticker / food label ---------- */
   var stickerProductId = null;
 
-  /* 인쇄 설정(용지·매수)은 기기에만 저장해 둡니다. */
+  /* 글씨 굵기 — 기본 '굵게'는 그동안 쓰던 열전사 출력 그대로(제목 900 · 항목 800 · 본문 700) */
+  var STICKER_WEIGHTS = [
+    { key: 'thin',   name: '아주 얇게', body: 400, title: 600, key8: 500 },
+    { key: 'light',  name: '얇게',      body: 500, title: 700, key8: 600 },
+    { key: 'normal', name: '보통',      body: 600, title: 800, key8: 700 },
+    { key: 'bold',   name: '굵게',      body: 700, title: 900, key8: 800 },
+    { key: 'heavy',  name: '아주 굵게', body: 800, title: 900, key8: 900 }
+  ];
+
+  /* 인쇄 설정(용지·매수·굵기)은 기기에만 저장해 둡니다. */
   var stickerPrefs = loadStickerPrefs();
 
+  function weightMeta(key) {
+    for (var i = 0; i < STICKER_WEIGHTS.length; i++) {
+      if (STICKER_WEIGHTS[i].key === key) return STICKER_WEIGHTS[i];
+    }
+    return STICKER_WEIGHTS[3];
+  }
+
+  /* 미리보기·인쇄·복사 모두 같은 굵기를 쓰도록 라벨 상자마다 굵기 변수를 넣습니다. */
+  function labelBoxStyle() {
+    var w = weightMeta(stickerPrefs.weight);
+    return '--w-body:' + w.body + ';--w-title:' + w.title + ';--w-key:' + w.key8;
+  }
+
   function loadStickerPrefs() {
-    var out = { paper: 'roll', scope: 'one' };
+    var out = { paper: 'roll', scope: 'one', weight: 'bold' };
     var raw = null;
     try {
       raw = JSON.parse(window.localStorage.getItem(STORAGE_KEY + '.stickerPrint') || 'null');
     } catch (e) { raw = null; }
     if (raw && raw.paper === 'a4') out.paper = 'a4';
     if (raw && raw.scope === 'all') out.scope = 'all';
+    if (raw && raw.weight) {
+      for (var i = 0; i < STICKER_WEIGHTS.length; i++) {
+        if (STICKER_WEIGHTS[i].key === raw.weight) out.weight = raw.weight;
+      }
+    }
     return out;
   }
 
@@ -3070,6 +3283,93 @@
   function findProduct(id) {
     var list = state.products.filter(function (p) { return p.id === id; });
     return list.length ? list[0] : null;
+  }
+
+  /* ---------- 제품 검색 (이름 일부·초성 모두) ----------
+     제품이 많아졌을 때 셀렉트에서 직접 찾지 않도록, 검색어에 맞는 제품만 남깁니다. */
+  var stickerQuery = '';
+  var orderQuery = '';
+  var manageQuery = '';
+  var HANGUL_CHOSEONG = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+
+  function normSearch(s) {
+    return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, '');
+  }
+
+  function choseongOf(s) {
+    var str = String(s == null ? '' : s);
+    var out = '';
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c >= 0xAC00 && c <= 0xD7A3) out += HANGUL_CHOSEONG[Math.floor((c - 0xAC00) / 588)];
+      else out += str.charAt(i);
+    }
+    return out;
+  }
+
+  function matchesQuery(name, qn) {
+    if (!qn) return true;
+    if (normSearch(name).indexOf(qn) >= 0) return true;
+    /* 'ㅎㄴㅅㅇ'처럼 초성만 넣어도 찾아지도록 */
+    if (/[\u3131-\u314E]/.test(qn) && normSearch(choseongOf(name)).indexOf(qn) >= 0) return true;
+    return false;
+  }
+
+  function filteredProducts() {
+    return filterByName(state.products, stickerQuery);
+  }
+
+  /* 이름으로 제품 걸러내기 — 주문·레시피·스티커 목록이 모두 같은 규칙을 씁니다. */
+  function filterByName(items, q) {
+    var qn = normSearch(q);
+    if (!qn) return items.slice();
+    return items.filter(function (p) { return matchesQuery(p.name, qn); });
+  }
+
+  function countText(shown, total, q) {
+    return normSearch(q) ? shown + '/' + total + '종' : total + '종';
+  }
+
+  function syncSearchClear(wrapId, inputId) {
+    var wrap = document.getElementById(wrapId);
+    var input = document.getElementById(inputId);
+    if (!wrap) return;
+    wrap.classList.toggle('has-text', !!(input && input.value));
+  }
+
+  function clearSearchInput(wrapId, inputId) {
+    var input = document.getElementById(inputId);
+    if (input) { input.value = ''; input.focus(); }
+    syncSearchClear(wrapId, inputId);
+  }
+
+  function updateSearchClear() {
+    syncSearchClear('stickerSearchWrap', 'stickerSearch');
+  }
+
+  function clearStickerSearch() {
+    clearSearchInput('stickerSearchWrap', 'stickerSearch');
+    stickerQuery = '';
+    renderSticker();
+  }
+
+  function renderWeightRow() {
+    var row = $('#stickerWeightRow');
+    if (!row) return;
+    var cur = weightMeta(stickerPrefs.weight).key;
+    $all('[data-sticker-weight]', row).forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-sticker-weight') === cur ? 'true' : 'false');
+    });
+    var nameEl = $('#stickerWeightName');
+    if (nameEl) nameEl.textContent = weightMeta(cur).name + (cur === 'bold' ? ' · 기본' : '');
+  }
+
+  function setStickerWeight(key) {
+    var w = weightMeta(key);
+    stickerPrefs.weight = w.key;
+    saveStickerPrefs();
+    renderWeightRow();
+    renderStickerPreview();
   }
 
   function labelOf(p) {
@@ -3104,10 +3404,23 @@
     rows.push({ k: '부정·불량식품 신고', v: bakery.report || '국번 없이 1399' });
 
     return {
-      title: product.name,
+      title: String(label.customTitle || '').trim() || product.name,
       rows: rows,
+      customText: String(label.customText || '').trim(),
+      customTextPos: label.customTextPos === 'bottom' ? 'bottom' : 'top',
       facility: label.facilityWarning ? (label.facilityText || DEFAULT_FACILITY_TEXT) : ''
     };
+  }
+
+  /* 추가 텍스트는 줄바꿈 그대로 여러 줄로 찍습니다. */
+  function stickerExtraHtml(text) {
+    var lines = String(text == null ? '' : text).split(/\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+    if (!lines.length) return '';
+    return '<div class="label-extra">' + lines.map(esc).join('<br>') + '</div>';
+  }
+
+  function stickerExtraLines(text) {
+    return String(text == null ? '' : text).split(/\n/).map(function (s) { return s.trim(); }).filter(Boolean);
   }
 
   function stickerHtml(product) {
@@ -3115,16 +3428,23 @@
     var lines = d.rows.map(function (r) {
       return '<p class="lrow"><span class="lk">' + esc(r.k) + ':</span> ' + esc(r.v) + '</p>';
     }).join('');
+    var extra = stickerExtraHtml(d.customText);
+    var extraTop = d.customTextPos === 'bottom' ? '' : extra;
+    var extraBottom = d.customTextPos === 'bottom' ? extra : '';
     return '<div class="label-title">' + esc(d.title) + '</div>' +
+      extraTop +
       '<div class="label-lines">' + lines + '</div>' +
-      (d.facility ? '<p class="label-warn">' + esc(d.facility) + '</p>' : '');
+      (d.facility ? '<p class="label-warn">' + esc(d.facility) + '</p>' : '') +
+      extraBottom;
   }
 
   function stickerText(product) {
     var d = buildStickerData(product);
     var lines = [d.title];
+    if (d.customText && d.customTextPos !== 'bottom') stickerExtraLines(d.customText).forEach(function (s) { lines.push(s); });
     d.rows.forEach(function (r) { lines.push(r.k + ': ' + r.v); });
     if (d.facility) lines.push(d.facility);
+    if (d.customText && d.customTextPos === 'bottom') stickerExtraLines(d.customText).forEach(function (s) { lines.push(s); });
     return lines.join('\n');
   }
 
@@ -3163,7 +3483,7 @@
     if (!box) return;
     var p = findProduct(stickerProductId);
     if (!p) { box.innerHTML = ''; return; }
-    box.innerHTML = '<div class="label-box">' + stickerHtml(p) + '</div>';
+    box.innerHTML = '<div class="label-box" style="' + labelBoxStyle() + '">' + stickerHtml(p) + '</div>';
     fitLabelBox(box.firstChild);
   }
 
@@ -3183,12 +3503,29 @@
     body.hidden = false;
 
     if (!stickerProductId || !findProduct(stickerProductId)) {
-      stickerProductId = state.products[0].id;
+      stickerProductId = (filteredProducts()[0] || state.products[0]).id;
     }
 
-    sel.innerHTML = state.products.map(function (p) {
-      return '<option value="' + esc(p.id) + '"' + (p.id === stickerProductId ? ' selected' : '') + '>' + esc(p.name) + '</option>';
-    }).join('');
+    /* 검색어에 걸리는 제품만 남깁니다. 지금 고른 제품이 결과에 없으면 첫 번째 일치 제품으로. */
+    var list = filteredProducts();
+    if (list.length && !list.some(function (p) { return p.id === stickerProductId; })) {
+      stickerProductId = list[0].id;
+    }
+
+    sel.innerHTML = list.length
+      ? list.map(function (p) {
+          return '<option value="' + esc(p.id) + '"' + (p.id === stickerProductId ? ' selected' : '') + '>' + esc(p.name) + '</option>';
+        }).join('')
+      : '<option value="">검색 결과 없음</option>';
+
+    var countEl = $('#stickerProductCount');
+    if (countEl) {
+      countEl.textContent = normSearch(stickerQuery)
+        ? list.length + '/' + state.products.length + '종'
+        : state.products.length + '종';
+    }
+    updateSearchClear();
+    renderWeightRow();
 
     var paperSel = $('#stickerPaperSelect');
     if (paperSel) paperSel.value = stickerPrefs.paper;
@@ -3202,6 +3539,9 @@
 
     var nameEl = $('#stickerProductName');
     if (nameEl) nameEl.textContent = p.name;
+
+    var titleInput = $('[data-label="customTitle"]');
+    if (titleInput) titleInput.placeholder = p.name + ' (비우면 제품명 그대로)';
 
     $all('[data-bakery]').forEach(function (input) {
       var key = input.getAttribute('data-bakery');
@@ -3294,7 +3634,7 @@
     if (!root) return;
 
     var pages = list.map(function (p) {
-      return '<div class="print-page"><div class="label-box">' + stickerHtml(p) + '</div></div>';
+      return '<div class="print-page"><div class="label-box" style="' + labelBoxStyle() + '">' + stickerHtml(p) + '</div></div>';
     }).join('');
     root.innerHTML = '<div class="' + (stickerPrefs.paper === 'a4' ? 'print-a4' : 'print-roll') + '">' + pages + '</div>';
     $all('.print-page .label-box', root).forEach(fitLabelBox);
@@ -3361,6 +3701,14 @@
 
     stickerSection.addEventListener('input', function (e) {
       var t = e.target;
+
+      if (t.id === 'stickerSearch') {
+        stickerQuery = t.value;
+        updateSearchClear();
+        renderSticker();
+        return;
+      }
+
       var p = findProduct(stickerProductId);
       if (!p) return;
 
@@ -3404,6 +3752,17 @@
     stickerSection.addEventListener('click', function (e) {
       var go = e.target.closest ? e.target.closest('[data-go-manage]') : null;
       if (go) { showView('manage'); return; }
+
+      if (e.target.closest && e.target.closest('#stickerSearchClear')) {
+        clearStickerSearch();
+        return;
+      }
+
+      var wbtn = e.target.closest ? e.target.closest('[data-sticker-weight]') : null;
+      if (wbtn) {
+        setStickerWeight(wbtn.getAttribute('data-sticker-weight'));
+        return;
+      }
 
       if (e.target.closest && e.target.closest('[data-auto-content]')) {
         autoFillContent();
